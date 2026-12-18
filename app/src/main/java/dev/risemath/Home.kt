@@ -154,9 +154,11 @@ fun MainActivity.showHome(initial: Book) {
             row {
                 round(TINT, 18)
                 pads(15, 15)
-                icon(R.drawable.ic_sun, ACCENT)
+                icon(if (check.task != null) R.drawable.ic_math else R.drawable.ic_sun, ACCENT)
                 gap(12)
-                text("Проверка пробуждения", 15, INK, true, 0, WRAP, 1f)
+                text(if (check.task != null) "Пример для проверки" else "Проверка пробуждения",
+                    15, INK, true, 0, WRAP, 1f)
+                gap(8)
                 val timer = text("", 16, SECONDARY, true)
                 updates += { now -> timer.label(countdown(check.starts - now)) }
             }

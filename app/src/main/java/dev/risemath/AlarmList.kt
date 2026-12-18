@@ -148,6 +148,10 @@ private class AlarmCard(private val host: MainActivity) {
         tasks.label(taskText(alarm.count))
         sound.label(alarm.soundName)
         check.visibility = if (alarm.checkMinutes > 0) View.VISIBLE else View.GONE
+        if (alarm.checkMinutes > 0) {
+            check.contentDescription = if (alarm.mathCheck) "Проверка пробуждения с примером"
+                else "Проверка пробуждения включена"
+        }
         wait.visibility = if (later != null) View.VISIBLE else View.GONE
         tick(System.currentTimeMillis())
     }

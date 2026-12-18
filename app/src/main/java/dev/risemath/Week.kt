@@ -69,7 +69,9 @@ private class EventRow(private val host: MainActivity) {
                 val book = host.loadBook()
                 if (book.current != null) host.render()
                 else when (item.type) {
-                    EventType.CHECK -> host.toast("После уведомления есть минута, чтобы подтвердить подъём")
+                    EventType.CHECK -> host.toast(if (item.alarm.mathCheck)
+                        "После уведомления есть минута, чтобы решить пример"
+                        else "После уведомления есть минута, чтобы подтвердить подъём")
                     EventType.SNOOZED -> host.toast("Отложенный звонок сработает в указанное время")
                     else -> {
                         if (item.alarm !in book.alarms) host.render()
@@ -97,7 +99,7 @@ private class EventRow(private val host: MainActivity) {
         detail.setTextColor(if (skipped || changed) SECONDARY else SOFT)
         title.label(when (event.type) {
             EventType.SNOOZED -> "Отложено"
-            EventType.CHECK -> "Проверка пробуждения"
+            EventType.CHECK -> if (a.mathCheck) "Проверка с примером" else "Проверка пробуждения"
             else -> a.caption
         })
         detail.label(when (event.type) {

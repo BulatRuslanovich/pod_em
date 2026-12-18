@@ -443,7 +443,13 @@ data class Book(
             it.alarm.id == id && it.starts == starts && it.open(now) && it.accepts(answer)
         })
 
-    fun openCheck(now: Long) = checks.asSequence().filter { it.open(now) }.minByOrNull { it.end }
+    fun openCheck(now: Long): WakeCheck? {
+        var first: WakeCheck? = null
+        for (check in checks) {
+            if (check.open(now) && (first == null || check.end < first.end)) first = check
+        }
+        return first
+    }
 
     fun due(now: Long, zone: ZoneId = ZoneId.systemDefault()): Book {
         val ready = mutableListOf<Session>()

@@ -65,6 +65,8 @@ class DeviceCheck : Instrumentation() {
             tasks()
             mixedSeries()
             result.putString("missions", "OK")
+            wakeQuestion()
+            result.putString("wakeQuestion", "OK")
             list()
             result.putString("scroll", "OK")
             ui {
@@ -477,6 +479,33 @@ class DeviceCheck : Instrumentation() {
             await { activity.loadBook().current?.done != i }
         }
         ui { check(activity.loadBook().current == null && !footer.isAttachedToWindow) }
+    }
+
+    private fun wakeQuestion() {
+        val now = System.currentTimeMillis()
+        val alarm = Alarm(501, checkMinutes = 1, mathCheck = true, volume = 0, vibrate = false)
+        val question = WakeCheck(alarm, now, Task(Kind.MATH, "(9 + 2) × 3", "33"))
+        val waiting = Book(checks = listOf(question))
+        ui {
+            // Inject an already-open window in the test package without
+            // calling storeBook(), so no real AlarmManager event is set.
+            activity.prefs.edit().putString(BOOK, BookCodec.encode(waiting)).apply()
+            activity.render()
+            check(root.find { it is TextView && it.text == "Я встал" } == null)
+            check(root.find { it is TextView && it.text == question.task!!.prompt } != null)
+        }
+        tap("4")
+        tap("Проверить ответ")
+        ui { check(activity.loadBook() == waiting && activity.checkDigits.isEmpty()) }
+        tap("3")
+        recreateScreen()
+        ui { check(activity.loadBook() == waiting && activity.checkDigits == "3") }
+        tap("3")
+        tap("Проверить ответ")
+        ui {
+            check(activity.loadBook() == Book() && activity.checkDigits.isEmpty())
+            check(activity.page == Page.HOME && RingService.output == null)
+        }
     }
 
     private fun list() {
