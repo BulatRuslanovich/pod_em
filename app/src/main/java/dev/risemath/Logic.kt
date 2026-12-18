@@ -385,11 +385,20 @@ data class Book(
         return source.trialInOneMinute(maxOf(nextId, source.id + 1))
     }
 
-    val nextRing: Long? get() = listOfNotNull(
-        alarms.filter { it.enabled }.minOfOrNull { it.at },
-        checks.minOfOrNull { it.end },
-        deferred.minOfOrNull { it.at }
-    ).minOrNull()
+    val nearestAlarm: Alarm?
+        get() {
+            var nearest: Alarm? = null
+            for (alarm in alarms) if (alarm.enabled && (nearest == null || alarm.at < nearest.at)) nearest = alarm
+            return nearest
+        }
+
+    val nextRing: Long?
+        get() {
+            var at = nearestAlarm?.at
+            for (check in checks) if (at == null || check.end < at) at = check.end
+            for (later in deferred) if (at == null || later.at < at) at = later.at
+            return at
+        }
 
     fun save(alarm: Alarm): Book {
         require(alarm.id > 0 && alarm.level in 0..3 && alarm.missions in 1..ALL_MISSIONS)
@@ -496,7 +505,7 @@ fun Book.widgetInfo(zone: ZoneId = ZoneId.systemDefault()): WidgetInfo {
         return WidgetInfo(if (ringing.deferred) "Повторный звонок" else "Идёт звонок", clockText(minute),
             "Открыть задания", true)
     }
-    val alarm = alarms.filter { it.enabled }.minByOrNull { it.at }
+    val alarm = nearestAlarm
     val snooze = deferred.minByOrNull { it.at }
     val check = checks.minByOrNull { it.starts }
     val first = listOfNotNull(alarm?.at, snooze?.at, check?.starts).minOrNull()

@@ -86,7 +86,7 @@ with ZipFile(apk) as z:
                  'TrackFiles', 'Playback', 'AlarmList', 'TrackImport', 'RingEntry', 'Journal',
                  'PortableAlarms', 'Transfer', 'SoundProbe']:
         check(('Ldev/risemath/' + name + ';').encode() in dex, 'Missing code for ' + name)
-    for test in ('ChecksKt', 'ArchiveChecksKt', 'WaveformChecksKt', 'WakeChecksKt', 'LogicTest', 'DeviceCheck', 'FixtureAudio'):
+    for test in ('ChecksKt', 'ArchiveChecksKt', 'WaveformChecksKt', 'WakeChecksKt', 'CalendarChecksKt', 'LogicTest', 'DeviceCheck', 'FixtureAudio'):
         check(('Ldev/risemath/' + test + ';').encode() not in dex, 'Tests bundled in app')
     raw = sorted((src / 'res/raw').glob('*'))
     player = (src / 'java/dev/risemath/AlarmPlayer.kt').read_text(encoding='utf-8')

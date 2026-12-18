@@ -304,6 +304,7 @@ fun main(args: Array<String>) {
     checkVersion24()
     checkExceptions()
     checkCalendar()
+    checkCalendarWindows()
     checkOrder()
     checkSeries()
     checkSums()

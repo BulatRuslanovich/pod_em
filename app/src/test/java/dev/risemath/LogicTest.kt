@@ -3,6 +3,7 @@ package dev.risemath
 import org.junit.Test
 
 class LogicTest {
+    @Test fun calendarWindows() = checkCalendarWindows()
     @Test fun wakeQuestions() = checkWakeQuestions()
     @Test fun waveforms() = checkWaveforms()
     @Test fun archive() = checkArchive()

@@ -51,7 +51,7 @@ private fun MainActivity.quickAlarm(book: Book) {
 fun MainActivity.showHome(initial: Book) {
     var book = initial
     val rows = AlarmList(this, initial)
-    var next = book.alarms.filter { it.enabled }.minByOrNull { it.at }
+    var next = book.nearestAlarm
     var target = listOfNotNull(next?.at, book.deferred.minOfOrNull { it.at }).minOrNull()
     val updates = mutableListOf<(Long) -> Unit>()
     val failed = prefs.getString("failed_audio", null)
@@ -223,7 +223,7 @@ fun MainActivity.showHome(initial: Book) {
             newer.alarms.firstOrNull { it.sound == warningKey } != issue) false
         else {
             book = newer
-            next = book.alarms.filter { it.enabled }.minByOrNull { it.at }
+            next = book.nearestAlarm
             target = listOfNotNull(next?.at, book.deferred.minOfOrNull { it.at }).minOrNull()
             rows.replace(book)
             display()
