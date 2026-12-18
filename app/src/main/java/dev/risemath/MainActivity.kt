@@ -535,20 +535,59 @@ class MainActivity : Activity() {
     }
 
     fun options(title: String, items: List<Pair<String, () -> Unit>>) {
+        choiceSheet(title, items.size, { items[it].first }) { items[it].second() }
+    }
+
+    // Keep the title and Cancel action on screen. Large collections (such as
+    // imported templates) only build labels and Android views for visible rows.
+    fun choiceSheet(title: String, itemCount: Int, label: (Int) -> String, choose: (Int) -> Unit): Dialog {
         val d = Dialog(this)
         d.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        val available = (resources.configuration.screenHeightDp - 206).coerceIn(54, 432)
+        fun select(index: Int) {
+            d.dismiss()
+            choose(index)
+        }
+        fun color(value: String) = if (value.startsWith("Удалить")) ERROR else INK
         val list = Stack(this).apply {
             round(CARD, 26)
             pads(18, 14)
             text(title, 20, INK, true, h = 50, center = true).fit(13, 20)
-            for ((label, run) in items) {
-                text(label, 17, if (label.startsWith("Удалить")) ERROR else INK, h = 54, center = true)
-                    .tap { d.dismiss(); run() }
+            if (itemCount * 54 <= available) {
+                repeat(itemCount) { index ->
+                    val value = label(index)
+                    text(value, 17, color(value), h = 54, center = true).apply {
+                        fit(12, 17)
+                        tap { select(index) }
+                    }
+                }
+            } else {
+                val choices = put(ListView(context), FILL, available)
+                choices.divider = null
+                choices.dividerHeight = 0
+                choices.adapter = object : BaseAdapter() {
+                    override fun getCount() = itemCount
+                    override fun getItem(position: Int) = label(position)
+                    override fun getItemId(position: Int) = position.toLong()
+                    override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
+                        val row = convert as? TextView ?: TextView(parent.context).apply {
+                            layoutParams = AbsListView.LayoutParams(FILL, dp(54))
+                            gravity = Gravity.CENTER
+                            includeFontPadding = false
+                            fit(12, 17)
+                        }
+                        val value = getItem(position)
+                        row.label(value)
+                        row.setTextColor(color(value))
+                        return row
+                    }
+                }
+                choices.setOnItemClickListener { _, _, index, _ -> select(index) }
             }
             gap(8)
             button("Отмена", fill = INSET, ink = SOFT) { d.dismiss() }
         }
-        d.setContentView(ScrollView(this).apply { addView(list) })
+        d.setContentView(list)
         d.window?.apply {
             setGravity(Gravity.BOTTOM)
             setBackgroundDrawableResource(android.R.color.transparent)
@@ -556,6 +595,7 @@ class MainActivity : Activity() {
         }
         dialog(d)
         d.window?.setLayout(minOf(resources.displayMetrics.widthPixels - dp(20), dp(480)), WRAP)
+        return d
     }
 
     fun settings(action: String = Settings.ACTION_APPLICATION_DETAILS_SETTINGS) {

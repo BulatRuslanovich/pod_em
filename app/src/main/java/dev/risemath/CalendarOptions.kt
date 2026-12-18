@@ -69,19 +69,18 @@ fun MainActivity.selectTemplate() {
     val book = loadBook()
     val saved = book.alarms.filter { it.quickMinutes == 0 }.sortedBy { it.minute }
     if (saved.isEmpty()) return toast("Сначала сохрани будильник, который станет шаблоном")
-    val options = mutableListOf<Pair<String, () -> Unit>>()
-    fun apply(id: Int?) {
+    choiceSheet("Шаблон новых будильников", saved.size + 1, { index ->
+        if (index == 0) "Стандартные настройки" else {
+            val alarm = saved[index - 1]
+            clockText(alarm.minute) + "   " + alarm.title.ifBlank { alarm.soundName }.take(22)
+        }
+    }) { index ->
+        val id = saved.getOrNull(index - 1)?.id
         val current = loadBook()
         if (id == null || current.alarms.any { it.id == id })
             storeBook(current.copy(templateId = id))
         render()
     }
-    options += "Стандартные настройки" to { apply(null) }
-    for (alarm in saved) {
-        val name = clockText(alarm.minute) + "   " + alarm.title.ifBlank { alarm.soundName }.take(22)
-        options += name to { apply(alarm.id) }
-    }
-    options("Шаблон новых будильников", options)
 }
 
 // A one-day change belongs to the repeating alarm. It never creates a second

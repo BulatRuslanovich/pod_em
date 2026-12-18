@@ -67,6 +67,8 @@ class DeviceCheck : Instrumentation() {
             result.putString("missions", "OK")
             wakeQuestion()
             result.putString("wakeQuestion", "OK")
+            choices()
+            result.putString("choices", "OK")
             list()
             result.putString("scroll", "OK")
             ui {
@@ -506,6 +508,35 @@ class DeviceCheck : Instrumentation() {
             check(activity.loadBook() == Book() && activity.checkDigits.isEmpty())
             check(activity.page == Page.HOME && RingService.output == null)
         }
+    }
+
+    private fun choices() {
+        val requested = mutableSetOf<Int>()
+        var selected = -1
+        val dialog = ui {
+            activity.choiceSheet("Шаблоны", 4096, {
+                requested.add(it)
+                "Будильник $it"
+            }) { selected = it }
+        }
+        await { dialog.window?.decorView?.hasWindowFocus() == true }
+        val rows = ui {
+            val menu = dialog.window!!.decorView
+            check(menu.find { it is TextView && it.text == "Отмена" } != null)
+            val list = menu.find { it is ListView } as ListView
+            check(list.count == 4096 && list.childCount in 1..16 && requested.size < 32)
+            list.setSelectionFromTop(3000, 0)
+            list
+        }
+        frame()
+        ui {
+            check(rows.firstVisiblePosition == 3000 && requested.size < 64)
+            val first = rows.getChildAt(0) as TextView
+            check(first.text == "Будильник 3000")
+            rows.performItemClick(first, 3000, 3000L)
+            check(selected == 3000 && !dialog.isShowing)
+        }
+        await { activity.hasWindowFocus() }
     }
 
     private fun list() {
