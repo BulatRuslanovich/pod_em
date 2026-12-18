@@ -1,0 +1,10 @@
+<resources>
+    <string name="deferred">Отложено на %1$s</string>
+    <string name="system_level">Будильник  ·  %1$d%%</string>
+    <string name="percent">%1$d%%</string>
+    <string name="widget_label">Ближайший звонок</string>
+    <string name="widget_description">Показывает ближайший будильник и открывает редактор нового звонка.</string>
+    <string name="widget_add">Добавить будильник</string>
+    <string name="widget_example">07:30</string>
+    <string name="widget_example_day">Пн, 21 дек</string>
+</resources>

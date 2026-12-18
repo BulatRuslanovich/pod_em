@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="958" viewBox="0 0 1310 958" font-family="Noto Sans, Roboto, sans-serif">
+<title>Подъём 2.6</title>
+<desc>Макеты списка будильников, недельного плана и задания «Сумма».</desc>
+<defs><linearGradient id="back" x2="95%" y2="100%"><stop stop-color="#343148"/><stop offset="1" stop-color="#232035"/></linearGradient></defs>
+<rect width="100%" height="100%" rx="30" fill="url(#back)"/>
+<defs><clipPath id="logo"><rect x="40" y="21" width="54" height="54" rx="17"/></clipPath></defs><g clip-path="url(#logo)">
+<g transform="translate(26.5,7.5) scale(0.75,0.75)"><defs><linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="54" y1="14" x2="54" y2="86"><stop offset="0" stop-color="#252344" stop-opacity="1"/><stop offset="0.45" stop-color="#614577" stop-opacity="1"/><stop offset="0.68" stop-color="#DB8495" stop-opacity="1"/><stop offset="1" stop-color="#39294F" stop-opacity="1"/></linearGradient></defs><path d="M0,0H108V108H0Z" fill="url(#g0)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M0,35L24,47L30,45L49,55L67,54L79,46L85,49L108,32V82H0Z" fill="#9B729E" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M0,44L14,48L25,47L44,57L67,58L88,46L108,43V88H0Z" fill="#604776" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M21,31L22.1,33.9L25,35L22.1,36.1L21,39L19.9,36.1L17,35L19.9,33.9Z M84,32L84.7,34.3L87,35L84.7,35.7L84,38L83.3,35.7L81,35L83.3,34.3Z M64,21a1,1 0,1 0,2 0a1,1 0,1 0,-2 0Z" fill="#F0DBFE" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<g transform="translate(26.5,7.5) scale(0.75,0.75)"><path d="M32.5,58a21.5,21.5 0,1 1,43 0Z" fill="#FFBE83" fill-opacity="0.2" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="54" y1="41" x2="54" y2="58"><stop offset="0" stop-color="#FFF3C5" stop-opacity="1"/><stop offset="1" stop-color="#FFB171" stop-opacity="1"/></linearGradient></defs><path d="M37,58a17,17 0,1 1,34 0Z" fill="url(#g1)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M54,28V33 M33.4,36.5L37.1,40.1 M74.6,36.5L70.9,40.1" fill="none" fill-opacity="1.0" stroke="#FFDE9F" stroke-width="4.3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="miter"/><path d="M0,47Q18,47 33,55L41,58H65Q87,47 108,44V108H0Z" fill="#282243" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M32,58H76 M44,65H63" fill="none" fill-opacity="1.0" stroke="#FEC281" stroke-width="3.3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="miter"/><path d="M50,71H59 M51,77H54" fill="none" fill-opacity="1.0" stroke="#CFB2FA" stroke-width="3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="miter"/></g>
+</g>
+<text x="110" y="56.85" fill="#faf9ff" font-weight="700" font-size="31" text-anchor="start">Подъём</text>
+<text x="265" y="54.95" fill="#d7d1ed" font-weight="500" font-size="17" text-anchor="start">Будильник с заданиями</text>
+<text x="1267" y="52.6" fill="#d7d1ed" font-weight="500" font-size="16" text-anchor="end">Android   /   2.6      ·      Макеты экранов</text>
+<g transform="translate(40 96)">
+<rect x="0" y="0" width="390" height="824" rx="34" fill="#11111e" stroke="#696380"/>
+<g transform="translate(18.0,19.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M10,32a14,14 0,1 1,28 0Z M7,36h34v4h-34Z M22,5h4v8h-4Z M5,14l3,-3 6,6 -3,3Z M43,14l-3,-3 -6,6 3,3Z" fill="#ffb387" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="59" y="43.75" fill="#faf9ff" font-weight="700" font-size="25" text-anchor="start">Подъём</text>
+<rect x="218" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(230.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M6,5H18Q21,5 21,8V18Q21,21 18,21H6Q3,21 3,18V8Q3,5 6,5Z M7.5,3V7 M16.5,3V7 M3,10H21 M7.5,14H8 M12,14H12.5 M16,14H16.5 M7.5,17H8 M12,17H12.5" fill="none" fill-opacity="1.0" stroke="#faf9ff" stroke-width="1.8" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="272" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(284.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M20,14a8,8 0,1 0,-16,0a8,8 0,1 0,16,0 M12,14L15,10 M9,2H15 M12,2V6 M18,8L20.5,5.5" fill="none" fill-opacity="1.0" stroke="#faf9ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="326" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(338.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M3,6H8 M12,6H21 M3,12H14 M18,12H21 M3,18H6 M10,18H21 M12,6a2,2 0,1 0,-4,0a2,2 0,1 0,4,0 M18,12a2,2 0,1 0,-4,0a2,2 0,1 0,4,0 M10,18a2,2 0,1 0,-4,0a2,2 0,1 0,4,0" fill="none" fill-opacity="1.0" stroke="#faf9ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<defs><clipPath id="hero"><rect x="18" y="76" width="354" height="157" rx="26"/></clipPath></defs><g clip-path="url(#hero)">
+<g transform="translate(18,76) scale(0.9833333333333333,0.9573170731707317)"><defs><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="114"><stop offset="0" stop-color="#493F6E" stop-opacity="1"/><stop offset="0.28" stop-color="#9561A0" stop-opacity="1"/><stop offset="0.58" stop-color="#E48E94" stop-opacity="1"/><stop offset="1" stop-color="#FFD394" stop-opacity="1"/></linearGradient></defs><path d="M0,0H360V164H0Z" fill="url(#g2)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M144,53l.4,-.7 .6,.7 -.6,.7Z M278,50l.4,-.7 .6,.7 -.6,.7Z M173,25l.4,-.7 .6,.7 -.6,.7Z M304,37l.4,-.7 .6,.7 -.6,.7Z M284,26l.4,-.7 .6,.7 -.6,.7Z M204,50l.4,-.7 .6,.7 -.6,.7Z M309,46l.4,-.7 .6,.7 -.6,.7Z M279,11l.4,-.7 .6,.7 -.6,.7Z M305,47l.4,-.7 .6,.7 -.6,.7Z M213,17l.4,-.7 .6,.7 -.6,.7Z M223,12l.4,-.7 .6,.7 -.6,.7Z " fill="#FFF3EC" fill-opacity="0.24" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M288,4l.4,-.7 .6,.7 -.6,.7Z M303,54l.4,-.7 .6,.7 -.6,.7Z M182,32l.4,-.7 .6,.7 -.6,.7Z M333,3l.4,-.7 .6,.7 -.6,.7Z M240,7l.4,-.7 .6,.7 -.6,.7Z M323,21l.4,-.7 .6,.7 -.6,.7Z M149,35l.4,-.7 .6,.7 -.6,.7Z M207,49l.4,-.7 .6,.7 -.6,.7Z M130,29l.4,-.7 .6,.7 -.6,.7Z M352,19l.4,-.7 .6,.7 -.6,.7Z M194,25l.4,-.7 .6,.7 -.6,.7Z " fill="#FFF3EC" fill-opacity="0.48" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M220,17l.4,-.7 .6,.7 -.6,.7Z M221,57l.4,-.7 .6,.7 -.6,.7Z M250,43l.4,-.7 .6,.7 -.6,.7Z M189,25l.4,-.7 .6,.7 -.6,.7Z M277,34l.4,-.7 .6,.7 -.6,.7Z M304,14l.4,-.7 .6,.7 -.6,.7Z M202,29l.4,-.7 .6,.7 -.6,.7Z M357,57l.4,-.7 .6,.7 -.6,.7Z M272,24l.4,-.7 .6,.7 -.6,.7Z M165,32l.4,-.7 .6,.7 -.6,.7Z M349,16l.4,-.7 .6,.7 -.6,.7Z " fill="#FFF3EC" fill-opacity="0.72" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M217,23q0,3 3,3q-3,0 -3,3q0,-3 -3,-3q3,0 3,-3Z" fill="#FFF2CA" fill-opacity="0.85" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M170,46q0,3 3,3q-3,0 -3,3q0,-3 -3,-3q3,0 3,-3Z" fill="#FFF2CA" fill-opacity="0.85" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M335,42q0,3 3,3q-3,0 -3,3q0,-3 -3,-3q3,0 3,-3Z" fill="#FFF2CA" fill-opacity="0.85" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M258,11q0,3 3,3q-3,0 -3,3q0,-3 -3,-3q3,0 3,-3Z" fill="#FFF2CA" fill-opacity="0.85" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M215,81a64,64 0,1 0,128,0a64,64 0,1 0,-128,0Z" fill="#FFDD99" fill-opacity="0.065" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M226,81a53,53 0,1 0,106,0a53,53 0,1 0,-106,0Z" fill="#FFDD99" fill-opacity="0.095" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M237,81a42,42 0,1 0,84,0a42,42 0,1 0,-84,0Z" fill="#FFDD99" fill-opacity="0.15" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M248,81a31,31 0,1 0,62,0a31,31 0,1 0,-62,0Z" fill="#FFF1BA" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M198,61Q207,57 220,58Q227,60 232,60L249,62Z M277,77L300,73Q309,70 321,72Q327,70 347,76Z M216,83L246,80L258,82L271,83Z M168,72L194,70L208,72Z" fill="#FFE4DB" fill-opacity="0.43" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M125,89L167,73L191,77L211,70L227,81L246,86L263,97L275,96L300,87L319,68L328,70L344,61L360,65V128H125Z" fill="#BF7693" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M87,84L123,73L159,83L188,75L208,85L219,85L240,97L261,104L285,102L309,92L334,76L344,76L360,64V123H87Z" fill="#915987" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M120,74Q170,62 202,91T269,112Q295,110 322,95L360,72V123H120Z" fill="#68497D" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><defs><linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="111" x2="0" y2="164"><stop offset="0" stop-color="#FFBF9E" stop-opacity="1"/><stop offset="0.42" stop-color="#B37BA0" stop-opacity="1"/><stop offset="1" stop-color="#564572" stop-opacity="1"/></linearGradient></defs><path d="M71,111H360V164H71Z" fill="url(#g3)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M220,113h13l-4,0.8h-12Z M221,137h15l-4,0.8h-12Z M243,115h12l-4,0.8h-12Z M319,114h18l-4,0.8h-12Z M330,113h20l-4,0.8h-12Z M265,136h6l-4,0.8h-12Z M226,142h11l-4,0.8h-12Z M291,140h18l-4,0.8h-12Z M226,114h12l-4,0.8h-12Z M298,130h10l-4,0.8h-12Z M334,123h11l-4,0.8h-12Z M231,120h16l-4,0.8h-12Z M219,111h18l-4,0.8h-12Z M210,124h13l-4,0.8h-12Z M260,123h6l-4,0.8h-12Z M318,131h10l-4,0.8h-12Z M256,133h3l-4,0.8h-12Z " fill="#FFE6BB" fill-opacity="0.25" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M282,144h7l-4,0.8h-12Z M257,135h13l-4,0.8h-12Z M281,130h8l-4,0.8h-12Z M252,128h18l-4,0.8h-12Z M284,121h19l-4,0.8h-12Z M275,137h3l-4,0.8h-12Z M256,133h9l-4,0.8h-12Z M278,143h14l-4,0.8h-12Z M253,140h20l-4,0.8h-12Z M271,124h3l-4,0.8h-12Z M255,133h7l-4,0.8h-12Z M277,117h4l-4,0.8h-12Z M253,118h13l-4,0.8h-12Z M271,145h14l-4,0.8h-12Z M253,111h19l-4,0.8h-12Z M258,123h9l-4,0.8h-12Z M275,128h5l-4,0.8h-12Z " fill="#FFE6BB" fill-opacity="0.57" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M270,115h10l-4,0.8h-12Z M252,120h6l-4,0.8h-12Z M271,120h3l-4,0.8h-12Z M272,146h5l-4,0.8h-12Z M260,146h17l-4,0.8h-12Z M266,115h17l-4,0.8h-12Z M277,118h6l-4,0.8h-12Z M278,145h20l-4,0.8h-12Z M284,148h12l-4,0.8h-12Z M269,138h14l-4,0.8h-12Z M261,119h16l-4,0.8h-12Z M257,118h11l-4,0.8h-12Z M282,144h11l-4,0.8h-12Z M270,119h19l-4,0.8h-12Z M282,146h10l-4,0.8h-12Z M251,143h5l-4,0.8h-12Z M279,120h15l-4,0.8h-12Z " fill="#FFE6BB" fill-opacity="0.57" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M0,76C60,72 164,61 201,93Q214,103 244,112H0Z M360,78Q345,81 330,95T289,113H360Z" fill="#483668" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M306,98.0l2.4,8h-1.2l2.4,8h-7.2l2.4,-8h-1.2Z M310,95.8l2.4,8h-1.2l2.4,8h-7.2l2.4,-8h-1.2Z M314,102.6l1.1,3.5h-0.6l1.1,3.5h-3.3l1.1,-3.5h-0.6Z M318,88.4l2.9,9.5h-1.4l2.9,9.5h-8.7l2.9,-9.5h-1.4Z M322,84.2l3.1,10.5h-1.6l3.1,10.5h-9.3l3.1,-10.5h-1.6Z M326,91.0l1.8,6h-0.9l1.8,6h-5.4l1.8,-6h-0.9Z M330,92.8l1.2,4h-0.6l1.2,4h-3.6l1.2,-4h-0.6Z M334,83.6l2.2,7.5h-1.1l2.2,7.5h-6.6l2.2,-7.5h-1.1Z M338,73.4l3.4,11.5h-1.7l3.4,11.5h-10.2l3.4,-11.5h-1.7Z M342,88.2l0.9,3h-0.5l0.9,3h-2.7l0.9,-3h-0.5Z M346,78.0l2.1,7h-1.1l2.1,7h-6.3l2.1,-7h-1.1Z M350,72.8l2.5,8.5h-1.2l2.5,8.5h-7.5l2.5,-8.5h-1.2Z M354,71.6l2.4,8h-1.2l2.4,8h-7.2l2.4,-8h-1.2Z M358,63.400000000000006l3.3,11h-1.6l3.3,11h-9.9l3.3,-11h-1.6Z " fill="#303154" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M360,80L360,117L290,117Q315,112 330,98Z" fill="#303154" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M166,94.0l1.1,3.5h-0.6l1.1,3.5h-3.3l1.1,-3.5h-0.6Z M170,89.5l1.9,6.5h-0.9l1.9,6.5h-5.7l1.9,-6.5h-0.9Z M174,86.0l2.7,9h-1.4l2.7,9h-8.1l2.7,-9h-1.4Z M178,86.6l2.9,9.5h-1.4l2.9,9.5h-8.7l2.9,-9.5h-1.4Z M182,93.1l2.1,7h-1.1l2.1,7h-6.3l2.1,-7h-1.1Z M186,94.6l2.1,7h-1.1l2.1,7h-6.3l2.1,-7h-1.1Z M190,100.1l1.5,5h-0.8l1.5,5h-4.5l1.5,-5h-0.8Z M194,89.6l3.3,11h-1.6l3.3,11h-9.9l3.3,-11h-1.6Z M198,91.2l3.3,11h-1.6l3.3,11h-9.9l3.3,-11h-1.6Z M202,104.7l1.5,5h-0.8l1.5,5h-4.5l1.5,-5h-0.8Z M206,94.2l3.3,11h-1.6l3.3,11h-9.9l3.3,-11h-1.6Z M210,99.7l2.7,9h-1.4l2.7,9h-8.1l2.7,-9h-1.4Z M214,110.2l1.3,4.5h-0.7l1.3,4.5h-3.9l1.3,-4.5h-0.7Z " fill="#302E53" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M0,84Q161,76 199,109L238,122H0Z M360,96Q337,105 324,115T276,135L360,142Z" fill="#302E53" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M0,124Q105,83 218,138T360,133V164H0Z" fill="#252540" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M312,140.0l3.0,10h-1.5l3.0,10h-9.0l3.0,-10h-1.5Z M316,140.8l2.4,8h-1.2l2.4,8h-7.2l2.4,-8h-1.2Z M320,132.6l3.1,10.5h-1.6l3.1,10.5h-9.3l3.1,-10.5h-1.6Z M324,140.4l1.5,5h-0.8l1.5,5h-4.5l1.5,-5h-0.8Z M328,136.2l1.6,5.5h-0.8l1.6,5.5h-4.8l1.6,-5.5h-0.8Z M332,121.0l3.4,11.5h-1.7l3.4,11.5h-10.2l3.4,-11.5h-1.7Z M336,130.8l1.5,5h-0.8l1.5,5h-4.5l1.5,-5h-0.8Z M340,115.6l3.3,11h-1.6l3.3,11h-9.9l3.3,-11h-1.6Z M344,115.4l2.9,9.5h-1.4l2.9,9.5h-8.7l2.9,-9.5h-1.4Z M348,117.19999999999999l2.1,7h-1.1l2.1,7h-6.3l2.1,-7h-1.1Z M352,105.0l3.4,11.5h-1.7l3.4,11.5h-10.2l3.4,-11.5h-1.7Z M356,115.8l1.3,4.5h-0.7l1.3,4.5h-3.9l1.3,-4.5h-0.7Z M360,107.6l2.1,7h-1.1l2.1,7h-6.3l2.1,-7h-1.1Z " fill="#1C1C37" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M250,164Q321,164 360,109V164Z" fill="#1C1C37" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><defs><linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="353" y2="0"><stop offset="0" stop-color="#2B2848" stop-opacity="1.0"/><stop offset="0.32" stop-color="#2F2B50" stop-opacity="0.9490196078431372"/><stop offset="0.56" stop-color="#332C52" stop-opacity="0.6745098039215687"/><stop offset="0.77" stop-color="#342B52" stop-opacity="0.0"/><stop offset="1" stop-color="#342B52" stop-opacity="0.0"/></linearGradient></defs><path d="M0,0H360V164H0Z" fill="url(#g4)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><defs><linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="164"><stop offset="0" stop-color="#21203B" stop-opacity="0.0"/><stop offset="1" stop-color="#21203B" stop-opacity="0.5411764705882353"/></linearGradient></defs><path d="M0,0H360V164H0Z" fill="url(#g5)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+</g>
+<g transform="translate(38.0,98.0) scale(0.7083333333333334,0.7083333333333334)"><path d="M20.5,13a8.5,8.5 0,1 0,-17,0a8.5,8.5 0,1 0,17,0 M12,8V13L15.5,15 M2,6L6,2 M18,2L22,6 M6,19L4,21 M18,19L20,21" fill="none" fill-opacity="1.0" stroke="#ffc79b" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="62" y="111.9" fill="#ffffff" font-weight="500" font-size="14" text-anchor="start">Ближайший звонок</text>
+<text x="37" y="169.55" fill="#ffffff" font-weight="700" font-size="53" text-anchor="start">07:30</text>
+<text x="38" y="205.9" fill="#ffffff" font-weight="500" font-size="14" text-anchor="start">Сегодня  ·  через 1 ч 10 мин</text>
+<text x="18" y="276" fill="#faf9ff" font-weight="700" font-size="20" text-anchor="start">Будильники</text>
+<rect x="161" y="256" width="28" height="26" rx="13" fill="#373151" stroke="none"/>
+<text x="175" y="273.55" fill="#bfb2ff" font-weight="700" font-size="13" text-anchor="middle">5</text>
+<defs><clipPath id="feed"><rect x="18" y="295" width="354" height="449"/></clipPath></defs><g clip-path="url(#feed)">
+<rect x="18" y="295" width="354" height="153" rx="23" fill="#202032" stroke="none"/>
+<text x="36" y="325.25" fill="#ffb387" font-weight="700" font-size="15" text-anchor="start">На работу</text>
+<text x="36" y="371.95" fill="#faf9ff" font-weight="700" font-size="37" text-anchor="start">07:30</text>
+<rect x="302" y="344" width="52" height="30" rx="15" fill="#ffb387" stroke="none"/>
+<rect x="327" y="347" width="24" height="24" rx="12" fill="#11111e" stroke="none"/>
+<text x="36" y="398.25" fill="#bfb2ff" font-weight="500" font-size="15" text-anchor="start">По будням</text>
+<g transform="translate(36.0,415.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M10,5Q11,13 18,14Q11,15 10,22Q9,15 2,14Q9,13 10,5Z M18,2V8 M15,5H21" fill="none" fill-opacity="1.0" stroke="#b6b5cd" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="58" y="427.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">3 задания</text>
+<rect x="137" y="416" width="1" height="14" rx="0" fill="#36364a" stroke="none"/>
+<g transform="translate(150.0,415.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M8,18V5L20,3V16 M8,8L20,6 M8,18a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0 M20,16a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0" fill="none" fill-opacity="1.0" stroke="#b6b5cd" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="172" y="427.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Рассвет</text>
+<g transform="translate(337.5,414.5) scale(0.3541666666666667,0.3541666666666667)"><path d="M10,32a14,14 0,1 1,28 0Z M7,36h34v4h-34Z M22,5h4v8h-4Z M5,14l3,-3 6,6 -3,3Z M43,14l-3,-3 -6,6 3,3Z" fill="#ffb387" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<rect x="18" y="460" width="354" height="153" rx="23" fill="#202032" stroke="none"/>
+<text x="36" y="490.25" fill="#ffb387" font-weight="700" font-size="15" text-anchor="start">Собрать вещи</text>
+<text x="36" y="536.95" fill="#faf9ff" font-weight="700" font-size="37" text-anchor="start">08:15</text>
+<rect x="302" y="509" width="52" height="30" rx="15" fill="#ffb387" stroke="none"/>
+<rect x="327" y="512" width="24" height="24" rx="12" fill="#11111e" stroke="none"/>
+<text x="36" y="563.25" fill="#bfb2ff" font-weight="500" font-size="15" text-anchor="start">Сегодня</text>
+<g transform="translate(36.0,580.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M3,18V13H7V18Z M10,18V9H14V18Z M17,18V14H21V18Z M16.7,6C16.7,2.7 22.2,3 21.3,6.1C21,7.3 19,7.3 19,9 M19,11H19.05" fill="none" fill-opacity="1.0" stroke="#b6b5cd" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="58" y="592.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">2 задания</text>
+<rect x="137" y="581" width="1" height="14" rx="0" fill="#36364a" stroke="none"/>
+<g transform="translate(150.0,580.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M8,18V5L20,3V16 M8,8L20,6 M8,18a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0 M20,16a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0" fill="none" fill-opacity="1.0" stroke="#b6b5cd" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="172" y="592.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Капли</text>
+<rect x="18" y="625" width="354" height="153" rx="23" fill="#202032" stroke="none"/>
+<text x="36" y="655.25" fill="#ffb387" font-weight="700" font-size="15" text-anchor="start">Пора выходить</text>
+<text x="36" y="701.95" fill="#faf9ff" font-weight="700" font-size="37" text-anchor="start">08:45</text>
+<rect x="302" y="674" width="52" height="30" rx="15" fill="#ffb387" stroke="none"/>
+<rect x="327" y="677" width="24" height="24" rx="12" fill="#11111e" stroke="none"/>
+<text x="36" y="728.25" fill="#bfb2ff" font-weight="500" font-size="15" text-anchor="start">По будням</text>
+<g transform="translate(36.0,745.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M3,6.5H10 M6.5,3V10 M14,6.5H21 M4,15L9,20 M4,20L9,15 M14,16H21 M14,20H21" fill="none" fill-opacity="1.0" stroke="#b6b5cd" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="58" y="757.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">1 задание</text>
+<rect x="137" y="746" width="1" height="14" rx="0" fill="#36364a" stroke="none"/>
+<g transform="translate(150.0,745.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M8,18V5L20,3V16 M8,8L20,6 M8,18a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0 M20,16a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0" fill="none" fill-opacity="1.0" stroke="#b6b5cd" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="172" y="757.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Пульс</text>
+</g>
+<rect x="18" y="754" width="354" height="56" rx="19" fill="#ffb387" stroke="none"/>
+<g transform="translate(91.5,771.5) scale(0.875,0.875)"><path d="M5,12H19 M12,5V19" fill="none" fill-opacity="1.0" stroke="#11111e" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="209" y="787.6" fill="#11111e" font-weight="700" font-size="16" text-anchor="middle">Добавить будильник</text>
+</g>
+<g transform="translate(460 96)">
+<rect x="0" y="0" width="390" height="824" rx="34" fill="#11111e" stroke="#696380"/>
+<rect x="18" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(30.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M20,12H4 M11,5L4,12L11,19" fill="none" fill-opacity="1.0" stroke="#faf9ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="195" y="41.65" fill="#faf9ff" font-weight="700" font-size="19" text-anchor="middle">План на неделю</text>
+<rect x="18" y="78" width="47.1429" height="87" rx="18" fill="#ffb387" stroke="none"/>
+<text x="41.5714" y="104.55" fill="#11111e" font-weight="700" font-size="13" text-anchor="middle">Пт</text>
+<text x="41.5714" y="133" fill="#11111e" font-weight="700" font-size="20" text-anchor="middle">18</text>
+<rect x="38.5714" y="148" width="6" height="6" rx="3" fill="#11111e" stroke="none"/>
+<rect x="69.1429" y="78" width="47.1429" height="87" rx="18" fill="#202032" stroke="none"/>
+<text x="92.7143" y="104.55" fill="#b6b5cd" font-weight="700" font-size="13" text-anchor="middle">Сб</text>
+<text x="92.7143" y="133" fill="#bfb2ff" font-weight="700" font-size="20" text-anchor="middle">19</text>
+<rect x="89.7143" y="148" width="6" height="6" rx="3" fill="#ffb387" stroke="none"/>
+<rect x="120.286" y="78" width="47.1429" height="87" rx="18" fill="#202032" stroke="none"/>
+<text x="143.857" y="104.55" fill="#b6b5cd" font-weight="700" font-size="13" text-anchor="middle">Вс</text>
+<text x="143.857" y="133" fill="#bfb2ff" font-weight="700" font-size="20" text-anchor="middle">20</text>
+<rect x="140.857" y="148" width="6" height="6" rx="3" fill="#ffb387" stroke="none"/>
+<rect x="171.429" y="78" width="47.1429" height="87" rx="18" fill="#202032" stroke="none"/>
+<text x="195" y="104.55" fill="#b6b5cd" font-weight="700" font-size="13" text-anchor="middle">Пн</text>
+<text x="195" y="133" fill="#faf9ff" font-weight="700" font-size="20" text-anchor="middle">21</text>
+<rect x="192" y="148" width="6" height="6" rx="3" fill="#ffb387" stroke="none"/>
+<rect x="222.571" y="78" width="47.1429" height="87" rx="18" fill="#202032" stroke="none"/>
+<text x="246.143" y="104.55" fill="#b6b5cd" font-weight="700" font-size="13" text-anchor="middle">Вт</text>
+<text x="246.143" y="133" fill="#faf9ff" font-weight="700" font-size="20" text-anchor="middle">22</text>
+<rect x="243.143" y="148" width="6" height="6" rx="3" fill="#ffb387" stroke="none"/>
+<rect x="273.714" y="78" width="47.1429" height="87" rx="18" fill="#202032" stroke="none"/>
+<text x="297.286" y="104.55" fill="#b6b5cd" font-weight="700" font-size="13" text-anchor="middle">Ср</text>
+<text x="297.286" y="133" fill="#faf9ff" font-weight="700" font-size="20" text-anchor="middle">23</text>
+<rect x="294.286" y="148" width="6" height="6" rx="3" fill="#ffb387" stroke="none"/>
+<rect x="324.857" y="78" width="47.1429" height="87" rx="18" fill="#202032" stroke="none"/>
+<text x="348.429" y="104.55" fill="#b6b5cd" font-weight="700" font-size="13" text-anchor="middle">Чт</text>
+<text x="348.429" y="133" fill="#faf9ff" font-weight="700" font-size="20" text-anchor="middle">24</text>
+<rect x="345.429" y="148" width="6" height="6" rx="3" fill="#ffb387" stroke="none"/>
+<text x="18" y="213" fill="#faf9ff" font-weight="700" font-size="20" text-anchor="start">Пятница, 18 декабря</text>
+<text x="372" y="210.55" fill="#bfb2ff" font-weight="700" font-size="13" text-anchor="end">3 события</text>
+<rect x="18" y="237" width="354" height="78" rx="20" fill="#202032" stroke="none"/>
+<text x="71" y="284.4" fill="#ffb387" font-weight="700" font-size="24" text-anchor="middle">07:30</text>
+<text x="122" y="269.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">На работу</text>
+<text x="122" y="292.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">3 задания  ·  Рассвет</text>
+<g transform="translate(332.5,266.5) scale(0.7916666666666666,0.7916666666666666)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="18" y="325" width="354" height="78" rx="20" fill="#202032" stroke="none"/>
+<text x="71" y="372.4" fill="#ffb387" font-weight="700" font-size="24" text-anchor="middle">08:15</text>
+<text x="122" y="357.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Собрать вещи</text>
+<text x="122" y="380.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">2 задания  ·  Капли</text>
+<g transform="translate(332.5,354.5) scale(0.7916666666666666,0.7916666666666666)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="18" y="413" width="354" height="78" rx="20" fill="#202032" stroke="none"/>
+<text x="71" y="460.4" fill="#ffb387" font-weight="700" font-size="24" text-anchor="middle">14:45</text>
+<text x="122" y="445.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Обеденный перерыв</text>
+<text x="122" y="468.55" fill="#bfb2ff" font-weight="500" font-size="13" text-anchor="start">Перенос  ·  обычно 14:20</text>
+<g transform="translate(332.5,442.5) scale(0.7916666666666666,0.7916666666666666)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="18" y="501" width="354" height="78" rx="20" fill="#202032" stroke="none"/>
+<text x="71" y="548.4" fill="#9898b4" font-weight="700" font-size="24" text-anchor="middle">08:45</text>
+<rect x="37" y="538" width="68" height="2" rx="1" fill="#9898b4" stroke="none"/>
+<text x="122" y="533.6" fill="#b6b5cd" font-weight="700" font-size="16" text-anchor="start">Пора выходить</text>
+<text x="122" y="556.55" fill="#bfb2ff" font-weight="500" font-size="13" text-anchor="start">Нажми, чтобы вернуть</text>
+<g transform="translate(332.5,530.5) scale(0.7916666666666666,0.7916666666666666)"><path d="M4,10V8Q4,5 7,5H19L16,2 M19,5L16,8 M20,14V16Q20,19 17,19H5L8,22 M5,19L8,16" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="18" y="754" width="354" height="56" rx="19" fill="#ffb387" stroke="none"/>
+<g transform="translate(78.5,771.5) scale(0.875,0.875)"><path d="M5,12H19 M12,5V19" fill="none" fill-opacity="1.0" stroke="#11111e" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="209" y="787.6" fill="#11111e" font-weight="700" font-size="16" text-anchor="middle">Добавить на этот день</text>
+</g>
+<g transform="translate(880 96)">
+<rect x="0" y="0" width="390" height="824" rx="34" fill="#11111e" stroke="#696380"/>
+<g transform="translate(18.0,19.0) scale(1.3333333333333333,1.3333333333333333)"><path d="M3,9H7L12,4V20L7,15H3Z M16,9L22,15 M22,9L16,15" fill="none" fill-opacity="1.0" stroke="#ffb387" stroke-width="1.9" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="60" y="41.3" fill="#faf9ff" font-weight="700" font-size="18" text-anchor="start">Тренировка</text>
+<text x="372" y="41.65" fill="#ffb387" font-weight="700" font-size="19" text-anchor="end">06:20</text>
+<rect x="18" y="125" width="114.67" height="6" rx="3" fill="#91dfc2" stroke="none"/>
+<rect x="137.67" y="125" width="114.67" height="6" rx="3" fill="#91dfc2" stroke="none"/>
+<rect x="257.34" y="125" width="114.67" height="6" rx="3" fill="#ffb387" stroke="none"/>
+<text x="18" y="164.6" fill="#bfb2ff" font-weight="700" font-size="16" text-anchor="start">Сумма</text>
+<text x="372" y="164.25" fill="#b6b5cd" font-weight="500" font-size="15" text-anchor="end">3 из 3</text>
+<text x="195" y="215.15" fill="#faf9ff" font-weight="700" font-size="29" text-anchor="middle">Набери 54</text>
+<rect x="18" y="239" width="354" height="60" rx="18" fill="#202032" stroke="none"/>
+<text x="195" y="277.05" fill="#ffb387" font-weight="700" font-size="23" text-anchor="middle">10  +  31  +  ?  =  54</text>
+<text x="195" y="329.25" fill="#b6b5cd" font-weight="500" font-size="15" text-anchor="middle">Нажми повторно, чтобы снять выбор</text>
+<rect x="33.5" y="350" width="101" height="101" rx="19" fill="#303046" stroke="none"/>
+<text x="84" y="409.6" fill="#b6b5cd" font-weight="700" font-size="26" text-anchor="middle">29</text>
+<rect x="144.5" y="350" width="101" height="101" rx="19" fill="#303046" stroke="none"/>
+<text x="195" y="409.6" fill="#b6b5cd" font-weight="700" font-size="26" text-anchor="middle">32</text>
+<rect x="255.5" y="350" width="101" height="101" rx="19" fill="#bfb2ff" stroke="none"/>
+<text x="306" y="409.6" fill="#11111e" font-weight="700" font-size="26" text-anchor="middle">10</text>
+<rect x="33.5" y="461" width="101" height="101" rx="19" fill="#303046" stroke="none"/>
+<text x="84" y="520.6" fill="#b6b5cd" font-weight="700" font-size="26" text-anchor="middle">13</text>
+<rect x="144.5" y="461" width="101" height="101" rx="19" fill="#303046" stroke="none"/>
+<text x="195" y="520.6" fill="#b6b5cd" font-weight="700" font-size="26" text-anchor="middle">8</text>
+<rect x="255.5" y="461" width="101" height="101" rx="19" fill="#bfb2ff" stroke="none"/>
+<text x="306" y="520.6" fill="#11111e" font-weight="700" font-size="26" text-anchor="middle">31</text>
+<rect x="33.5" y="572" width="101" height="101" rx="19" fill="#303046" stroke="none"/>
+<text x="84" y="631.6" fill="#b6b5cd" font-weight="700" font-size="26" text-anchor="middle">30</text>
+<rect x="144.5" y="572" width="101" height="101" rx="19" fill="#303046" stroke="none"/>
+<text x="195" y="631.6" fill="#b6b5cd" font-weight="700" font-size="26" text-anchor="middle">21</text>
+<rect x="255.5" y="572" width="101" height="101" rx="19" fill="#303046" stroke="none"/>
+<text x="306" y="631.6" fill="#b6b5cd" font-weight="700" font-size="26" text-anchor="middle">27</text>
+<rect x="18" y="754" width="354" height="56" rx="19" fill="#202032" stroke="none"/>
+<text x="195" y="787.6" fill="#b6b5cd" font-weight="700" font-size="16" text-anchor="middle">Закончить тренировку</text>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+<data-extraction-rules xmlns:tools="http://schemas.android.com/tools">
+    <!-- The alarm lives in device-protected preferences. Lint 8.2's domain
+         list omits the device_* domains supported by data-extraction-rules. -->
+    <cloud-backup>
+        <exclude domain="device_sharedpref" path="." tools:ignore="FullBackupContent"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="device_sharedpref" path="." tools:ignore="FullBackupContent"/>
+    </device-transfer>
+</data-extraction-rules>

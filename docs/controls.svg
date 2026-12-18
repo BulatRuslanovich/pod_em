@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="958" viewBox="0 0 1310 958" font-family="Noto Sans, Roboto, sans-serif">
+<title>Подъём 2.6</title>
+<desc>Макеты редактора, выбора мелодии и журнала звонков.</desc>
+<defs><linearGradient id="back" x2="95%" y2="100%"><stop stop-color="#343148"/><stop offset="1" stop-color="#232035"/></linearGradient></defs>
+<rect width="100%" height="100%" rx="30" fill="url(#back)"/>
+<defs><clipPath id="logo"><rect x="40" y="21" width="54" height="54" rx="17"/></clipPath></defs><g clip-path="url(#logo)">
+<g transform="translate(26.5,7.5) scale(0.75,0.75)"><defs><linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="54" y1="14" x2="54" y2="86"><stop offset="0" stop-color="#252344" stop-opacity="1"/><stop offset="0.45" stop-color="#614577" stop-opacity="1"/><stop offset="0.68" stop-color="#DB8495" stop-opacity="1"/><stop offset="1" stop-color="#39294F" stop-opacity="1"/></linearGradient></defs><path d="M0,0H108V108H0Z" fill="url(#g0)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M0,35L24,47L30,45L49,55L67,54L79,46L85,49L108,32V82H0Z" fill="#9B729E" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M0,44L14,48L25,47L44,57L67,58L88,46L108,43V88H0Z" fill="#604776" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M21,31L22.1,33.9L25,35L22.1,36.1L21,39L19.9,36.1L17,35L19.9,33.9Z M84,32L84.7,34.3L87,35L84.7,35.7L84,38L83.3,35.7L81,35L83.3,34.3Z M64,21a1,1 0,1 0,2 0a1,1 0,1 0,-2 0Z" fill="#F0DBFE" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<g transform="translate(26.5,7.5) scale(0.75,0.75)"><path d="M32.5,58a21.5,21.5 0,1 1,43 0Z" fill="#FFBE83" fill-opacity="0.2" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="54" y1="41" x2="54" y2="58"><stop offset="0" stop-color="#FFF3C5" stop-opacity="1"/><stop offset="1" stop-color="#FFB171" stop-opacity="1"/></linearGradient></defs><path d="M37,58a17,17 0,1 1,34 0Z" fill="url(#g1)" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M54,28V33 M33.4,36.5L37.1,40.1 M74.6,36.5L70.9,40.1" fill="none" fill-opacity="1.0" stroke="#FFDE9F" stroke-width="4.3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="miter"/><path d="M0,47Q18,47 33,55L41,58H65Q87,47 108,44V108H0Z" fill="#282243" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M32,58H76 M44,65H63" fill="none" fill-opacity="1.0" stroke="#FEC281" stroke-width="3.3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="miter"/><path d="M50,71H59 M51,77H54" fill="none" fill-opacity="1.0" stroke="#CFB2FA" stroke-width="3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="miter"/></g>
+</g>
+<text x="110" y="56.85" fill="#faf9ff" font-weight="700" font-size="31" text-anchor="start">Подъём</text>
+<text x="265" y="54.95" fill="#d7d1ed" font-weight="500" font-size="17" text-anchor="start">Настройка и проверка</text>
+<text x="1267" y="52.6" fill="#d7d1ed" font-weight="500" font-size="16" text-anchor="end">Android   /   2.6      ·      Макеты экранов</text>
+<g transform="translate(40 96)">
+<rect x="0" y="0" width="390" height="824" rx="34" fill="#11111e" stroke="#696380"/>
+<rect x="18" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(30.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M20,12H4 M11,5L4,12L11,19" fill="none" fill-opacity="1.0" stroke="#faf9ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="195" y="41.65" fill="#faf9ff" font-weight="700" font-size="19" text-anchor="middle">Будильник</text>
+<rect x="326" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(338.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M6,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0 M13.5,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0 M21,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0" fill="#faf9ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<rect x="18" y="116" width="354" height="64" rx="20" fill="#202032" stroke="none"/>
+<text x="139" y="99.45" fill="#85849a" font-weight="500" font-size="27" text-anchor="middle">06</text>
+<text x="139" y="165.5" fill="#faf9ff" font-weight="500" font-size="50" text-anchor="middle">07</text>
+<text x="139" y="215.45" fill="#85849a" font-weight="500" font-size="27" text-anchor="middle">08</text>
+<text x="250" y="99.45" fill="#85849a" font-weight="500" font-size="27" text-anchor="middle">29</text>
+<text x="250" y="165.5" fill="#faf9ff" font-weight="500" font-size="50" text-anchor="middle">30</text>
+<text x="250" y="215.45" fill="#85849a" font-weight="500" font-size="27" text-anchor="middle">31</text>
+<text x="195" y="161.3" fill="#ffb387" font-weight="700" font-size="38" text-anchor="middle">:</text>
+<g transform="translate(339.5,138.5) scale(0.7916666666666666,0.7916666666666666)"><path d="M3,21L8,20L20,8Q21.7,6.3 20,4L19,3Q17,2 15.5,3.5L4,15Z M13,6L17.5,10.5" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="195" y="245.9" fill="#ffb387" font-weight="500" font-size="14" text-anchor="middle">Сегодня  ·  через 1 ч 10 мин</text>
+<rect x="18" y="269" width="354" height="156" rx="23" fill="#202032" stroke="none"/>
+<text x="34" y="302.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Повтор</text>
+<text x="335" y="301.9" fill="#bfb2ff" font-weight="500" font-size="14" text-anchor="end">По будням</text>
+<g transform="translate(340.0,289.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="34" y="320" width="42.5714" height="42" rx="21" fill="#bfb2ff" stroke="none"/>
+<text x="55.2857" y="346.25" fill="#11111e" font-weight="700" font-size="15" text-anchor="middle">Пн</text>
+<rect x="80.5714" y="320" width="42.5714" height="42" rx="21" fill="#bfb2ff" stroke="none"/>
+<text x="101.857" y="346.25" fill="#11111e" font-weight="700" font-size="15" text-anchor="middle">Вт</text>
+<rect x="127.143" y="320" width="42.5714" height="42" rx="21" fill="#bfb2ff" stroke="none"/>
+<text x="148.429" y="346.25" fill="#11111e" font-weight="700" font-size="15" text-anchor="middle">Ср</text>
+<rect x="173.714" y="320" width="42.5714" height="42" rx="21" fill="#bfb2ff" stroke="none"/>
+<text x="195" y="346.25" fill="#11111e" font-weight="700" font-size="15" text-anchor="middle">Чт</text>
+<rect x="220.286" y="320" width="42.5714" height="42" rx="21" fill="#bfb2ff" stroke="none"/>
+<text x="241.571" y="346.25" fill="#11111e" font-weight="700" font-size="15" text-anchor="middle">Пт</text>
+<rect x="266.857" y="320" width="42.5714" height="42" rx="21" fill="#303046" stroke="none"/>
+<text x="288.143" y="346.25" fill="#ffb387" font-weight="700" font-size="15" text-anchor="middle">Сб</text>
+<rect x="313.429" y="320" width="42.5714" height="42" rx="21" fill="#303046" stroke="none"/>
+<text x="334.714" y="346.25" fill="#ffb387" font-weight="700" font-size="15" text-anchor="middle">Вс</text>
+<rect x="34" y="371" width="322" height="0.6" rx="0" fill="#36364a" stroke="none"/>
+<g transform="translate(34.0,386.5) scale(0.7916666666666666,0.7916666666666666)"><path d="M6,5H18Q21,5 21,8V18Q21,21 18,21H6Q3,21 3,18V8Q3,5 6,5Z M7.5,3V7 M16.5,3V7 M3,10H21 M7.5,14H8 M12,14H12.5 M16,14H16.5 M7.5,17H8 M12,17H12.5" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.8" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="62" y="401.25" fill="#faf9ff" font-weight="700" font-size="15" text-anchor="start">Пауза</text>
+<text x="335" y="400.9" fill="#bfb2ff" font-weight="500" font-size="14" text-anchor="end">Без паузы</text>
+<g transform="translate(340.0,388.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="18" y="439" width="354" height="207" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="458" width="36" height="36" rx="12" fill="#443039" stroke="none"/>
+<g transform="translate(41.5,465.5) scale(0.875,0.875)"><path d="M8,18V5L20,3V16 M8,8L20,6 M8,18a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0 M20,16a3,2.5 0,1 0,-6,0a3,2.5 0,1 0,6,0" fill="none" fill-opacity="1.0" stroke="#ffb387" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="83" y="470.6" fill="#faf9ff" font-weight="500" font-size="16" text-anchor="start">Мелодия</text>
+<text x="83" y="491.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">Берег  ·  90%</text>
+<g transform="translate(338.0,467.0) scale(0.75,0.75)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#9898b4" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="83" y="509" width="273" height="0.6" rx="0" fill="#36364a" stroke="none"/>
+<rect x="34" y="524" width="36" height="36" rx="12" fill="#373151" stroke="none"/>
+<g transform="translate(41.5,531.5) scale(0.875,0.875)"><path d="M10,5Q11,13 18,14Q11,15 10,22Q9,15 2,14Q9,13 10,5Z M18,2V8 M15,5H21" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="83" y="536.6" fill="#faf9ff" font-weight="500" font-size="16" text-anchor="start">Задания</text>
+<text x="83" y="557.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">Микс  ·  3 задания</text>
+<g transform="translate(338.0,533.0) scale(0.75,0.75)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#9898b4" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="83" y="575" width="273" height="0.6" rx="0" fill="#36364a" stroke="none"/>
+<rect x="34" y="590" width="36" height="36" rx="12" fill="#373151" stroke="none"/>
+<g transform="translate(41.5,597.5) scale(0.875,0.875)"><path d="M3,21L8,20L20,8Q21.7,6.3 20,4L19,3Q17,2 15.5,3.5L4,15Z M13,6L17.5,10.5" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="83" y="602.6" fill="#faf9ff" font-weight="500" font-size="16" text-anchor="start">Название</text>
+<text x="83" y="623.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">На работу</text>
+<g transform="translate(338.0,599.0) scale(0.75,0.75)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#9898b4" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<defs><clipPath id="end"><rect x="18" y="660" width="354" height="84"/></clipPath></defs><g clip-path="url(#end)">
+<rect x="18" y="660" width="354" height="143" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="679" width="36" height="36" rx="12" fill="#443039" stroke="none"/>
+<g transform="translate(41.5,686.5) scale(0.4375,0.4375)"><path d="M10,32a14,14 0,1 1,28 0Z M7,36h34v4h-34Z M22,5h4v8h-4Z M5,14l3,-3 6,6 -3,3Z M43,14l-3,-3 -6,6 3,3Z" fill="#ffb387" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="83" y="691.6" fill="#faf9ff" font-weight="500" font-size="16" text-anchor="start">Проверка пробуждения</text>
+<text x="83" y="712.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">Через 3 мин после решения</text>
+<g transform="translate(338.0,688.0) scale(0.75,0.75)"><path d="M9,5L16,12L9,19" fill="none" fill-opacity="1.0" stroke="#9898b4" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="83" y="730" width="273" height="0.6" rx="0" fill="#36364a" stroke="none"/>
+</g>
+<rect x="18" y="754" width="56" height="56" rx="28" fill="#303046" stroke="none"/>
+<g transform="translate(34.5,770.5) scale(0.9583333333333334,0.9583333333333334)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<rect x="84" y="754" width="288" height="56" rx="19" fill="#ffb387" stroke="none"/>
+<g transform="translate(165.5,771.5) scale(0.875,0.875)"><path d="M4,12L10,18L20,6" fill="none" fill-opacity="1.0" stroke="#11111e" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="242" y="787.6" fill="#11111e" font-weight="700" font-size="16" text-anchor="middle">Сохранить</text>
+</g>
+<g transform="translate(460 96)">
+<rect x="0" y="0" width="390" height="824" rx="34" fill="#11111e" stroke="#696380"/>
+<rect x="18" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(30.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M20,12H4 M11,5L4,12L11,19" fill="none" fill-opacity="1.0" stroke="#faf9ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="195" y="41.65" fill="#faf9ff" font-weight="700" font-size="19" text-anchor="middle">Мелодия</text>
+<rect x="326" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(338.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M6,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0 M13.5,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0 M21,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0" fill="#faf9ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<rect x="18" y="72" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="87" width="46" height="46" rx="23" fill="#373151" stroke="none"/>
+<g transform="translate(48.0,101.0) scale(0.75,0.75)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="104.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Системная</text>
+<text x="93" y="125.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Как в настройках телефона</text>
+<rect x="18" y="156" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="171" width="46" height="46" rx="23" fill="#373151" stroke="none"/>
+<g transform="translate(48.0,185.0) scale(0.75,0.75)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="188.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Рассвет</text>
+<text x="93" y="209.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Мягкие клавиши</text>
+<rect x="18" y="240" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="255" width="46" height="46" rx="23" fill="#373151" stroke="none"/>
+<g transform="translate(48.0,269.0) scale(0.75,0.75)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="272.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Капли</text>
+<text x="93" y="293.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Звонкие переливы</text>
+<rect x="18" y="324" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="339" width="46" height="46" rx="23" fill="#373151" stroke="none"/>
+<g transform="translate(48.0,353.0) scale(0.75,0.75)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="356.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Пульс</text>
+<text x="93" y="377.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Быстрый ритм</text>
+<rect x="18" y="408" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="423" width="46" height="46" rx="23" fill="#bfb2ff" stroke="none"/>
+<g transform="translate(48.0,437.0) scale(0.75,0.75)"><path d="M6,4H18Q20,4 20,6V18Q20,20 18,20H6Q4,20 4,18V6Q4,4 6,4Z" fill="#11111e" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="440.6" fill="#ffb387" font-weight="700" font-size="16" text-anchor="start">Берег</text>
+<text x="93" y="461.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Воспроизводится</text>
+<rect x="331" y="433.5" width="25" height="25" rx="13" fill="#ffb387" stroke="none"/>
+<g transform="translate(335.5,438.0) scale(0.6666666666666666,0.6666666666666666)"><path d="M4,12L10,18L20,6" fill="none" fill-opacity="1.0" stroke="#11111e" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="18" y="492" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="507" width="46" height="46" rx="23" fill="#373151" stroke="none"/>
+<g transform="translate(48.0,521.0) scale(0.75,0.75)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="524.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Роща</text>
+<text x="93" y="545.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Птичьи трели</text>
+<rect x="18" y="576" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="591" width="46" height="46" rx="23" fill="#373151" stroke="none"/>
+<g transform="translate(48.0,605.0) scale(0.75,0.75)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="608.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Маяк</text>
+<text x="93" y="627.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Настойчивый электронный</text>
+<text x="93" y="642.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">звонок</text>
+<rect x="18" y="660" width="354" height="76" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="675" width="46" height="46" rx="23" fill="#373151" stroke="none"/>
+<g transform="translate(48.0,689.0) scale(0.75,0.75)"><path d="M6,4Q6,2 8,3L21,11Q22.5,12 21,13L8,21Q6,22 6,20Z" fill="#bfb2ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<text x="93" y="692.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Сигнал</text>
+<text x="93" y="713.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Короткий двойной звонок</text>
+<rect x="18" y="754" width="354" height="56" rx="19" fill="#ffb387" stroke="none"/>
+<g transform="translate(144.5,771.5) scale(0.875,0.875)"><path d="M4,12L10,18L20,6" fill="none" fill-opacity="1.0" stroke="#11111e" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="209" y="787.6" fill="#11111e" font-weight="700" font-size="16" text-anchor="middle">Готово</text>
+</g>
+<g transform="translate(880 96)">
+<rect x="0" y="0" width="390" height="824" rx="34" fill="#11111e" stroke="#696380"/>
+<rect x="18" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(30.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M20,12H4 M11,5L4,12L11,19" fill="none" fill-opacity="1.0" stroke="#faf9ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="195" y="41.65" fill="#faf9ff" font-weight="700" font-size="19" text-anchor="middle">Журнал звонков</text>
+<rect x="326" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
+<g transform="translate(338.0,24.0) scale(0.9166666666666666,0.9166666666666666)"><path d="M6,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0 M13.5,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0 M21,12a1.5,1.5 0,1 1,-3,0a1.5,1.5 0,1 1,3,0" fill="#faf9ff" fill-opacity="1.0" stroke="none" stroke-width="1" stroke-opacity="1.0" stroke-linecap="butt" stroke-linejoin="miter"/></g>
+<rect x="18" y="77" width="354" height="75" rx="23" fill="#202032" stroke="none"/>
+<rect x="34" y="96.5" width="36" height="36" rx="12" fill="#373151" stroke="none"/>
+<g transform="translate(41.5,104.0) scale(0.875,0.875)"><path d="M3,5V10H8 M3.3,9.7A9,9 0,1 1,4.1 16.4 M12,7V12L15.6,14.4" fill="none" fill-opacity="1.0" stroke="#bfb2ff" stroke-width="1.85" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="83" y="108.6" fill="#faf9ff" font-weight="500" font-size="16" text-anchor="start">Запоминать звонки</text>
+<text x="83" y="129.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">До 30 записей на телефоне</text>
+<rect x="303" y="99.5" width="52" height="30" rx="15" fill="#ffb387" stroke="none"/>
+<rect x="328" y="102.5" width="24" height="24" rx="12" fill="#11111e" stroke="none"/>
+<text x="18" y="179.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">Здесь видны время, результат и состояние</text>
+<text x="18" y="199.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">плеера. Названия песен и ответы не</text>
+<text x="18" y="219.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">записываются.</text>
+<text x="18" y="263.6" fill="#faf9ff" font-weight="700" font-size="16" text-anchor="start">Последние звонки</text>
+<rect x="18" y="280" width="354" height="114" rx="20" fill="#202032" stroke="none"/>
+<text x="34" y="320.75" fill="#faf9ff" font-weight="700" font-size="25" text-anchor="start">07:30</text>
+<text x="119" y="316.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">18 дек</text>
+<rect x="260" y="297" width="96" height="30" rx="14" fill="#373151" stroke="none"/>
+<text x="308" y="316.55" fill="#91dfc2" font-weight="700" font-size="13" text-anchor="middle">Решено</text>
+<text x="34" y="350.25" fill="#faf9ff" font-weight="500" font-size="15" text-anchor="start">3 задания за 0:42</text>
+<text x="34" y="375.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Выбранная мелодия</text>
+<rect x="18" y="404" width="354" height="114" rx="20" fill="#202032" stroke="none"/>
+<text x="34" y="444.75" fill="#faf9ff" font-weight="700" font-size="25" text-anchor="start">07:35</text>
+<text x="119" y="440.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">17 дек</text>
+<rect x="260" y="421" width="96" height="30" rx="14" fill="#373151" stroke="none"/>
+<text x="308" y="440.55" fill="#91dfc2" font-weight="700" font-size="13" text-anchor="middle">Решено</text>
+<text x="34" y="474.25" fill="#faf9ff" font-weight="500" font-size="15" text-anchor="start">Повтор  ·  3 задания за 0:37</text>
+<text x="34" y="499.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Выбранная мелодия</text>
+<rect x="18" y="528" width="354" height="114" rx="20" fill="#202032" stroke="none"/>
+<text x="34" y="568.75" fill="#faf9ff" font-weight="700" font-size="25" text-anchor="start">07:30</text>
+<text x="119" y="564.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">17 дек</text>
+<rect x="260" y="545" width="96" height="30" rx="14" fill="#373151" stroke="none"/>
+<text x="308" y="564.55" fill="#bfb2ff" font-weight="700" font-size="13" text-anchor="middle">Отложено</text>
+<text x="34" y="598.25" fill="#faf9ff" font-weight="500" font-size="15" text-anchor="start">Ещё 5 мин</text>
+<text x="34" y="623.55" fill="#b6b5cd" font-weight="500" font-size="13" text-anchor="start">Выбранная мелодия</text>
+<rect x="18" y="652" width="354" height="114" rx="20" fill="#202032" stroke="none"/>
+<text x="34" y="692.75" fill="#faf9ff" font-weight="700" font-size="25" text-anchor="start">07:30</text>
+<text x="119" y="688.9" fill="#b6b5cd" font-weight="500" font-size="14" text-anchor="start">16 дек</text>
+<rect x="260" y="669" width="96" height="30" rx="14" fill="#373151" stroke="none"/>
+<text x="308" y="688.55" fill="#91dfc2" font-weight="700" font-size="13" text-anchor="middle">Решено</text>
+<text x="34" y="722.25" fill="#faf9ff" font-weight="500" font-size="15" text-anchor="start">3 задания за 1:05</text>
+<text x="34" y="747.55" fill="#ffb387" font-weight="500" font-size="13" text-anchor="start">Запасной сигнал</text>
+</g></svg>
