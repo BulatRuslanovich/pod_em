@@ -28,6 +28,55 @@ import android.widget.ListView
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import dev.risemath.audio.SoundProbe
+import dev.risemath.audio.cleanSounds
+import dev.risemath.audio.copyLegacySounds
+import dev.risemath.data.BOOK
+import dev.risemath.data.BookCodec
+import dev.risemath.data.loadBook
+import dev.risemath.data.localizeSounds
+import dev.risemath.data.prefs
+import dev.risemath.data.record
+import dev.risemath.data.usedSounds
+import dev.risemath.domain.Alarm
+import dev.risemath.domain.Book
+import dev.risemath.domain.Session
+import dev.risemath.domain.WakeCheck
+import dev.risemath.domain.countdown
+import dev.risemath.domain.durationText
+import dev.risemath.domain.localTime
+import dev.risemath.domain.newAlarm
+import dev.risemath.ui.AlarmList
+import dev.risemath.ui.BG
+import dev.risemath.ui.CARD
+import dev.risemath.ui.Challenge
+import dev.risemath.ui.ERROR
+import dev.risemath.ui.FILL
+import dev.risemath.ui.INK
+import dev.risemath.ui.INSET
+import dev.risemath.ui.Music
+import dev.risemath.ui.MusicSelection
+import dev.risemath.ui.SOFT
+import dev.risemath.ui.Stack
+import dev.risemath.ui.WRAP
+import dev.risemath.ui.cancelTransfer
+import dev.risemath.ui.dp
+import dev.risemath.ui.fit
+import dev.risemath.ui.label
+import dev.risemath.ui.loadTheme
+import dev.risemath.ui.pads
+import dev.risemath.ui.pickedArchive
+import dev.risemath.ui.round
+import dev.risemath.ui.showCheckScreen
+import dev.risemath.ui.showEditor
+import dev.risemath.ui.showHistory
+import dev.risemath.ui.showHome
+import dev.risemath.ui.showSettings
+import dev.risemath.ui.showSoundReview
+import dev.risemath.ui.showTasks
+import dev.risemath.ui.showTransfer
+import dev.risemath.ui.showWeek
+import dev.risemath.ui.tap
 import java.time.LocalDate
 
 enum class Page { HOME, EDIT, SOUND, TASKS, SETTINGS, WEEK, HISTORY, TRANSFER, SOUND_REVIEW }
@@ -133,11 +182,30 @@ class MainActivity : Activity() {
         if (state == null) {
             openShortcut(intent, book)
             if (page == Page.HOME && book.current == null) {
-                if (book.usedSounds().any { it.startsWith("content:") }) upgradeSounds()
-                else cleanSounds()
+                maintainSounds(book)
             }
         }
         updateLockScreen(book.current != null)
+    }
+
+    private fun maintainSounds(book: Book) {
+        val keys = book.usedSounds().filter { it.startsWith("content:") }
+        if (keys.isEmpty()) return cleanSounds()
+
+        copyLegacySounds(keys) { copied ->
+            if (isDestroyed || isFinishing || page != Page.HOME) return@copyLegacySounds
+
+            // Re-read after the asynchronous copy so an edit or a ring always wins.
+            val current = loadBook()
+            if (current.current != null) return@copyLegacySounds
+
+            val updated = current.localizeSounds(copied)
+            if (updated != current) storeBook(updated)
+            if (updated.usedSounds().any { it in keys && it !in copied }) {
+                toast("Нет доступа к старой мелодии. Выбери файл заново")
+            }
+            cleanSounds()
+        }
     }
 
     private fun openShortcut(from: Intent, book: Book) {

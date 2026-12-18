@@ -8,6 +8,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.UserManager
 import android.widget.RemoteViews
+import dev.risemath.data.loadBook
+import dev.risemath.domain.Book
+import dev.risemath.domain.widgetInfo
+import dev.risemath.ui.chosenSkin
+import java.util.concurrent.Executors
 
 const val ADD_ALARM = "dev.risemath.ADD_ALARM"
 
@@ -15,6 +20,13 @@ class AlarmWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         context.updateWidgets(context.loadBook())
     }
+}
+
+private val widgetWork = Executors.newSingleThreadExecutor { Thread(it, "alarm-widget") }
+
+fun Context.refreshWidgets() {
+    val app = applicationContext
+    widgetWork.execute { runCatching { app.updateWidgets(app.loadBook()) } }
 }
 
 fun Context.updateWidgets(book: Book) {

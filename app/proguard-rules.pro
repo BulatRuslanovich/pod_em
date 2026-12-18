@@ -7,12 +7,12 @@
 
 # Keep the storage class identifiable when diagnosing audio problems. R8
 # otherwise merges it into kotlin.io.FileTreeWalk even without minification.
--keep class dev.risemath.TrackFiles
+-keep class dev.risemath.data.TrackFiles
 
 # These names are used by the on-device settings and saved task format.
--keep enum dev.risemath.Kind { *; }
--keep enum dev.risemath.Skin { *; }
+-keep enum dev.risemath.domain.Kind { *; }
+-keep enum dev.risemath.ui.Skin { *; }
 -keep enum dev.risemath.Page { *; }
--keep enum dev.risemath.OutputState { *; }
--keep enum dev.risemath.Outcome { *; }
+-keep enum dev.risemath.domain.OutputState { *; }
+-keep enum dev.risemath.domain.Outcome { *; }
 -keepattributes SourceFile,LineNumberTable
