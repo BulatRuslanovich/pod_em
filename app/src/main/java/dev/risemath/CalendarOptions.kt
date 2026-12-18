@@ -7,10 +7,16 @@ import java.time.ZonedDateTime
 
 private fun MainActivity.pickDate(initial: LocalDate?, minimum: LocalDate, chosen: (LocalDate) -> Unit) {
     val first = maxOf(initial ?: minimum, minimum)
-    val d = DatePickerDialog(this, { _, y, m, day ->
-        val date = LocalDate.of(y, m + 1, day)
-        if (date >= minimum) chosen(date)
-    }, first.year, first.monthValue - 1, first.dayOfMonth)
+    val d = DatePickerDialog(
+        this,
+        { _, y, m, day ->
+            val date = LocalDate.of(y, m + 1, day)
+            if (date >= minimum) chosen(date)
+        },
+        first.year,
+        first.monthValue - 1,
+        first.dayOfMonth,
+    )
     d.datePicker.minDate = minimum.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
     dialog(d)
 }
@@ -20,13 +26,17 @@ fun MainActivity.chooseDate(refresh: () -> Unit) {
         draft = draft.forDate(date)
         refresh()
     }
+
     val today = LocalDate.now()
-    options("Когда позвонить", listOf(
-        "Ближайшее время" to { applyDate(null) },
-        "Сегодня" to { applyDate(today) },
-        "Завтра" to { applyDate(today.plusDays(1)) },
-        "Выбрать дату" to { pickDate(draft.date, today, ::applyDate) }
-    ))
+    options(
+        "Когда позвонить",
+        listOf(
+            "Ближайшее время" to { applyDate(null) },
+            "Сегодня" to { applyDate(today) },
+            "Завтра" to { applyDate(today.plusDays(1)) },
+            "Выбрать дату" to { pickDate(draft.date, today, ::applyDate) },
+        ),
+    )
 }
 
 fun MainActivity.choosePause(alarm: Alarm, changed: (LocalDate?) -> Unit) {
@@ -69,12 +79,16 @@ fun MainActivity.selectTemplate() {
     val book = loadBook()
     val saved = book.alarms.filter { it.quickMinutes == 0 }.sortedBy { it.minute }
     if (saved.isEmpty()) return toast("Сначала сохрани будильник, который станет шаблоном")
-    choiceSheet("Шаблон новых будильников", saved.size + 1, { index ->
-        if (index == 0) "Стандартные настройки" else {
-            val alarm = saved[index - 1]
-            clockText(alarm.minute) + "   " + alarm.title.ifBlank { alarm.soundName }.take(22)
-        }
-    }) { index ->
+    choiceSheet(
+        "Шаблон новых будильников",
+        saved.size + 1,
+        { index ->
+            if (index == 0) "Стандартные настройки" else {
+                val alarm = saved[index - 1]
+                clockText(alarm.minute) + "   " + alarm.title.ifBlank { alarm.soundName }.take(22)
+            }
+        },
+    ) { index ->
         val id = saved.getOrNull(index - 1)?.id
         val current = loadBook()
         if (id == null || current.alarms.any { it.id == id })
@@ -89,6 +103,7 @@ fun MainActivity.occurrenceMenu(item: Occurrence) {
     val alarm = item.alarm
     val date = localTime(item.at).toLocalDate()
     val wasSkipped = item.type == EventType.SKIPPED
+
     fun change(value: Int?) {
         val book = loadBook()
         if (alarm !in book.alarms || book.current != null) return render()
@@ -99,22 +114,32 @@ fun MainActivity.occurrenceMenu(item: Occurrence) {
         }
         if (storeBook(book.save(updated))) {
             render()
-            toast(date.fullDate() + if (value == SKIP_DATE) "  ·  звонок пропущен"
-                else "  ·  " + clockText(value ?: alarm.minute))
+            toast(
+                date.fullDate() + if (value == SKIP_DATE) "  ·  звонок пропущен"
+                    else "  ·  " + clockText(value ?: alarm.minute),
+            )
         } else {
             storeBook(book, force = true)
             toast("Не удалось изменить расписание. Проверь разрешения")
             render()
         }
     }
+
     if (wasSkipped) return change(null)
     val actual = alarm.exceptions[date] ?: alarm.minute
     val choices = mutableListOf<Pair<String, () -> Unit>>()
     if (date in alarm.exceptions && onDate(date, alarm.minute, ZonedDateTime.now()) > 0L)
         choices += "Вернуть звонок в ${clockText(alarm.minute)}" to { change(null) }
     choices += "Изменить время на этот день" to {
-        dialog(android.app.TimePickerDialog(this, { _, h, m -> change(60 * h + m) },
-            actual / 60, actual % 60, true))
+        dialog(
+            android.app.TimePickerDialog(
+                this,
+                { _, h, m -> change(60 * h + m) },
+                actual / 60,
+                actual % 60,
+                true,
+            ),
+        )
     }
     choices += "Пропустить только этот день" to { change(SKIP_DATE) }
     choices += "Изменить весь будильник" to {

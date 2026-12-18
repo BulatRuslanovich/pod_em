@@ -47,7 +47,9 @@ class Music(private val host: MainActivity) {
         get() = selection.job
         private set(value) { selection.job = value }
 
-    fun unbind() { bindings.clear() }
+    fun unbind() {
+        bindings.clear()
+    }
 
     fun resume() {
         visible = true
@@ -64,7 +66,9 @@ class Music(private val host: MainActivity) {
         stop()
     }
 
-    fun restore(previous: MusicSelection?) { if (previous != null) selection = previous }
+    fun restore(previous: MusicSelection?) {
+        if (previous != null) selection = previous
+    }
 
     private fun cancelWave() {
         selection.request?.cancel()
@@ -146,7 +150,12 @@ class Music(private val host: MainActivity) {
         if (old.sound.isTrack()) offsets[old.sound] = old.startSecond
         val start = offsets[tone.key] ?: 0
         val duration = durations[tone.key] ?: tone.durationMs
-        host.draft = old.copy(sound = tone.key, soundName = tone.label, startSecond = start, durationMs = duration)
+        host.draft = old.copy(
+            sound = tone.key,
+            soundName = tone.label,
+            startSecond = start,
+            durationMs = duration,
+        )
         inspectDuration()
     }
 
@@ -166,22 +175,30 @@ class Music(private val host: MainActivity) {
             showVolume()
         } else if (!wasPlaying && visible && host.loadBook().current == null) {
             playing = tone.key
-            player.start(host.draft, preview = true, onStarted = {
-                ready = true
-                update()
-                handler.postDelayed(timeout, 12_000)
-            }, onFailure = {
-                error = tone.key
-                stop()
-                host.toast("Не удалось воспроизвести. Выбери другую мелодию")
-            })
+            player.start(
+                host.draft,
+                preview = true,
+                onStarted = {
+                    ready = true
+                    update()
+                    handler.postDelayed(timeout, 12_000)
+                },
+                onFailure = {
+                    error = tone.key
+                    stop()
+                    host.toast("Не удалось воспроизвести. Выбери другую мелодию")
+                },
+            )
         }
         update()
     }
 
     private fun showVolume() {
-        runCatching { host.audio.adjustStreamVolume(AudioManager.STREAM_ALARM,
-            AudioManager.ADJUST_SAME, AudioManager.FLAG_SHOW_UI) }
+        runCatching { host.audio.adjustStreamVolume(
+            AudioManager.STREAM_ALARM,
+            AudioManager.ADJUST_SAME,
+            AudioManager.FLAG_SHOW_UI,
+        ) }
     }
 
     @Suppress("DEPRECATION")
@@ -203,8 +220,11 @@ class Music(private val host: MainActivity) {
             putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
             putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
             val chosen = host.draft.sound
-            putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, if (chosen.startsWith("content:"))
-                Uri.parse(chosen) else RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
+            putExtra(
+                RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                if (chosen.startsWith("content:"))
+                    Uri.parse(chosen) else RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
+            )
         }
         try {
             host.startActivityForResult(intent, if (file) 41 else 42)
@@ -242,24 +262,32 @@ class Music(private val host: MainActivity) {
     private fun imported(result: Result<Tone>) {
         job?.listen(null)
         job = null
-        result.fold(onSuccess = { tone ->
-            imported[tone.key] = tone
-            select(tone)
-            // A new document adds a row. Ordinary playback never replaces the layout.
-            host.render()
-        }, onFailure = { cause ->
-            update()
-            host.toast(when (cause) {
-                is NoTrackSpace -> "Недостаточно места для копии мелодии"
-                is SecurityException -> "Нет доступа. Выбери аудиофайл из памяти телефона"
-                else -> "Не удалось открыть аудио. Прежняя мелодия сохранена"
-            })
-        })
+        result.fold(
+            onSuccess = { tone ->
+                imported[tone.key] = tone
+                select(tone)
+                // A new document adds a row. Ordinary playback never replaces the layout.
+                host.render()
+            },
+            onFailure = { cause ->
+                update()
+                host.toast(
+                    when (cause) {
+                        is NoTrackSpace -> "Недостаточно места для копии мелодии"
+                        is SecurityException -> "Нет доступа. Выбери аудиофайл из памяти телефона"
+                        else -> "Не удалось открыть аудио. Прежняя мелодия сохранена"
+                    },
+                )
+            },
+        )
     }
 
-    private fun currentTone() = Tone(host.draft.sound, host.draft.soundName,
+    private fun currentTone() = Tone(
+        host.draft.sound,
+        host.draft.soundName,
         if (host.draft.sound.isTrack()) "Сохранена в приложении" else "Выбранная мелодия",
-        durationMs = duration())
+        durationMs = duration(),
+    )
 
     private fun toneRow(box: Stack, tone: () -> Tone): () -> Unit = with(box) {
         lateinit var refresh: () -> Unit
@@ -299,13 +327,15 @@ class Music(private val host: MainActivity) {
                 }
                 play.contentDescription = if (listening) "Остановить" else "Выбрать и послушать ${value.label}"
                 name.label(value.label)
-                status.label(when {
-                    error == value.key -> "Не удалось воспроизвести"
-                    selected && muted -> "Громкость на нуле"
-                    listening && ready -> "Воспроизводится"
-                    listening -> "Подготовка…"
-                    else -> value.hint
-                })
+                status.label(
+                    when {
+                        error == value.key -> "Не удалось воспроизвести"
+                        selected && muted -> "Громкость на нуле"
+                        listening && ready -> "Воспроизводится"
+                        listening -> "Подготовка…"
+                        else -> value.hint
+                    },
+                )
                 status.setTextColor(if (error == value.key || (selected && muted)) ERROR else SOFT)
             }
         }
@@ -326,13 +356,21 @@ class Music(private val host: MainActivity) {
 
     private inner class Songs(files: List<Tone>) : BaseAdapter() {
         private val entries = files + listOf(null) + tones
+
         override fun getCount() = entries.size
+
         override fun getItem(position: Int) = entries[position]
+
         override fun getItemId(position: Int) = position.toLong()
+
         override fun getViewTypeCount() = 2
+
         override fun getItemViewType(position: Int) = if (getItem(position) == null) 1 else 0
+
         override fun areAllItemsEnabled() = false
+
         override fun isEnabled(position: Int) = getItem(position) != null
+
         override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
             val item = getItem(position) ?: return convert ?: Stack(host).apply { title("Доступные мелодии") }
             val cell = convert?.tag as? SongCell ?: SongCell(item)
@@ -354,27 +392,39 @@ class Music(private val host: MainActivity) {
         muted = isMuted()
         inspectDuration()
         val files = (imported.values + (listOf(draft) + loadBook().alarms)
-            .filter { it.sound.isPickedSound() }.map { Tone(it.sound, it.soundName,
-                if (it.sound.isTrack()) "В приложении" else "С телефона", durationMs = it.durationMs) }).distinctBy { it.key }
+            .filter { it.sound.isPickedSound() }.map { Tone(
+                it.sound,
+                it.soundName,
+                if (it.sound.isTrack()) "В приложении" else "С телефона",
+                durationMs = it.durationMs,
+            ) }).distinctBy { it.key }
         val songs = Songs(files)
         lateinit var list: ListView
-        screen(items = songs, onList = {
-            list = it
-            bindings += { songs.updateVisible(list) }
-        }, header = bar("Мелодия") {
-            iconButton(R.drawable.ic_dots, "Разделы мелодий", bg = CARD) {
-                options("Перейти к разделу", buildList {
-                    add("Выбор и громкость" to { list.setSelectionFromTop(0, 0) })
-                    if (files.isNotEmpty()) add("Мои мелодии" to { list.setSelectionFromTop(1, 0) })
-                    add("Доступные мелодии" to { list.setSelectionFromTop(files.size + 1, 0) })
-                })
-            }
-        }, footer = {
-            val done = button("Готово", R.drawable.ic_check, w = FILL) {
-                if (job == null) back() else toast("Дождись проверки файла или отмени её")
-            }
-            bindings += { done.alpha = if (job == null) 1f else 0.55f }
-        }) {
+        screen(
+            items = songs,
+            onList = {
+                list = it
+                bindings += { songs.updateVisible(list) }
+            },
+            header = bar("Мелодия") {
+                iconButton(R.drawable.ic_dots, "Разделы мелодий", bg = CARD) {
+                    options(
+                        "Перейти к разделу",
+                        buildList {
+                            add("Выбор и громкость" to { list.setSelectionFromTop(0, 0) })
+                            if (files.isNotEmpty()) add("Мои мелодии" to { list.setSelectionFromTop(1, 0) })
+                            add("Доступные мелодии" to { list.setSelectionFromTop(files.size + 1, 0) })
+                        },
+                    )
+                }
+            },
+            footer = {
+                val done = button("Готово", R.drawable.ic_check, w = FILL) {
+                    if (job == null) back() else toast("Дождись проверки файла или отмени её")
+                }
+                bindings += { done.alpha = if (job == null) 1f else 0.55f }
+            },
+        ) {
             gap(6)
             card {
                 this@Music.bindings += toneRow(this, ::currentTone)
@@ -396,7 +446,11 @@ class Music(private val host: MainActivity) {
                 option(R.drawable.ic_bell, "Мелодии Android") { choose(false) }
             }
             gap(12)
-            text("Нажми на трек, чтобы выбрать и послушать. Если копия файла станет недоступна, прозвучит «Сигнал».", 14, SOFT)
+            text(
+                "Нажми на трек, чтобы выбрать и послушать. Если копия файла станет недоступна, прозвучит «Сигнал».",
+                14,
+                SOFT,
+            )
             if (files.isNotEmpty()) title("Мои мелодии")
         }
         update()
@@ -420,6 +474,7 @@ class Music(private val host: MainActivity) {
         lateinit var previous: TextView
         lateinit var next: TextView
         lateinit var reset: TextView
+
         fun seek(position: Int) {
             if (job != null || !draft.sound.isTrack()) return
             stop(refresh = false)
@@ -427,6 +482,7 @@ class Music(private val host: MainActivity) {
             draft = draft.copy(startSecond = position.coerceIn(0, limit), durationMs = duration())
             select(currentTone())
         }
+
         fun marker(n: Int) {
             stamp.label(audioTime(n))
             if (!slider.isPressed && slider.progress != n) slider.progress = n
@@ -437,6 +493,7 @@ class Music(private val host: MainActivity) {
             next.alpha = if (next.isEnabled) 1f else 0.45f
             reset.alpha = previous.alpha
         }
+
         val panel = box.column {
             gap(12)
             card {
@@ -454,7 +511,10 @@ class Music(private val host: MainActivity) {
                 slider = put(SeekBar(context), FILL, 44)
                 slider.contentDescription = "Начало мелодии в секундах"
                 slider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                    override fun onStartTrackingTouch(view: SeekBar) { stop() }
+                    override fun onStartTrackingTouch(view: SeekBar) {
+                        stop()
+                    }
+
                     override fun onProgressChanged(view: SeekBar, n: Int, user: Boolean) {
                         if (user) {
                             draft = draft.copy(startSecond = n, durationMs = duration())
@@ -462,7 +522,10 @@ class Music(private val host: MainActivity) {
                             graph.display(selection.waves[draft.sound], duration(), n)
                         }
                     }
-                    override fun onStopTrackingTouch(view: SeekBar) { seek(view.progress) }
+
+                    override fun onStopTrackingTouch(view: SeekBar) {
+                        seek(view.progress)
+                    }
                 })
                 row {
                     previous = text("−1 с", 15, SECONDARY, true, 60, 48, center = true).apply {
@@ -514,11 +577,13 @@ class Music(private val host: MainActivity) {
                 graph.visibility = if (wave == null) View.GONE else View.VISIBLE
                 graph.display(wave, ms, draft.startSecond)
                 scan.visibility = if (wave == null) View.VISIBLE else View.GONE
-                scan.label(when {
-                    request != null -> "График ${request.percent}%    ·    Отменить"
-                    failed -> "Повторить анализ"
-                    else -> "Показать график"
-                })
+                scan.label(
+                    when {
+                        request != null -> "График ${request.percent}%    ·    Отменить"
+                        failed -> "Повторить анализ"
+                        else -> "Показать график"
+                    },
+                )
                 suggestion.visibility = if (at == null) View.GONE else View.VISIBLE
                 if (at != null) suggestion.label("Выбрать и послушать с " + audioTime(at))
                 val tip = when {
@@ -557,7 +622,9 @@ class Music(private val host: MainActivity) {
                         if (playing != null) player.volume(draft.volume)
                     }
                 }
+
                 override fun onStartTrackingTouch(view: SeekBar) {}
+
                 override fun onStopTrackingTouch(view: SeekBar) {}
             })
             val detail = text("", 13, SOFT)
@@ -569,14 +636,18 @@ class Music(private val host: MainActivity) {
             gap(12)
             line()
             fun fadeLabel() = if (draft.fade == 0) "Выключено" else "За ${draft.fade} с"
+
             lateinit var fade: OptionViews
             fade = option(R.drawable.ic_rise, "Плавное нарастание", fadeLabel()) {
-                options("Плавное нарастание", listOf(0, 15, 30, 60, 120).map { seconds ->
-                    (if (seconds == 0) "Выключить" else "За $seconds с") to {
-                        draft = draft.copy(fade = seconds)
-                        fade.info?.label(fadeLabel())
-                    }
-                })
+                options(
+                    "Плавное нарастание",
+                    listOf(0, 15, 30, 60, 120).map { seconds ->
+                        (if (seconds == 0) "Выключить" else "За $seconds с") to {
+                            draft = draft.copy(fade = seconds)
+                            fade.info?.label(fadeLabel())
+                        }
+                    },
+                )
             }
             line(49)
             lateinit var vibrator: OptionViews

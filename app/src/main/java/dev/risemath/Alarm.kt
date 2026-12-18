@@ -1,8 +1,15 @@
 package dev.risemath
 
 import android.annotation.SuppressLint
-import android.app.*
-import android.content.*
+import android.app.AlarmManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Build
 import java.time.ZonedDateTime
 import java.util.concurrent.Executors
@@ -20,6 +27,7 @@ private object Storage {
     @Volatile var preferences: SharedPreferences? = null
     @Volatile var saved: Pair<String, Book>? = null
 }
+
 val Context.deviceStorage: Context
     get() = applicationContext.createDeviceProtectedStorageContext()
 val Context.prefs: SharedPreferences
@@ -31,6 +39,7 @@ fun Context.refreshWidgets() {
     val app = applicationContext
     widgetWork.execute { runCatching { app.updateWidgets(app.loadBook()) } }
 }
+
 val Context.alarms get() = getSystemService(AlarmManager::class.java)!!
 val Context.notifications get() = getSystemService(NotificationManager::class.java)!!
 val Context.canSchedule get() = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
@@ -55,15 +64,23 @@ fun Context.loadBook(): Book {
 }
 
 fun Context.openApp(): PendingIntent = PendingIntent.getActivity(
-    this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+    this,
+    0,
+    Intent(this, MainActivity::class.java),
+    PendingIntent.FLAG_IMMUTABLE,
 )
 
 private fun Context.signal(action: String = RingService.FIRE): PendingIntent =
     PendingIntent.getForegroundService(this, 1, Intent(this, RingService::class.java).setAction(action), FLAGS)
 
 private fun Context.checkIntent(check: WakeCheck, action: String): PendingIntent =
-    PendingIntent.getBroadcast(this, check.alarm.id, Intent(this, Restore::class.java)
-        .setAction(action).putExtra("id", check.alarm.id).putExtra("starts", check.starts), FLAGS)
+    PendingIntent.getBroadcast(
+        this,
+        check.alarm.id,
+        Intent(this, Restore::class.java)
+            .setAction(action).putExtra("id", check.alarm.id).putExtra("starts", check.starts),
+        FLAGS,
+    )
 
 @SuppressLint("MissingPermission")
 private fun Context.showCheck(check: WakeCheck) {
@@ -75,8 +92,10 @@ private fun Context.showCheck(check: WakeCheck) {
     val notice = Notification.Builder(this, CHECK_CHANNEL)
         .setSmallIcon(R.drawable.sun)
         .setContentTitle("Ты уже проснулся?")
-        .setContentText(if (challenge) "Реши пример за минуту, иначе будильник зазвонит снова"
-            else "Подтверди, иначе будильник зазвонит снова")
+        .setContentText(
+            if (challenge) "Реши пример за минуту, иначе будильник зазвонит снова"
+                else "Подтверди, иначе будильник зазвонит снова",
+        )
         .setCategory(Notification.CATEGORY_REMINDER)
         .setWhen(check.end).setUsesChronometer(true).setChronometerCountDown(true)
         .setTimeoutAfter((check.end - System.currentTimeMillis()).coerceAtLeast(1))
@@ -121,7 +140,10 @@ fun Context.storeBook(next: Book, force: Boolean = false): Boolean {
             if (check.open(now)) showCheck(check)
             else if (check.starts > now) {
                 // Keep the entire check window available even in deep idle.
-                alarms.setAlarmClock(AlarmManager.AlarmClockInfo(check.starts, openApp()), checkIntent(check, ASK))
+                alarms.setAlarmClock(
+                    AlarmManager.AlarmClockInfo(check.starts, openApp()),
+                    checkIntent(check, ASK),
+                )
             }
         }
         true
@@ -149,8 +171,10 @@ class Restore : BroadcastReceiver() {
                     book = book.stopTest()
                     if (book.current != null && canSchedule) {
                         try {
-                            alarms.setAlarmClock(AlarmManager.AlarmClockInfo(now + 2000, openApp()),
-                                signal(RingService.RESUME))
+                            alarms.setAlarmClock(
+                                AlarmManager.AlarmClockInfo(now + 2000, openApp()),
+                                signal(RingService.RESUME),
+                            )
                         } catch (_: SecurityException) { /* Checked again when the app opens. */ }
                     }
                 }

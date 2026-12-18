@@ -121,7 +121,10 @@ fun Context.cleanSounds() {
         val grants = runCatching { resolver.persistedUriPermissions }.getOrNull() ?: return@execute
         for (access in grants) {
             if (access.isReadPermission && access.uri.toString() !in keep) {
-                runCatching { resolver.releasePersistableUriPermission(access.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                runCatching { resolver.releasePersistableUriPermission(
+                    access.uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                ) }
             }
         }
     }

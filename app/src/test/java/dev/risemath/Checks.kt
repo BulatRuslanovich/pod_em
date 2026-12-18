@@ -5,6 +5,7 @@ import java.time.ZonedDateTime
 import kotlin.random.Random
 
 private fun ms(s: String) = ZonedDateTime.parse(s).toInstant().toEpochMilli()
+
 private val zone = ZoneId.of("Europe/Moscow")
 private val morning = ms("2026-12-18T07:00+03:00")
 
@@ -23,6 +24,7 @@ fun checkTimes() {
         val actual = nextAlarm(minute, ZonedDateTime.parse(now), days)
         check(actual == ms(expected)) { "$now → $actual instead of $expected" }
     }
+
     checkNext("2026-12-17T06:59:59+03:00", 420, "2026-12-17T07:00+03:00")
     checkNext("2026-12-17T07:00+03:00", 420, "2026-12-18T07:00+03:00")
     checkNext("2026-12-17T23:10+03:00", 420, "2026-12-18T07:00+03:00")
@@ -66,17 +68,20 @@ fun checkTimes() {
 private class Evaluator(src: String) {
     private val chars = src.replace(" ", "")
     private var pos = 0
+
     private fun consume(c: Char): Boolean {
         if (chars.getOrNull(pos) != c) return false
         pos++
         return true
     }
+
     private fun atom(): Int {
         if (consume('(')) return add().also { check(consume(')')) }
         val start = pos
         while (chars.getOrNull(pos)?.isDigit() == true) pos++
         return chars.substring(start, pos).toInt()
     }
+
     private fun product(): Int {
         var value = atom()
         while (true) when {
@@ -89,6 +94,7 @@ private class Evaluator(src: String) {
             else -> return value
         }
     }
+
     private fun add(): Int {
         var value = product()
         while (true) when {
@@ -97,6 +103,7 @@ private class Evaluator(src: String) {
             else -> return value
         }
     }
+
     fun eval() = add().also { check(pos == chars.length) }
 }
 
@@ -162,8 +169,10 @@ fun checkSessions() {
     check(Book().save(a).delete(a.id).due(morning, zone).current == null)
     val missed = Book().save(a).save(b).due(morning + 61 * MINUTE, zone)
     check(missed.current == null && missed.nextRing == both.nextRing)
-    check(Book().save(a).changeZone(ZonedDateTime.parse("2026-12-17T19:00+05:00")).nextRing ==
-        ms("2026-12-18T07:00+05:00"))
+    check(
+        Book().save(a).changeZone(ZonedDateTime.parse("2026-12-17T19:00+05:00")).nextRing ==
+            ms("2026-12-18T07:00+05:00"),
+    )
 }
 
 fun checkFollowUps() {
@@ -205,8 +214,18 @@ fun checkPersistence() {
     val interrupted = migrateLegacy(legacy + mapOf("question" to "5 × 7", "answer" to 35, "done" to 2))
     check(interrupted.current?.done == 2)
     check(interrupted.answer("35", morning).current?.done == 3)
-    val custom = Alarm(2, days = WEEKEND, title = "Выходной 😴", sound = "content://media/1",
-        soundName = "Первая песня", vibrate = false, volume = 65, fade = 120, checkMinutes = 5, snooze = 10)
+    val custom = Alarm(
+        2,
+        days = WEEKEND,
+        title = "Выходной 😴",
+        sound = "content://media/1",
+        soundName = "Первая песня",
+        vibrate = false,
+        volume = 65,
+        fade = 120,
+        checkMinutes = 5,
+        snooze = 10,
+    )
     val full = interrupted.save(custom)
     check(BookCodec.decode(BookCodec.encode(full)) == full)
     check(full.delete(2).nextId == 3)
@@ -256,7 +275,7 @@ fun checkYear() {
         Alarm(1, 150, EVERY_DAY, count = 1),
         Alarm(2, 420, WEEKDAYS, count = 1, missions = 2),
         Alarm(3, 540, WEEKEND, count = 1, missions = 4),
-        Alarm(4, 420, 1, count = 1)
+        Alarm(4, 420, 1, count = 1),
     )
     for (alarm in schedule) book = book.save(alarm.enable(start))
     val dates = mutableSetOf<Pair<Int, java.time.LocalDate>>()
@@ -348,7 +367,7 @@ fun checkTracks() {
         check(calls == 5)
         check(files.file(key).readBytes().contentEquals(data))
         check(directory.listFiles()!!.size == 1)
-        val second = files.store(byteArrayOf(1,2,3).inputStream()) { }
+        val second = files.store(byteArrayOf(1, 2, 3).inputStream()) { }
         check(second != key)
         val old = Alarm(1, at = morning, sound = "content://music/10", snooze = 5, checkMinutes = 3)
         val book = Book().save(old)
@@ -385,18 +404,22 @@ private class TestVoice(val key: String, var level: Int, val fade: Int, val star
     lateinit var fail: () -> Unit
     var closed = false
     var quiet = false
+
     override fun play(ready: () -> Unit, error: () -> Unit) {
         this.ready = ready
         this.fail = error
     }
+
     override fun volume(percent: Int) {
         check(!closed)
         level = percent
     }
+
     override fun attenuate(enabled: Boolean) {
         check(!closed)
         quiet = enabled
     }
+
     override fun close() {
         check(!closed)
         closed = true
@@ -405,24 +428,29 @@ private class TestVoice(val key: String, var level: Int, val fade: Int, val star
 
 private class TestSound : PlaybackPlatform {
     private data class Event(val at: Long, val action: () -> Unit)
+
     private var now = 0L
     private val pending = mutableListOf<Event>()
     var held = false
     val voices = mutableListOf<TestVoice>()
     val last get() = voices.last()
+
     override fun focus(hold: Boolean) {
         check(held != hold)
         held = hold
     }
+
     override fun track(key: String, volume: Int, fade: Int, startSecond: Int): PlayingTrack {
         check(held && voices.lastOrNull()?.closed != false)
         return TestVoice(key, volume, fade, startSecond).also(voices::add)
     }
+
     override fun after(ms: Long, callback: () -> Unit): () -> Unit {
         val event = Event(now + ms, callback)
         pending.add(event)
         return { pending.remove(event) }
     }
+
     fun advance(ms: Long) {
         val target = now + ms
         while (true) {
@@ -434,6 +462,7 @@ private class TestSound : PlaybackPlatform {
         }
         now = target
     }
+
     fun idle() = !held && pending.isEmpty() && voices.all { it.closed }
 }
 
@@ -451,6 +480,7 @@ fun checkPlayback() {
     check(report.copy(state = OutputState.FAILED).message(true).startsWith("Нет звука"))
     val started = mutableListOf<String>()
     var errors = 0
+
     fun play(alarm: Alarm, preview: Boolean = false) =
         player.start(alarm, preview, { started += it }, { errors++ })
 
@@ -521,11 +551,32 @@ fun checkVersion22() {
     // Produced by the 2.2 codec. Contains two schedules, a half-solved task,
     // a pending wake check and a snoozed alarm.
     val snapshot = "AAAAAQAAAAQAAAACAAAAAQAAAeUAAAAfAAABoxhcUAAADNCf0L7QtNGK0ZHQvAAFcGlhbm8ADtCg0LDRgdGB0LLQtdGCAAAAQQAAAB4BAAAABwAAAAIAAAAFAAAAAwAAAAoAAAACAAACWAAAAAAAAAAAAAAAAAAI0JTQtdC70LAAEWNvbnRlbnQ6Ly9tZWRpYS8xAA/QnNC+0Lkg0YLRgNC10LoAAABLAAAAAAAAAAABAAAAAQAAAAIAAAABAAAABQAAAAEAAAACAAACWAAAAAAAAAAAAAAAAAAI0JTQtdC70LAAEWNvbnRlbnQ6Ly9tZWRpYS8xAA/QnNC+0Lkg0YLRgNC10LoAAABLAAAAAAAAAAABAAAAAQAAAAIAAAABAAAABQAAAAAAAQAETUFUSAAGNiDDlyAzAAIxOAAAAAEAAAABAAAB5QAAAB8AAAGjGFxQAAAM0J/QvtC00YrRkdC8AAVwaWFubwAO0KDQsNGB0YHQstC10YIAAABBAAAAHgEAAAAHAAAAAgAAAAUAAAADAAAACgAAAYcnzaAAAAAAAQAAAAIAAAJYAAAAAAAAAAAAAAAAAAjQlNC10LvQsAARY29udGVudDovL21lZGlhLzEAD9Cc0L7QuSDRgtGA0LXQugAAAEsAAAAAAAAAAAEAAAABAAAAAgAAAAEAAAAFAAABhyfSM+A="
-    val first = Alarm(1, 485, WEEKDAYS, 1800000000000L, "Подъём", "piano", "Рассвет", 65, 30, true, 7, 2, 5, 3, 10)
+    val first = Alarm(
+        1,
+        485,
+        WEEKDAYS,
+        1800000000000L,
+        "Подъём",
+        "piano",
+        "Рассвет",
+        65,
+        30,
+        true,
+        7,
+        2,
+        5,
+        3,
+        10,
+    )
     val second = Alarm(2, 600, 0, 0, "Дела", "content://media/1", "Мой трек", 75, 0, false, 1, 1, 2, 1, 5)
     val ringing = Session(second, done = 1, task = Task(Kind.MATH, "6 × 3", "18"))
-    val expected = Book(listOf(first, second), listOf(ringing), listOf(WakeCheck(first, 1680000000000L)),
-        listOf(Deferred(second, 1680000300000L)), 4)
+    val expected = Book(
+        listOf(first, second),
+        listOf(ringing),
+        listOf(WakeCheck(first, 1680000000000L)),
+        listOf(Deferred(second, 1680000300000L)),
+        4,
+    )
     check(BookCodec.decode(snapshot) == expected)
     check(BookCodec.decode(BookCodec.encode(expected)) == expected)
     val song = first.copy(startSecond = 67, durationMs = 196_670, sound = "local:" + "d".repeat(64))
@@ -551,9 +602,21 @@ fun checkVersion22() {
 fun checkQuick() {
     val berlin = ZoneId.of("Europe/Berlin")
     val now = localTime(morning - 4 * MINUTE, zone)
-    val regular = Alarm(1, days = WEEKDAYS, at = morning, sound = "local:" + "1".repeat(64),
-        soundName = "Песня", volume = 60, fade = 15, missions = 15, count = 4,
-        startSecond = 20, durationMs = 90_000, checkMinutes = 3, snooze = 5)
+    val regular = Alarm(
+        1,
+        days = WEEKDAYS,
+        at = morning,
+        sound = "local:" + "1".repeat(64),
+        soundName = "Песня",
+        volume = 60,
+        fade = 15,
+        missions = 15,
+        count = 4,
+        startSecond = 20,
+        durationMs = 90_000,
+        checkMinutes = 3,
+        snooze = 5,
+    )
     val original = Book().save(regular)
     val trial = regular.trialInOneMinute(original.nextId).edited(null, now)
     check(trial.at == morning - 3 * MINUTE && trial.quickMinutes == 1)
@@ -569,8 +632,11 @@ fun checkQuick() {
     check(completed.alarms == original.alarms && completed.checks.isEmpty() && completed.nextRing == morning)
     val collision = original.save(trial.copy(at = morning)).due(morning, zone)
     check(collision.sessions.size == 2 && collision.current?.alarm == regular)
-    val before = listOf("2026-03-29T01:58:58.741+01:00[Europe/Berlin]",
-        "2026-10-25T02:58:58.332+02:00[Europe/Berlin]", "2026-12-31T23:59:59.321+01:00[Europe/Berlin]")
+    val before = listOf(
+        "2026-03-29T01:58:58.741+01:00[Europe/Berlin]",
+        "2026-10-25T02:58:58.332+02:00[Europe/Berlin]",
+        "2026-12-31T23:59:59.321+01:00[Europe/Berlin]",
+    )
     for (stamp in before) for (minutes in listOf(1, 5, 10, 15, 20, 30, 45, 60, 90)) {
         val start = ZonedDateTime.parse(stamp)
         val quick = Alarm(7, quickMinutes = minutes, count = 1).edited(null, start)
@@ -609,8 +675,17 @@ fun checkCalendar() {
     val today = now.toLocalDate()
     val tomorrow = today.plusDays(1)
     val friday = today.plusWeeks(1)
-    val regular = Alarm(1, days = WEEKDAYS, title = "Ранний подъём", missions = 7, level = 2,
-        sound = "piano", fade = 30, checkMinutes = 3, snooze = 5).enable(now)
+    val regular = Alarm(
+        1,
+        days = WEEKDAYS,
+        title = "Ранний подъём",
+        missions = 7,
+        level = 2,
+        sound = "piano",
+        fade = 30,
+        checkMinutes = 3,
+        snooze = 5,
+    ).enable(now)
     check(regular.at == ms("2026-12-21T07:00+03:00"))
     val single = Alarm(2, 500).forDate(friday).enable(now)
     check(single.at == ms("2026-12-25T08:20+03:00"))
@@ -644,8 +719,10 @@ fun checkCalendar() {
     check(book.week(now).all { it.events.isEmpty() })
     val monday = regular.at
     val plan = Book().save(regular).save(single.forDate(tomorrow).enable(now))
-        .copy(deferred = listOf(Deferred(single, monday + 10 * MINUTE)),
-            checks = listOf(WakeCheck(regular, monday + 2 * MINUTE))).week(now)
+        .copy(
+            deferred = listOf(Deferred(single, monday + 10 * MINUTE)),
+            checks = listOf(WakeCheck(regular, monday + 2 * MINUTE)),
+        ).week(now)
     check(plan.size == 7 && plan.first().day == today && plan.last().day == today.plusDays(6))
     check(plan[1].events.single().at == ms("2026-12-19T08:20+03:00"))
     check(plan[3].events.map { it.type } == listOf(EventType.NORMAL, EventType.CHECK, EventType.SNOOZED))
@@ -671,12 +748,34 @@ fun checkCalendar() {
 
 fun checkVersion23() {
     val text = "AAAAAgAAAAYAAAACAAAABAAAAaQAAAAfAAABoxhcUAAADNCU0L7RgNC+0LPQsABGbG9jYWw6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQAO0KDQsNGB0YHQstC10YIAAABQAAAAHgEAAAAPAAAAAgAAAAUAAAAFAAAACgAAAE4AAwY4AAAAAAAAAAUAAAGkAAAAAAAAAZwcOKQAAB3Qn9GA0L7QstC10YDQutCwINC30LLQvtC90LrQsABGbG9jYWw6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQAO0KDQsNGB0YHQstC10YIAAABQAAAAHgEAAAAPAAAAAgAAAAUAAAAAAAAAAAAAAE4AAwY4AAAAAQAAAAEAAAAEAAABpAAAAB8AAAGjGFxQAAAM0JTQvtGA0L7Qs9CwAEZsb2NhbDphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhAA7QoNCw0YHRgdCy0LXRggAAAFAAAAAeAQAAAA8AAAACAAAABQAAAAUAAAAKAAAATgADBjgAAAAAAAAAAAADAAVPUkRFUgALNiAxIDQgMiAzIDUACzEgMiAzIDQgNSA2AAAAAQAAAAQAAAGkAAAAHwAAAaMYXFAAAAzQlNC+0YDQvtCz0LAARmxvY2FsOmFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEADtCg0LDRgdGB0LLQtdGCAAAAUAAAAB4BAAAADwAAAAIAAAAFAAAABQAAAAoAAABOAAMGOAAAAAAAAAGJe9mEAAAAAAEAAAAEAAABpAAAAB8AAAGjGFxQAAAM0JTQvtGA0L7Qs9CwAEZsb2NhbDphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhAA7QoNCw0YHRgdCy0LXRggAAAFAAAAAeAQAAAA8AAAACAAAABQAAAAUAAAAKAAAATgADBjgAAAAAAAABi8/laAA="
-    val old = Alarm(4, 420, WEEKDAYS, 1800000000000L, "Дорога", "local:" + "a".repeat(64), "Рассвет",
-        80, 30, true, 15, 2, 5, 5, 10, 78, 198_200)
+    val old = Alarm(
+        4,
+        420,
+        WEEKDAYS,
+        1800000000000L,
+        "Дорога",
+        "local:" + "a".repeat(64),
+        "Рассвет",
+        80,
+        30,
+        true,
+        15,
+        2,
+        5,
+        5,
+        10,
+        78,
+        198_200,
+    )
     val quick = old.trialInOneMinute(5).copy(at = 1770000000000L)
     val session = Session(old, done = 3, task = Task(Kind.ORDER, "6 1 4 2 3 5", "1 2 3 4 5 6"))
-    val expected = Book(listOf(old, quick), listOf(session), listOf(WakeCheck(old, 1690000000000L)),
-        listOf(Deferred(old, 1700000000000L)), 6)
+    val expected = Book(
+        listOf(old, quick),
+        listOf(session),
+        listOf(WakeCheck(old, 1690000000000L)),
+        listOf(Deferred(old, 1700000000000L)),
+        6,
+    )
     check(BookCodec.decode(text) == expected)
     check(BookCodec.decode(BookCodec.encode(expected)) == expected)
 }
@@ -689,13 +788,13 @@ fun checkSeries() {
         val numbers = task.prompt.replace("?", task.answer).split(' ').map(String::toInt)
         check(numbers.size == if (level == 3) 6 else 5)
         check(numbers.all { it in 1..999 } && numbers.distinct().size == numbers.size)
-        val gaps = numbers.zipWithNext { a,b -> b - a }
+        val gaps = numbers.zipWithNext { a, b -> b - a }
         when (level) {
             0 -> check(gaps.toSet().size == 1 && gaps.first() > 0)
             1 -> check(gaps.toSet().size == 1 && gaps.first() < 0)
-            2 -> check(listOf(2, 3).any { m -> numbers.zipWithNext().all { (a,b) -> a * m == b } })
+            2 -> check(listOf(2, 3).any { m -> numbers.zipWithNext().all { (a, b) -> a * m == b } })
             3 -> {
-                val second = gaps.zipWithNext { a,b -> b - a }
+                val second = gaps.zipWithNext { a, b -> b - a }
                 check(second.toSet().size == 1 && second.first() > 0)
             }
         }
@@ -707,8 +806,16 @@ fun checkJournal() {
     val now = ms("2026-12-18T07:30:00+03:00")
     val time = 10 * MINUTE
     val zone = ZoneId.of("Europe/Moscow")
-    val alarm = Alarm(4, title = "private-label", sound = "content://private-uri",
-        soundName = "private-song", at = now, count = 3, volume = 65, snooze = 5)
+    val alarm = Alarm(
+        4,
+        title = "private-label",
+        sound = "content://private-uri",
+        soundName = "private-song",
+        at = now,
+        count = 3,
+        volume = 65,
+        snooze = 5,
+    )
     val session = Session(alarm)
     val trial = session.copy(test = true)
     val empty = Journal()
@@ -732,9 +839,11 @@ fun checkJournal() {
     check(resumed.entries.first().duration == 14500L && resumed.entries.first().result == Outcome.SOLVED)
     val restarted = first.finish(session, false, now + 12000, 3000)
     check(restarted.entries.single().duration == 12000L)
-    val late = Book(alarms = listOf(alarm, alarm.copy(id = 5, at = 0)),
+    val late = Book(
+        alarms = listOf(alarm, alarm.copy(id = 5, at = 0)),
         checks = listOf(WakeCheck(alarm.copy(id = 9), now - 2 * MINUTE)),
-        deferred = listOf(Deferred(alarm.copy(id = 6), now - 500)))
+        deferred = listOf(Deferred(alarm.copy(id = 6), now - 500)),
+    )
     check(empty.missed(late, now + MAX_LATENESS, zone).entries.map { it.id } == listOf(6, 9))
     val missed = empty.missed(late, now + MAX_LATENESS + 1, zone)
     check(missed.entries.map { it.id } == listOf(4, 6, 9))
@@ -757,10 +866,26 @@ fun checkJournal() {
 
 fun checkVersion24() {
     val old = "AAAAAwAAAAgAAAAGAAAAAgAAAAYAAAISAAAAHwAAAaVsaDQAAArQkdGD0LTQvdC4AAVwaWFubwAO0KDQsNGB0YHQstC10YIAAABkAAAAAAEAAAARAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAUZQAAAAFAAADzwAAAAAAAAGlqAL+AAAO0KDQsNC30L7QstGL0LkAB2RlZmF1bHQAEtCh0LjRgdGC0LXQvNC90LDRjwAAAGQAAAAAAQAAABAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUZiAAAAAAAAAAAAAAAEAAAAGAAACEgAAAB8AAAGlbGg0AAAK0JHRg9C00L3QuAAFcGlhbm8ADtCg0LDRgdGB0LLQtdGCAAAAZAAAAAABAAAAEQAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAFGUAAAAAAABAAZTRVJJRVMACTMgNSA3IDkgPwACMTEAAAAAAAAAAA=="
-    val weekday = Alarm(6, minute = 530, days = WEEKDAYS, at = 1810000000000L, title = "Будни",
-        sound = "piano", soundName = "Рассвет", missions = 17, count = 3, resumeOn = java.time.LocalDate.of(2027,3,7))
-    val personal = Alarm(5, minute = 975, at = 1811000000000L, title = "Разовый", missions = 16,
-        date = java.time.LocalDate.of(2027,3,11))
+    val weekday = Alarm(
+        6,
+        minute = 530,
+        days = WEEKDAYS,
+        at = 1810000000000L,
+        title = "Будни",
+        sound = "piano",
+        soundName = "Рассвет",
+        missions = 17,
+        count = 3,
+        resumeOn = java.time.LocalDate.of(2027, 3, 7),
+    )
+    val personal = Alarm(
+        5,
+        minute = 975,
+        at = 1811000000000L,
+        title = "Разовый",
+        missions = 16,
+        date = java.time.LocalDate.of(2027, 3, 11),
+    )
     val trial = Session(weekday, done = 1, task = Task(Kind.SERIES, "3 5 7 9 ?", "11"))
     val expected = Book(listOf(weekday, personal), listOf(trial), nextId = 8, templateId = 6)
     check(BookCodec.decode(old) == expected)
@@ -816,10 +941,12 @@ fun checkExceptions() {
 
     // Independent chronological expectation for every weekly mask, including
     // both daylight-saving transitions, a half-hour timezone and New Year.
-    val anchors = listOf(now.plusDays(10),
+    val anchors = listOf(
+        now.plusDays(10),
         ZonedDateTime.of(2026, 3, 26, 0, 0, 0, 0, ZoneId.of("Europe/Berlin")),
         ZonedDateTime.of(2026, 10, 22, 0, 0, 0, 0, ZoneId.of("Europe/Berlin")),
-        ZonedDateTime.of(2026, 10, 1, 0, 0, 0, 0, ZoneId.of("Australia/Lord_Howe")))
+        ZonedDateTime.of(2026, 10, 1, 0, 0, 0, 0, ZoneId.of("Australia/Lord_Howe")),
+    )
     val random = Random(53)
     for (anchor in anchors) for (mask in 1..127) {
         val today = anchor.toLocalDate()
@@ -897,7 +1024,11 @@ fun checkComparisons() {
                 val left = Evaluator(parts[0]).eval()
                 val right = Evaluator(parts[1]).eval()
                 check(left > 0 && right > 0 && kotlin.math.abs(left - right) <= 7)
-                when { left < right -> '<'; left == right -> '='; else -> '>' }
+                when {
+                    left < right -> '<'
+                    left == right -> '='
+                    else -> '>'
+                }
             }.joinToString("")
             check(answer.toSet().size >= 2 && task.accepts(answer))
             check(!task.accepts("") && !task.accepts(answer.dropLast(1)))
@@ -914,8 +1045,15 @@ fun checkComparisons() {
 fun checkTrialSafety() {
     val now = ZonedDateTime.of(2026, 12, 18, 12, 3, 43, 0, zone)
     val book = Book().save(Alarm(1, days = WEEKDAYS, minute = 810).enable(now))
-    val draft = book.newAlarm().copy(sound = "piano", soundName = "Рассвет", count = 2,
-        missions = 33, checkMinutes = 3, snooze = 10, title = "Не сохранено")
+    val draft = book.newAlarm().copy(
+        sound = "piano",
+        soundName = "Рассвет",
+        count = 2,
+        missions = 33,
+        checkMinutes = 3,
+        snooze = 10,
+        title = "Не сохранено",
+    )
     val probe = checkNotNull(book.lockTrialFor(draft)).edited(null, now)
     check(probe.id != draft.id && probe.id != book.alarms.first().id && probe.lockTrial)
     check(probe.sound == draft.sound && probe.missions == draft.missions && probe.count == 2)

@@ -107,8 +107,13 @@ data class PortableAlarms(val data: Book, val substituted: Int) {
         }
 
         // The target must be an isolated staging folder, never live app data.
-        fun read(input: InputStream, staging: TrackFiles, sounds: Set<String>,
-                 cancelled: () -> Boolean = { false }, inspect: (File) -> Int): PortableAlarms {
+        fun read(
+            input: InputStream,
+            staging: TrackFiles,
+            sounds: Set<String>,
+            cancelled: () -> Boolean = { false },
+            inspect: (File) -> Int,
+        ): PortableAlarms {
             ZipInputStream(input.buffered()).use { zip ->
                 if (cancelled()) throw InterruptedIOException()
                 val header = zip.header(MANIFEST).toString(Charsets.US_ASCII).split('\n', limit = 3)
@@ -132,24 +137,30 @@ data class PortableAlarms(val data: Book, val substituted: Int) {
                 if (cancelled()) throw InterruptedIOException()
                 val rows = book.alarms.map { row ->
                     val duration = lengths[row.sound] ?: return@map row
-                    row.copy(durationMs = duration, startSecond = row.startSecond.coerceAtMost(maxStartSecond(duration)))
+                    row.copy(
+                        durationMs = duration,
+                        startSecond = row.startSecond.coerceAtMost(maxStartSecond(duration)),
+                    )
                 }
                 return data.copy(data = book.copy(alarms = rows))
             }
         }
 
         private fun fileName(key: String) = "audio/" + key.substringAfter(':')
+
         private fun storedEntry(name: String, length: Long, checksum: Long) = ZipEntry(name).apply {
             method = ZipEntry.STORED
             size = length
             compressedSize = length
             crc = checksum
         }
+
         private fun ZipOutputStream.store(name: String, bytes: ByteArray) {
             putNextEntry(storedEntry(name, bytes.size.toLong(), CRC32().apply { update(bytes) }.value))
             write(bytes)
             closeEntry()
         }
+
         private fun ZipInputStream.header(name: String): ByteArray {
             val entry = requireNotNull(nextEntry)
             require(entry.name == name && entry.method == ZipEntry.STORED && entry.size in 1..MAX_HEADER.toLong())

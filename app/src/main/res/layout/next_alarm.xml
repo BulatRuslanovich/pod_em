@@ -10,7 +10,8 @@
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="fitXY"
-        android:src="@drawable/dawn"/>
+        android:src="@drawable/dawn" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -30,7 +31,8 @@
             android:ellipsize="end"
             android:text="@string/widget_label"
             android:textColor="#FFE5C8"
-            android:textSize="14sp"/>
+            android:textSize="14sp" />
+
         <TextView
             android:id="@+id/widget_time"
             android:layout_width="match_parent"
@@ -46,7 +48,8 @@
             android:maxLines="1"
             android:text="@string/widget_example"
             android:textColor="#FFFFFF"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/widget_detail"
             android:layout_width="match_parent"
@@ -57,8 +60,9 @@
             android:ellipsize="end"
             android:text="@string/widget_example_day"
             android:textColor="#F4F3FF"
-            android:textSize="13sp"/>
+            android:textSize="13sp" />
     </LinearLayout>
+
     <ImageButton
         android:id="@+id/widget_new"
         android:layout_width="48dp"
@@ -69,5 +73,5 @@
         android:layout_gravity="bottom|end"
         android:src="@drawable/ic_plus"
         android:contentDescription="@string/widget_add"
-        android:background="@drawable/widget_add"/>
+        android:background="@drawable/widget_add" />
 </FrameLayout>

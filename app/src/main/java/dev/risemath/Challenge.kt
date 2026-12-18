@@ -84,49 +84,53 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
     }
 
     fun show() = with(host) {
-        screen(centered = true, header = {
-            icon(if (silent) R.drawable.ic_silent else R.drawable.sun, ACCENT, 32)
-            gap(10)
-            val title = when {
-                silent -> "Тренировка"
-                session.test -> "Пробный звонок"
-                else -> alarm.title.ifBlank { "Пора вставать" }
-            }
-            text(title, 18, INK, true, 0, 46, 1f).apply {
-                maxLines = 1
-                ellipsize = android.text.TextUtils.TruncateAt.END
-            }
-            gap(10)
-            val time = text("", 19, ACCENT, true)
-            var lastMinute = -1L
-            tick = { now ->
-                if (now / MINUTE != lastMinute) {
-                    val t = localTime(now)
-                    lastMinute = now / MINUTE
-                    time.label(clockText(t.hour * 60 + t.minute))
+        screen(
+            centered = true,
+            header = {
+                icon(if (silent) R.drawable.ic_silent else R.drawable.sun, ACCENT, 32)
+                gap(10)
+                val title = when {
+                    silent -> "Тренировка"
+                    session.test -> "Пробный звонок"
+                    else -> alarm.title.ifBlank { "Пора вставать" }
                 }
-                if (!silent && session.test) refreshPlayback()
-            }
-        }, footer = {
-            if (silent) {
-                button("Закончить тренировку", fill = CARD, ink = SOFT, height = if (compact) 48 else 56, w = FILL) {
-                    stopPractice()
+                text(title, 18, INK, true, 0, 46, 1f).apply {
+                    maxLines = 1
+                    ellipsize = android.text.TextUtils.TruncateAt.END
                 }
-            } else if (session.test) {
-                button("Завершить пробу", fill = CARD, ink = SOFT, height = if (compact) 48 else 56, w = FILL) {
-                    val book = loadBook()
-                    if (book.current == session) finishStep(book.stopTest())
+                gap(10)
+                val time = text("", 19, ACCENT, true)
+                var lastMinute = -1L
+                tick = { now ->
+                    if (now / MINUTE != lastMinute) {
+                        val t = localTime(now)
+                        lastMinute = now / MINUTE
+                        time.label(clockText(t.hour * 60 + t.minute))
+                    }
+                    if (!silent && session.test) refreshPlayback()
                 }
-            } else if (alarm.snooze > 0 && !session.deferred && canSchedule) {
-                button("Отложить на ${alarm.snooze} мин", R.drawable.ic_snooze, CARD, SECONDARY, height = if (compact) 48 else 56, w = FILL) {
-                    val old = loadBook()
-                    if (old.current == session && canSchedule) {
-                        val ok = finishStep(old.snooze(System.currentTimeMillis()), "Звонок отложен на ${alarm.snooze} мин")
-                        if (ok && old.sessions.size == 1) moveTaskToBack(true)
+            },
+            footer = {
+                if (silent) {
+                    button("Закончить тренировку", fill = CARD, ink = SOFT, height = if (compact) 48 else 56, w = FILL) {
+                        stopPractice()
+                    }
+                } else if (session.test) {
+                    button("Завершить пробу", fill = CARD, ink = SOFT, height = if (compact) 48 else 56, w = FILL) {
+                        val book = loadBook()
+                        if (book.current == session) finishStep(book.stopTest())
+                    }
+                } else if (alarm.snooze > 0 && !session.deferred && canSchedule) {
+                    button("Отложить на ${alarm.snooze} мин", R.drawable.ic_snooze, CARD, SECONDARY, height = if (compact) 48 else 56, w = FILL) {
+                        val old = loadBook()
+                        if (old.current == session && canSchedule) {
+                            val ok = finishStep(old.snooze(System.currentTimeMillis()), "Звонок отложен на ${alarm.snooze} мин")
+                            if (ok && old.sessions.size == 1) moveTaskToBack(true)
+                        }
                     }
                 }
-            }
-        }) {
+            },
+        ) {
             if (!silent && session.test) {
                 trialSound = text("", 14, SOFT, true, h = if (compact) 30 else 38, center = true).apply {
                     maxLines = 1
@@ -140,11 +144,14 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                     if (i > 0) gap(5)
                     val bar = put(View(context), 0, if (compact) 4 else 6, 1f)
                     progress += bar
-                    bar.round(when {
-                        i < session.done -> SUCCESS
-                        i == session.done -> ACCENT
-                        else -> LINE
-                    }, 3)
+                    bar.round(
+                        when {
+                            i < session.done -> SUCCESS
+                            i == session.done -> ACCENT
+                            else -> LINE
+                        },
+                        3,
+                    )
                 }
             }
             gap(if (compact) 8 else 16)
@@ -201,6 +208,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
         var input = restored?.getString("input").orEmpty()
         saveInput = { putString("input", input) }
         fun instruction() = if ('?' in task.prompt) "Какое число пропущено?" else "Введи ответ и нажми галочку"
+
         val sequence = task.kind == Kind.SERIES
         val drawPrompt: () -> Unit
         if (sequence) {
@@ -263,7 +271,15 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                     hint(feedback, clue, true)
                     input = ""
                     if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
-                        android.animation.ObjectAnimator.ofFloat(field, View.TRANSLATION_X, 0f, -9f, 9f, -5f, 0f).apply {
+                        android.animation.ObjectAnimator.ofFloat(
+                            field,
+                            View.TRANSLATION_X,
+                            0f,
+                            -9f,
+                            9f,
+                            -5f,
+                            0f,
+                        ).apply {
                             duration = 190
                             start()
                         }
@@ -276,6 +292,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
             }
             field.text = input.ifEmpty { "?" }
         }
+
         numberKeys(compact, ::tapKey)
     }
 
@@ -304,6 +321,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                 cell.isSelected = false
             }
         }
+
         fun hide() {
             reset()
             timer.animate().cancel()
@@ -313,6 +331,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
             instructions.text = "Повтори рисунок"
             hint(feedback, "Отметь клетки в любом порядке")
         }
+
         fun reveal(ms: Long = 2500L) {
             if (closed) return
             reset()
@@ -334,6 +353,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
             }
             callbacks.postDelayed({ hide() }, ms)
         }
+
         fun choose(index: Int) {
             if (showing || index in selected) return
             if (index.toString() !in expected) {
@@ -354,8 +374,12 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                 callbacks.postDelayed({ submit(selected.joinToString("")) }, 160)
             }
         }
-        val side = minOf(106, (resources.configuration.screenWidthDp - 66) / 3,
-            (resources.configuration.screenHeightDp - (if (compact) 395 else 430)) / 3).coerceAtLeast(51)
+
+        val side = minOf(
+            106,
+            (resources.configuration.screenWidthDp - 66) / 3,
+            (resources.configuration.screenHeightDp - (if (compact) 395 else 430)) / 3,
+        ).coerceAtLeast(51)
         gap(if (compact) 8 else 14)
         repeat(3) { y ->
             row {
@@ -400,8 +424,12 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
         }
         val columns = 3
         val rows = shown.chunked(columns)
-        val side = minOf(106, (resources.configuration.screenWidthDp - 66) / columns,
-            (resources.configuration.screenHeightDp - (if (compact) 325 else 385)) / rows.size).coerceAtLeast(51)
+        val side = minOf(
+            106,
+            (resources.configuration.screenWidthDp - 66) / columns,
+            (resources.configuration.screenHeightDp - (if (compact) 325 else 385)) / rows.size,
+        ).coerceAtLeast(51)
+
         fun choose(cell: TextView, number: String) {
             if (number in picked || picked.size == expected.size) return
             if (number != expected[picked.size]) {
@@ -417,6 +445,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
             hint(feedback, "${picked.size} из ${expected.size}")
             if (picked.size == expected.size) callbacks.postDelayed({ submit(picked.joinToString(" ")) }, 150)
         }
+
         for (line in rows) {
             row {
                 gravity = Gravity.CENTER
@@ -441,8 +470,11 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
         val needed = task.answer.count { it == ' ' } + 1
         val picked = linkedSetOf<Int>()
         val buttons = mutableMapOf<Int, TextView>()
-        val side = minOf(101, (resources.configuration.screenWidthDp - 66) / 3,
-            (resources.configuration.screenHeightDp - (if (compact) 348 else 425)) / rows.size).coerceAtLeast(51)
+        val side = minOf(
+            101,
+            (resources.configuration.screenWidthDp - 66) / 3,
+            (resources.configuration.screenHeightDp - (if (compact) 348 else 425)) / rows.size,
+        ).coerceAtLeast(51)
         val instruction = if (needed == 2) "Выбери два числа" else "Выбери три числа"
         var checking = false
         text("Набери $goal", 29, INK, true, h = if (compact) 48 else 68, center = true).fit(18, 29)
@@ -455,11 +487,13 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
             fit(11, 15)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
+
         fun refresh() {
             val slots = picked.map(Int::toString) + List(needed - picked.size) { "?" }
             sum.label(slots.joinToString("  +  ") + "  =  $goal")
             for ((n, button) in buttons) button.mark(n in picked, radius = 19)
         }
+
         fun choose(n: Int) {
             if (checking) return
             if (!picked.add(n)) picked.remove(n)
@@ -478,15 +512,19 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                 sum.setTextColor(ERROR)
                 sum.label(picked.joinToString("  +  ") + "  =  " + picked.sum())
                 hint(feedback, "Нужна сумма $goal. Попробуй ещё раз", true)
-                callbacks.postDelayed({
-                    picked.clear()
-                    checking = false
-                    sum.setTextColor(ACCENT)
-                    hint(feedback, instruction)
-                    refresh()
-                }, 900)
+                callbacks.postDelayed(
+                    {
+                        picked.clear()
+                        checking = false
+                        sum.setTextColor(ACCENT)
+                        hint(feedback, instruction)
+                        refresh()
+                    },
+                    900,
+                )
             }
         }
+
         saveInput = {
             if (!checking || task.accepts(picked.joinToString(" "))) putIntArray("sum", picked.toIntArray())
         }
@@ -520,16 +558,20 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         val shown = mutableListOf<TextView>()
+
         fun refresh(index: Int = -1) {
             shown.forEachIndexed { i, label ->
                 label.label(selected[i].toString())
-                label.setTextColor(when {
-                    i == index -> ERROR
-                    selected[i] == '?' -> DIM
-                    else -> ACCENT
-                })
+                label.setTextColor(
+                    when {
+                        i == index -> ERROR
+                        selected[i] == '?' -> DIM
+                        else -> ACCENT
+                    },
+                )
             }
         }
+
         for ((i, pair) in rows.withIndex()) {
             val sides = pair.split('|')
             val buttons = mutableListOf<TextView>()
@@ -591,6 +633,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
             pads(15, 16)
         }
         val feedback = text("Нажимай на слова по порядку", 14, SOFT, h = 55, center = true)
+
         fun refresh() {
             for ((i, chip) in chips) {
                 val done = i in picked
@@ -600,6 +643,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                 chip.isSelected = done
             }
         }
+
         fun choose(i: Int) {
             if (i in picked) return
             if (words[i] != words[picked.size]) {
@@ -615,6 +659,7 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                 callbacks.postDelayed({ submit(answer) }, 180)
             }
         }
+
         for (pair in choices.chunked(2)) {
             row {
                 for ((j, index) in pair.withIndex()) {
@@ -625,7 +670,10 @@ class Challenge(private val host: MainActivity, initial: Session, val silent: Bo
                         tap { choose(index) }
                     }
                 }
-                if (pair.size == 1) { gap(9); space() }
+                if (pair.size == 1) {
+                    gap(9)
+                    space()
+                }
             }
             gap(10)
         }

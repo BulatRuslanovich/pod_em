@@ -20,12 +20,23 @@ fun checkWakeQuestions() {
     // Captured from 2.6. Both ordinary alarms and a partially solved session
     // retain the old confirmation behavior, without a new question.
     val moment = 1900000000000L
-    val original = Alarm(1, minute = 403, days = EVERY_DAY, title = "Встать", checkMinutes = 3,
-        missions = 65, count = 4, exceptions = mapOf(LocalDate.of(2028, 2, 29) to SKIP_DATE))
+    val original = Alarm(
+        1,
+        minute = 403,
+        days = EVERY_DAY,
+        title = "Встать",
+        checkMinutes = 3,
+        missions = 65,
+        count = 4,
+        exceptions = mapOf(LocalDate.of(2028, 2, 29) to SKIP_DATE),
+    )
     val rows = Book().save(original).copy(templateId = 1)
     val session = Session(original, task = Task(Kind.COMPARE, "2 + 3|4\n7 + 7|14", ">="))
-    val old = rows.copy(sessions = listOf(session), checks = listOf(WakeCheck(original, moment)),
-        deferred = listOf(Deferred(original, moment)))
+    val old = rows.copy(
+        sessions = listOf(session),
+        checks = listOf(WakeCheck(original, moment)),
+        deferred = listOf(Deferred(original, moment)),
+    )
     check(BookCodec.decode(OLD_BOOK) == old && BookCodec.encode(old) == OLD_BOOK)
     check(BookCodec.decode(OLD_BACKUP, portable = true) == rows && BookCodec.encode(rows) == OLD_BACKUP)
     check(old.confirm(1, moment, moment).checks.isEmpty())
@@ -74,8 +85,12 @@ fun checkWakeQuestions() {
     check(both.openCheck(moment + 200) == earlier)
     check(both.confirm(1, moment, moment + 200, earlier.task!!.answer).openCheck(moment + 200) == later)
     // The source may have been removed or edited before a deferred ring.
-    for (snapshot in listOf(both, Book(sessions = listOf(Session(strict))),
-            Book(deferred = listOf(Deferred(strict, moment))), Book().save(strict))) {
+    for (snapshot in listOf(
+        both,
+        Book(sessions = listOf(Session(strict))),
+        Book(deferred = listOf(Deferred(strict, moment))),
+        Book().save(strict),
+    )) {
         check(BookCodec.decode(BookCodec.encode(snapshot)) == snapshot)
     }
     val silentTrial = Book().test(strict)

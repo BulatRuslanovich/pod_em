@@ -4,19 +4,31 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
-import java.util.Base64
 import java.time.LocalDate
+import java.util.Base64
 
 // One atomic preference keeps the alarm list, active sessions and follow-ups consistent.
 // The leading format version is independent of the APK version.
 object BookCodec {
     private fun DataOutputStream.alarm(a: Alarm, version: Int) {
-        writeInt(a.id); writeInt(a.minute); writeInt(a.days); writeLong(a.at)
-        writeUTF(a.title); writeUTF(a.sound); writeUTF(a.soundName)
-        writeInt(a.volume); writeInt(a.fade); writeBoolean(a.vibrate)
-        writeInt(a.missions); writeInt(a.level); writeInt(a.count)
-        writeInt(a.checkMinutes); writeInt(a.snooze)
-        writeInt(a.startSecond); writeInt(a.durationMs); writeInt(a.quickMinutes)
+        writeInt(a.id)
+        writeInt(a.minute)
+        writeInt(a.days)
+        writeLong(a.at)
+        writeUTF(a.title)
+        writeUTF(a.sound)
+        writeUTF(a.soundName)
+        writeInt(a.volume)
+        writeInt(a.fade)
+        writeBoolean(a.vibrate)
+        writeInt(a.missions)
+        writeInt(a.level)
+        writeInt(a.count)
+        writeInt(a.checkMinutes)
+        writeInt(a.snooze)
+        writeInt(a.startSecond)
+        writeInt(a.durationMs)
+        writeInt(a.quickMinutes)
         writeLong(a.date?.toEpochDay() ?: Long.MIN_VALUE)
         writeLong(a.resumeOn?.toEpochDay() ?: Long.MIN_VALUE)
         writeInt(a.exceptions.size)
@@ -30,11 +42,21 @@ object BookCodec {
     private fun DataInputStream.date() = readLong().takeUnless { it == Long.MIN_VALUE }?.let(LocalDate::ofEpochDay)
 
     private fun DataInputStream.alarm(version: Int, portable: Boolean = false) = Alarm(
-        id = readInt(), minute = readInt(), days = readInt(), at = readLong(),
-        title = readUTF(), sound = readUTF(), soundName = readUTF(),
-        volume = readInt(), fade = readInt(), vibrate = readBoolean(),
-        missions = readInt(), level = readInt(), count = readInt(),
-        checkMinutes = readInt(), snooze = readInt(),
+        id = readInt(),
+        minute = readInt(),
+        days = readInt(),
+        at = readLong(),
+        title = readUTF(),
+        sound = readUTF(),
+        soundName = readUTF(),
+        volume = readInt(),
+        fade = readInt(),
+        vibrate = readBoolean(),
+        missions = readInt(),
+        level = readInt(),
+        count = readInt(),
+        checkMinutes = readInt(),
+        snooze = readInt(),
         startSecond = if (version >= 2) readInt() else 0,
         durationMs = if (version >= 2) readInt() else 0,
         quickMinutes = if (version >= 2) readInt() else 0,
@@ -48,7 +70,7 @@ object BookCodec {
                 repeat(n) { put(LocalDate.ofEpochDay(readLong()), readInt().also { require(it in SKIP_DATE..1439) }) }
             }
         } else emptyMap(),
-        mathCheck = version >= 5 && readBoolean()
+        mathCheck = version >= 5 && readBoolean(),
     )
 
     fun encode(book: Book): String {
@@ -66,17 +88,27 @@ object BookCodec {
             out.writeInt(book.sessions.size)
             for (s in book.sessions) with(out) {
                 alarm(s.alarm, version)
-                writeBoolean(s.test); writeBoolean(s.deferred); writeInt(s.done)
-                writeUTF(s.task.kind.name); writeUTF(s.task.prompt); writeUTF(s.task.answer)
+                writeBoolean(s.test)
+                writeBoolean(s.deferred)
+                writeInt(s.done)
+                writeUTF(s.task.kind.name)
+                writeUTF(s.task.prompt)
+                writeUTF(s.task.answer)
             }
             out.writeInt(book.checks.size)
             for (check in book.checks) {
                 out.alarm(check.alarm, version)
                 out.writeLong(check.starts)
-                check.task?.let { task -> out.writeUTF(task.prompt); out.writeUTF(task.answer) }
+                check.task?.let { task ->
+                    out.writeUTF(task.prompt)
+                    out.writeUTF(task.answer)
+                }
             }
             out.writeInt(book.deferred.size)
-            for (defer in book.deferred) { out.alarm(defer.alarm, version); out.writeLong(defer.at) }
+            for (defer in book.deferred) {
+                out.alarm(defer.alarm, version)
+                out.writeLong(defer.at)
+            }
         }
         return Base64.getEncoder().encodeToString(bytes.toByteArray())
     }
@@ -100,8 +132,13 @@ object BookCodec {
                     return Book(alarms = alarms, nextId = nextId, templateId = template)
                 }
                 val sessions = List(readInt()) {
-                    Session(alarm(version), readBoolean(), readBoolean(), readInt(),
-                        Task(Kind.valueOf(readUTF()), readUTF(), readUTF()))
+                    Session(
+                        alarm(version),
+                        readBoolean(),
+                        readBoolean(),
+                        readInt(),
+                        Task(Kind.valueOf(readUTF()), readUTF(), readUTF()),
+                    )
                 }
                 val checks = List(readInt()) {
                     val a = alarm(version)
@@ -118,13 +155,18 @@ object BookCodec {
 fun migrateLegacy(values: Map<String, *>): Book {
     if (values.keys.none { it in setOf("minute", "level", "count", "at", "question") }) return Book()
     val alarm = Alarm(
-        1, minute = (values["minute"] as? Number)?.toInt() ?: 420, at = (values["at"] as? Number)?.toLong() ?: 0L,
-        level = (values["level"] as? Number)?.toInt() ?: 0, count = (values["count"] as? Number)?.toInt() ?: 3
+        1,
+        minute = (values["minute"] as? Number)?.toInt() ?: 420,
+        at = (values["at"] as? Number)?.toLong() ?: 0L,
+        level = (values["level"] as? Number)?.toInt() ?: 0,
+        count = (values["count"] as? Number)?.toInt() ?: 3,
     )
     val session = (values["question"] as? String)?.let { question ->
         Session(
-            alarm, test = values["test"] == true, done = (values["done"] as? Number)?.toInt() ?: 0,
-            task = Task(Kind.MATH, question, ((values["answer"] as? Number)?.toInt() ?: 0).toString())
+            alarm,
+            test = values["test"] == true,
+            done = (values["done"] as? Number)?.toInt() ?: 0,
+            task = Task(Kind.MATH, question, ((values["answer"] as? Number)?.toInt() ?: 0).toString()),
         )
     }
     return Book(alarms = listOf(alarm), sessions = listOfNotNull(session), nextId = 2)

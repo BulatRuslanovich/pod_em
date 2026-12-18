@@ -1,12 +1,21 @@
 package dev.risemath
 
 import android.content.Context
-import android.media.*
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.media.RingtoneManager
 import android.net.Uri
-import android.os.*
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.Looper
+import android.os.PowerManager
+import android.os.SystemClock
 import java.util.concurrent.Executors
 
 data class Tone(val key: String, val label: String, val hint: String, val raw: Int = 0, val durationMs: Int = 0)
+
 val tones = listOf(
     Tone("default", "Системная", "Как в настройках телефона"),
     Tone("piano", "Рассвет", "Мягкие клавиши", R.raw.piano),
@@ -15,7 +24,7 @@ val tones = listOf(
     Tone("shore", "Берег", "Калимба и тихие волны", R.raw.shore),
     Tone("grove", "Роща", "Птичьи трели", R.raw.grove),
     Tone("beacon", "Маяк", "Настойчивый электронный звонок", R.raw.beacon),
-    Tone("chime", "Сигнал", "Короткий двойной звонок", R.raw.chime)
+    Tone("chime", "Сигнал", "Короткий двойной звонок", R.raw.chime),
 )
 
 private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
@@ -112,7 +121,10 @@ private class AndroidPlayback(private val app: Context) : PlaybackPlatform {
         @Volatile private var closed = false
 
         override fun play(ready: () -> Unit, error: () -> Unit) {
-            fun failed() { if (!closed) main.post { error() } }
+            fun failed() {
+                if (!closed) main.post { error() }
+            }
+
             // start() returning is not evidence that the decoder started playing.
             // Poll off the UI thread, bounded by Playback's per-source timeout.
             fun confirm(sound: MediaPlayer) {
@@ -126,6 +138,7 @@ private class AndroidPlayback(private val app: Context) : PlaybackPlatform {
                     }
                 } catch (_: Exception) { failed() }
             }
+
             queue.submit {
                 if (closed) return@submit
                 try {
@@ -133,7 +146,10 @@ private class AndroidPlayback(private val app: Context) : PlaybackPlatform {
                     player = sound
                     sound.setAudioAttributes(attributes)
                     sound.setWakeMode(app, PowerManager.PARTIAL_WAKE_LOCK)
-                    sound.setOnErrorListener { _, _, _ -> failed(); true }
+                    sound.setOnErrorListener { _, _, _ ->
+                        failed()
+                        true
+                    }
                     sound.setOnInfoListener { _, code, _ ->
                         if (code == MediaPlayer.MEDIA_INFO_AUDIO_NOT_PLAYING) failed()
                         false
@@ -153,6 +169,7 @@ private class AndroidPlayback(private val app: Context) : PlaybackPlatform {
                                     if (initial) confirm(sound)
                                 } catch (_: Exception) { failed() }
                             }
+
                             if (skip > 0L) {
                                 // The seek is asynchronous. Let it finish before the first
                                 // note and each loop. Some codecs never report a seek.
@@ -162,12 +179,14 @@ private class AndroidPlayback(private val app: Context) : PlaybackPlatform {
                                     afterSeek = null
                                     begin()
                                 }
+
                                 fun restart() {
                                     if (closed) return
                                     afterSeek = Runnable { resume() }.also { queue.handler.postDelayed(it, 1200) }
                                     try { sound.seekTo(skip, MediaPlayer.SEEK_CLOSEST) }
                                     catch (_: Exception) { resume() }
                                 }
+
                                 sound.setOnSeekCompleteListener { resume() }
                                 sound.setOnCompletionListener { restart() }
                                 restart()

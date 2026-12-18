@@ -1,17 +1,37 @@
 package dev.risemath
 
-import android.app.*
-import android.content.*
+import android.app.Activity
+import android.app.AlertDialog
+import android.app.Dialog
+import android.app.NotificationManager
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.net.Uri
-import android.os.*
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
-import android.view.*
-import android.widget.*
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.view.Window
+import android.view.WindowInsets
+import android.view.WindowManager
+import android.widget.AbsListView
+import android.widget.BaseAdapter
+import android.widget.ListView
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
 import java.time.LocalDate
 
 enum class Page { HOME, EDIT, SOUND, TASKS, SETTINGS, WEEK, HISTORY, TRANSFER, SOUND_REVIEW }
+
 private class RetainedWork(val music: MusicSelection, val transfer: Transfer)
 
 class MainActivity : Activity() {
@@ -107,7 +127,7 @@ class MainActivity : Activity() {
         }
         if (Build.VERSION.SDK_INT >= 33) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
-                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
             ) { back() }
         }
         if (state == null) {
@@ -368,8 +388,11 @@ class MainActivity : Activity() {
             practice != null -> stopPractice()
             page == Page.HOME -> finish()
             page == Page.EDIT && draft.copy(durationMs = initial.durationMs) != initial ->
-                confirm("Выйти без сохранения?", "Изменения будильника будут потеряны.",
-                    "Выйти") { closeEditor() }
+                confirm(
+                    "Выйти без сохранения?",
+                    "Изменения будильника будут потеряны.",
+                    "Выйти",
+                ) { closeEditor() }
             page == Page.EDIT -> closeEditor()
             page == Page.SOUND && music.job != null ->
                 confirm("Отменить загрузку?", "Останется прежняя мелодия.", "Прервать") { go(Page.EDIT) }
@@ -385,8 +408,14 @@ class MainActivity : Activity() {
         val top = list.getChildAt(0) ?: return
         val index = list.firstVisiblePosition.coerceAtLeast(0)
         when (listPage) {
-            Page.HOME -> { homeIndex = index; homeOffset = top.top }
-            Page.SOUND -> { soundIndex = index; soundOffset = top.top }
+            Page.HOME -> {
+                homeIndex = index
+                homeOffset = top.top
+            }
+            Page.SOUND -> {
+                soundIndex = index
+                soundOffset = top.top
+            }
             else -> Unit
         }
     }
@@ -451,7 +480,7 @@ class MainActivity : Activity() {
         centered: Boolean = false,
         items: BaseAdapter? = null,
         onList: ((ListView) -> Unit)? = null,
-        content: Stack.() -> Unit
+        content: Stack.() -> Unit,
     ) {
         val side = maxOf(dp(18), (resources.displayMetrics.widthPixels - dp(476)) / 2)
         val root = Stack(this).apply {
@@ -530,8 +559,10 @@ class MainActivity : Activity() {
     }
 
     fun confirm(title: String, detail: String, action: String, onYes: () -> Unit) {
-        dialog(AlertDialog.Builder(this).setTitle(title).setMessage(detail)
-            .setNegativeButton("Отмена", null).setPositiveButton(action) { _, _ -> onYes() }.create())
+        dialog(
+            AlertDialog.Builder(this).setTitle(title).setMessage(detail)
+                .setNegativeButton("Отмена", null).setPositiveButton(action) { _, _ -> onYes() }.create(),
+        )
     }
 
     fun options(title: String, items: List<Pair<String, () -> Unit>>) {
@@ -544,11 +575,14 @@ class MainActivity : Activity() {
         val d = Dialog(this)
         d.requestWindowFeature(Window.FEATURE_NO_TITLE)
         val available = (resources.configuration.screenHeightDp - 206).coerceIn(54, 432)
+
         fun select(index: Int) {
             d.dismiss()
             choose(index)
         }
+
         fun color(value: String) = if (value.startsWith("Удалить")) ERROR else INK
+
         val list = Stack(this).apply {
             round(CARD, 26)
             pads(18, 14)
@@ -567,8 +601,11 @@ class MainActivity : Activity() {
                 choices.dividerHeight = 0
                 choices.adapter = object : BaseAdapter() {
                     override fun getCount() = itemCount
+
                     override fun getItem(position: Int) = label(position)
+
                     override fun getItemId(position: Int) = position.toLong()
+
                     override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
                         val row = convert as? TextView ?: TextView(parent.context).apply {
                             layoutParams = AbsListView.LayoutParams(FILL, dp(54))
@@ -610,8 +647,10 @@ class MainActivity : Activity() {
     fun notificationSettings(id: String) {
         if (!notifications.areNotificationsEnabled()) return settings()
         try {
-            startActivity(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
-                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName).putExtra(Settings.EXTRA_CHANNEL_ID, id))
+            startActivity(
+                Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName).putExtra(Settings.EXTRA_CHANNEL_ID, id),
+            )
         } catch (_: ActivityNotFoundException) { settings() }
     }
 
@@ -645,8 +684,10 @@ class MainActivity : Activity() {
             test -> {
                 pending = null
                 music.stop()
-                startForegroundService(Intent(this, RingService::class.java).setAction(RingService.TEST)
-                    .putExtra("draft", BookCodec.encode(Book(listOf(alarm)))))
+                startForegroundService(
+                    Intent(this, RingService::class.java).setAction(RingService.TEST)
+                        .putExtra("draft", BookCodec.encode(Book(listOf(alarm)))),
+                )
             }
             else -> {
                 pending = null
@@ -657,8 +698,10 @@ class MainActivity : Activity() {
                 }
                 if (storeBook(book.save(updated))) {
                     val delay = durationText(updated.at - System.currentTimeMillis())
-                    toast(if (audio.getStreamVolume(AudioManager.STREAM_ALARM) == 0)
-                        "Звонок через $delay. Громкость будильника на нуле" else "Звонок через $delay")
+                    toast(
+                        if (audio.getStreamVolume(AudioManager.STREAM_ALARM) == 0)
+                            "Звонок через $delay. Громкость будильника на нуле" else "Звонок через $delay",
+                    )
                     if (page == Page.HOME || updated.lockTrial) render() else {
                         if (book.alarms.none { it.id == updated.id }) {
                             homeIndex = 0

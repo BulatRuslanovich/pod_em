@@ -10,6 +10,7 @@ private fun pcm(n: Int) = ByteBuffer.allocate(n).order(ByteOrder.nativeOrder())
 
 fun checkWaveforms() {
     val rate = 8000
+
     fun trace(seconds: Int = 12, sample: (Int) -> Int): Waveform {
         val scan = PcmEnvelope(rate, 2, seconds * 1000)
         val block = pcm(4 * rate)
@@ -45,7 +46,7 @@ fun checkWaveforms() {
     check(trace { if (it < rate * 4) 100 else -32768 }.suggestion == 4)
     check(trace { 3 }.suggestion == null)
     val random = Random(702)
-    for (hz in listOf(8000, 11025, 22050, 44100, 48000, 96000)) for (channels in listOf(1,2,6)) {
+    for (hz in listOf(8000, 11025, 22050, 44100, 48000, 96000)) for (channels in listOf(1, 2, 6)) {
         // Odd-sized chunks intentionally split frames and 100 ms bins.
         val duration = 3100
         val s16 = PcmEnvelope(hz, channels, duration)

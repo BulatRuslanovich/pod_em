@@ -81,6 +81,7 @@ class PcmEnvelope(private val rate: Int, private val channels: Int, limitMs: Int
     private val floatBlock = FloatArray(4096)
     val full get() = samples >= total
     val progress get() = (samples * 100 / total).toInt()
+
     fun matches(sampleRate: Int, channelCount: Int) = rate == sampleRate && channels == channelCount
 
     // A non-integral number of frames per 100 ms at 11025 Hz must not

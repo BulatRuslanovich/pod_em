@@ -17,6 +17,7 @@ val Context.journalEnabled get() = prefs.getBoolean(LOG_ENABLED, false)
 // looper. SharedPreferences.apply queues the disk write. Turning off logging
 // removes the rows and the in-memory copy in one operation.
 private var cached: Journal? = null
+
 private fun Context.journal(): Journal {
     if (!journalEnabled) return Journal()
     return cached ?: Journal.decode(prefs.getString(LOG_ROWS, null)).also { cached = it }
@@ -73,18 +74,22 @@ private fun MainActivity.details(e: RingEntry) {
         add(e.local.toLocalDate().fullDate() + if (e.repeat) "  ·  Повторный звонок" else "")
         add(e.summary())
         if (e.result != Outcome.MISSED) {
-            add(when (e.output) {
-                OutputState.PLAYING -> "Плеер запустил выбранную мелодию."
-                OutputState.BACKUP -> "Плеер переключился на запасной «Сигнал». Выбери мелодию заново."
-                OutputState.FAILED -> "Не удалось запустить звук. Проверь будильник кнопкой ▶."
-                OutputState.STARTING -> "Плеер не успел подтвердить запуск."
-            })
+            add(
+                when (e.output) {
+                    OutputState.PLAYING -> "Плеер запустил выбранную мелодию."
+                    OutputState.BACKUP -> "Плеер переключился на запасной «Сигнал». Выбери мелодию заново."
+                    OutputState.FAILED -> "Не удалось запустить звук. Проверь будильник кнопкой ▶."
+                    OutputState.STARTING -> "Плеер не успел подтвердить запуск."
+                },
+            )
             if (e.systemVolume >= 0) add("Громкость будильников в телефоне  ·  ${e.systemVolume}%")
             add("Громкость этого сигнала  ·  ${e.alarmVolume}%")
         } else add("После такого опоздания приложение ждёт следующего звонка по расписанию.")
     }
-    dialog(AlertDialog.Builder(this).setTitle(e.stamp() + "  ·  " + e.label())
-        .setMessage(subtitle.joinToString("\n\n")).setPositiveButton("Закрыть", null).create())
+    dialog(
+        AlertDialog.Builder(this).setTitle(e.stamp() + "  ·  " + e.label())
+            .setMessage(subtitle.joinToString("\n\n")).setPositiveButton("Закрыть", null).create(),
+    )
 }
 
 private class HistoryCard(private val host: MainActivity) {
@@ -123,27 +128,34 @@ private class HistoryCard(private val host: MainActivity) {
         stamp.label(value.stamp())
         date.label(value.local.toLocalDate().shortDate())
         badge.label(value.label())
-        badge.setTextColor(when (value.result) {
-            Outcome.MISSED -> ERROR
-            Outcome.SOLVED -> SUCCESS
-            else -> SECONDARY
-        })
+        badge.setTextColor(
+            when (value.result) {
+                Outcome.MISSED -> ERROR
+                Outcome.SOLVED -> SUCCESS
+                else -> SECONDARY
+            },
+        )
         badge.round(if (value.result == Outcome.MISSED) WARM else TINT, 14)
         summary.label((if (value.repeat) "Повтор  ·  " else "") + value.summary())
         sound.visibility = if (value.result == Outcome.MISSED) View.GONE else View.VISIBLE
         sound.label(value.soundLabel())
-        sound.setTextColor(when {
-            value.systemVolume == 0 || value.output == OutputState.FAILED -> ERROR
-            value.output == OutputState.BACKUP -> ACCENT
-            else -> SOFT
-        })
+        sound.setTextColor(
+            when {
+                value.systemVolume == 0 || value.output == OutputState.FAILED -> ERROR
+                value.output == OutputState.BACKUP -> ACCENT
+                else -> SOFT
+            },
+        )
     }
 }
 
 private class HistoryRows(private val host: MainActivity, private val rows: List<RingEntry>) : BaseAdapter() {
     override fun getCount() = rows.size
+
     override fun getItem(position: Int) = rows[position]
+
     override fun getItemId(position: Int) = position.toLong()
+
     override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
         val holder = convert?.tag as? HistoryCard ?: HistoryCard(host)
         holder.bind(getItem(position))
@@ -156,20 +168,29 @@ fun MainActivity.showHistory() {
     val rows = journal().entries
     val action: (Stack.() -> Unit)? = if (rows.isEmpty()) null else ({
         iconButton(R.drawable.ic_dots, "Управление журналом", bg = CARD) {
-            options("Журнал звонков", listOf("Удалить все записи" to {
-                confirm("Очистить журнал?", "Будильники останутся в расписании.", "Удалить") {
-                    resetJournal(true)
-                    render()
-                }
-            }))
+            options(
+                "Журнал звонков",
+                listOf(
+                    "Удалить все записи" to {
+                        confirm("Очистить журнал?", "Будильники останутся в расписании.", "Удалить") {
+                            resetJournal(true)
+                            render()
+                        }
+                    },
+                ),
+            )
         }
     })
     screen(items = HistoryRows(this, rows), header = bar("Журнал звонков", action)) {
         gap(7)
         card {
             lateinit var setting: OptionViews
-            setting = option(R.drawable.ic_history, "Запоминать звонки",
-                "До $HISTORY_LIMIT записей на телефоне", toggle = enabled) {
+            setting = option(
+                R.drawable.ic_history,
+                "Запоминать звонки",
+                "До $HISTORY_LIMIT записей на телефоне",
+                toggle = enabled,
+            ) {
                 if (enabled && rows.isNotEmpty()) {
                     setting.check(true)
                     confirm("Выключить журнал?", "Записи удалятся. Расписание сохранится.", "Выключить") {
@@ -183,7 +204,11 @@ fun MainActivity.showHistory() {
             }
         }
         gap(14)
-        text("Здесь видны время, результат и состояние плеера. Названия песен и ответы не записываются.", 14, SOFT)
+        text(
+            "Здесь видны время, результат и состояние плеера. Названия песен и ответы не записываются.",
+            14,
+            SOFT,
+        )
         if (rows.isNotEmpty()) title("Последние звонки")
         else {
             gap(44)
@@ -194,8 +219,13 @@ fun MainActivity.showHistory() {
             gap(18)
             text(if (enabled) "Пока нет записей" else "Журнал выключен", 20, INK, true, center = true)
             gap(10)
-            text(if (enabled) "Здесь появится следующий звонок по расписанию. Тренировки и пробы не учитываются."
-                else "Включи запись, чтобы проверить, как сработал будильник.", 15, SOFT, center = true)
+            text(
+                if (enabled) "Здесь появится следующий звонок по расписанию. Тренировки и пробы не учитываются."
+                    else "Включи запись, чтобы проверить, как сработал будильник.",
+                15,
+                SOFT,
+                center = true,
+            )
             gap(16)
         }
     }

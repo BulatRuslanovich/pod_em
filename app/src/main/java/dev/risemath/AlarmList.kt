@@ -20,9 +20,13 @@ class AlarmList(private val host: MainActivity, book: Book) : BaseAdapter() {
     var list: ListView? = null
 
     override fun hasStableIds() = true
+
     override fun getCount() = alarms.size
+
     override fun getItem(position: Int) = alarms[order[position]]
+
     override fun getItemId(position: Int) = getItem(position).id.toLong()
+
     override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
         val holder = convert?.tag as? AlarmCard ?: AlarmCard(host)
         val alarm = getItem(position)
@@ -120,7 +124,10 @@ private class AlarmCard(private val host: MainActivity) {
             }
             wait = text("", 14, ACCENT, true).apply { setPadding(0, context.dp(8), 0, 0) }
             tap(radius = 23) { data?.let(host::edit) }
-            setOnLongClickListener { data?.let { host.alarmMenu(it) }; true }
+            setOnLongClickListener {
+                data?.let { host.alarmMenu(it) }
+                true
+            }
         }
         gap(12)
     }
@@ -165,8 +172,10 @@ private class AlarmCard(private val host: MainActivity) {
             if (book.current != null || book.alarms.none { it == alarm }) host.render()
             else if (on) host.activate(alarm)
             else {
-                host.storeBook(if (alarm.quickMinutes > 0) book.delete(alarm.id)
-                    else book.save(alarm.copy(at = 0, resumeOn = null)))
+                host.storeBook(
+                    if (alarm.quickMinutes > 0) book.delete(alarm.id)
+                        else book.save(alarm.copy(at = 0, resumeOn = null)),
+                )
                 host.render()
             }
         }
@@ -178,12 +187,14 @@ private class AlarmCard(private val host: MainActivity) {
             dates.label("Через " + countdown(alarm.at - now))
         else if (alarm.enabled && lastDateMinute != now / MINUTE) {
             lastDateMinute = now / MINUTE
-            dates.label(when {
-                alarm.days == 0 -> dayName(alarm.at, now)
-                alarm.resumeOn != null && alarm.paused(localTime(now).toLocalDate()) ->
-                    "Пауза  ·  звонок " + localTime(alarm.at).toLocalDate().fullDate()
-                else -> dayText(alarm.days)
-            })
+            dates.label(
+                when {
+                    alarm.days == 0 -> dayName(alarm.at, now)
+                    alarm.resumeOn != null && alarm.paused(localTime(now).toLocalDate()) ->
+                        "Пауза  ·  звонок " + localTime(alarm.at).toLocalDate().fullDate()
+                    else -> dayText(alarm.days)
+                },
+            )
         }
         deferred?.let { wait.label(host.getString(R.string.deferred, countdown(it.at - now))) }
         if (deferred == null && alarm.exceptions.isNotEmpty() && lastChangeMinute != now / MINUTE) {
@@ -191,8 +202,10 @@ private class AlarmCard(private val host: MainActivity) {
             val changes = alarm.upcomingExceptions(localTime(now))
             val first = changes.entries.firstOrNull()
             wait.visibility = if (first == null) View.GONE else View.VISIBLE
-            if (first != null) wait.label(changeLabel(first.key, first.value) +
-                if (changes.size == 1) "" else "  ·  ещё ${changes.size - 1}")
+            if (first != null) wait.label(
+                changeLabel(first.key, first.value) +
+                    if (changes.size == 1) "" else "  ·  ещё ${changes.size - 1}",
+            )
         }
     }
 }

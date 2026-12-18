@@ -5,7 +5,14 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.media.AudioAttributes
-import android.os.*
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 
 class RingService : Service() {
     companion object {
@@ -15,9 +22,11 @@ class RingService : Service() {
         const val SOFTEN = "dev.risemath.SOFTEN"
         private const val STOP_TRIAL = "dev.risemath.STOP_TRIAL"
         private var lastTrialAction = 0L
+
         fun trialInteraction() {
             if (output?.test == true) lastTrialAction = SystemClock.elapsedRealtime()
         }
+
         // Read and written only on the main looper. No track names go to logs.
         var output: AlarmOutput? = null
             private set
@@ -77,8 +86,10 @@ class RingService : Service() {
         val notice = Notification.Builder(this, RING_CHANNEL)
             .setSmallIcon(R.drawable.sun)
             .setContentTitle(if (session.test) "Пробный звонок" else alarm.title.ifBlank { "Пора вставать!" })
-            .setContentText(if (session.test) "Проба завершится через 2 минуты без действий"
-                else "Выполни задания, чтобы выключить сигнал")
+            .setContentText(
+                if (session.test) "Проба завершится через 2 минуты без действий"
+                    else "Выполни задания, чтобы выключить сигнал",
+            )
             .setCategory(Notification.CATEGORY_ALARM)
             .setOngoing(true)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -88,8 +99,12 @@ class RingService : Service() {
         }
         main.removeCallbacks(idle)
         if (session.test) {
-            val stop = PendingIntent.getService(this, 24, Intent(this, RingService::class.java).setAction(STOP_TRIAL),
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_CANCEL_CURRENT)
+            val stop = PendingIntent.getService(
+                this,
+                24,
+                Intent(this, RingService::class.java).setAction(STOP_TRIAL),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_CANCEL_CURRENT,
+            )
             notice.addAction(Notification.Action.Builder(null, "Завершить пробу", stop).build())
             lastTrialAction = SystemClock.elapsedRealtime()
             main.postDelayed(idle, TRIAL_IDLE)
@@ -102,19 +117,23 @@ class RingService : Service() {
         val elapsed = SystemClock.elapsedRealtime()
         vibrator?.cancel()
         if (alarm.vibrate) vibrate()
-        player.start(alarm, onStarted = { actual ->
-            val started = report.started(actual)
-            output = started
-            if (!session.test) record { it.sound(session, started.state, systemAlarmPercent()) }
-            if (actual != alarm.sound) prefs.edit().putString("failed_audio", alarm.sound).apply()
-            else if (prefs.getString("failed_audio", null) == actual)
-                prefs.edit().remove("failed_audio").apply()
-        }, onFailure = {
-            output = report.copy(state = OutputState.FAILED)
-            if (!session.test) record { it.sound(session, OutputState.FAILED, systemAlarmPercent()) }
-            prefs.edit().putString("failed_audio", alarm.sound).apply()
-            vibrate()
-        })
+        player.start(
+            alarm,
+            onStarted = { actual ->
+                val started = report.started(actual)
+                output = started
+                if (!session.test) record { it.sound(session, started.state, systemAlarmPercent()) }
+                if (actual != alarm.sound) prefs.edit().putString("failed_audio", alarm.sound).apply()
+                else if (prefs.getString("failed_audio", null) == actual)
+                    prefs.edit().remove("failed_audio").apply()
+            },
+            onFailure = {
+                output = report.copy(state = OutputState.FAILED)
+                if (!session.test) record { it.sound(session, OutputState.FAILED, systemAlarmPercent()) }
+                prefs.edit().putString("failed_audio", alarm.sound).apply()
+                vibrate()
+            },
+        )
         if (!session.test) record { it.start(session, now, elapsed) }
         return START_STICKY
     }

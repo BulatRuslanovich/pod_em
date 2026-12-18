@@ -3,19 +3,39 @@ package dev.risemath
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.ColorStateList
-import android.graphics.*
-import android.graphics.drawable.*
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
 import android.util.TypedValue
-import android.view.*
+import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
+import android.view.VelocityTracker
+import android.view.View
+import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.animation.DecelerateInterpolator
-import android.widget.*
-import kotlin.math.*
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.NumberPicker
+import android.widget.Space
+import android.widget.Switch
+import android.widget.TextView
+import kotlin.math.abs
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 const val FILL = -1
 const val WRAP = -2
+
 fun Context.dp(n: Int) = if (n < 0) n else (n * resources.displayMetrics.density).roundToInt()
+
 fun View.pads(x: Int, y: Int = 0) = setPadding(context.dp(x), context.dp(y), context.dp(x), context.dp(y))
 
 fun Context.shape(color: Int, radius: Int = 18) = GradientDrawable().apply {
@@ -23,12 +43,18 @@ fun Context.shape(color: Int, radius: Int = 18) = GradientDrawable().apply {
     setColor(color)
 }
 
-fun View.round(color: Int, radius: Int = 18) { background = context.shape(color, radius) }
+fun View.round(color: Int, radius: Int = 18) {
+    background = context.shape(color, radius)
+}
 
 fun View.tap(description: String? = null, radius: Int = 18, action: () -> Unit) {
     if (description != null) contentDescription = description
     isFocusable = true
-    foreground = RippleDrawable(ColorStateList.valueOf(if (skin == Skin.LIGHT) 0x22111122 else 0x33FFFFFF), null, context.shape(Color.WHITE, radius))
+    foreground = RippleDrawable(
+        ColorStateList.valueOf(if (skin == Skin.LIGHT) 0x22111122 else 0x33FFFFFF),
+        null,
+        context.shape(Color.WHITE, radius),
+    )
     setOnClickListener { action() }
     accessibilityDelegate = object : View.AccessibilityDelegate() {
         override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
@@ -88,41 +114,68 @@ class Stack @JvmOverloads constructor(context: Context, horizontal: Boolean = fa
         else put(Space(context), 1, size)
     }
 
-    fun space() { put(Space(context), 0, 0, 1f) }
+    fun space() {
+        put(Space(context), 0, 0, 1f)
+    }
 
     fun line(inset: Int = 0) {
         val divider = View(context)
         divider.setBackgroundColor(LINE)
-        addView(divider, LayoutParams(FILL, maxOf(1, context.dp(1) / 2)).apply {
-            marginStart = context.dp(inset)
-        })
+        addView(
+            divider,
+            LayoutParams(FILL, maxOf(1, context.dp(1) / 2)).apply {
+                marginStart = context.dp(inset)
+            },
+        )
     }
 
     fun text(
-        value: String, size: Int = 16, color: Int = INK, bold: Boolean = false,
-        w: Int = defaultWidth, h: Int = WRAP, weight: Float = 0f, center: Boolean = false
-    ) = put(TextView(context).apply {
-        text = value
-        setTextColor(color)
-        textSize = size.toFloat()
-        includeFontPadding = false
-        typeface = Typeface.create(if (bold) "sans-serif" else "sans-serif-medium",
-            if (bold) Typeface.BOLD else Typeface.NORMAL)
-        gravity = if (center) Gravity.CENTER else Gravity.CENTER_VERTICAL or Gravity.START
-    }, w, h, weight)
+        value: String,
+        size: Int = 16,
+        color: Int = INK,
+        bold: Boolean = false,
+        w: Int = defaultWidth,
+        h: Int = WRAP,
+        weight: Float = 0f,
+        center: Boolean = false,
+    ) = put(
+        TextView(context).apply {
+            text = value
+            setTextColor(color)
+            textSize = size.toFloat()
+            includeFontPadding = false
+            typeface = Typeface.create(
+                if (bold) "sans-serif" else "sans-serif-medium",
+                if (bold) Typeface.BOLD else Typeface.NORMAL,
+            )
+            gravity = if (center) Gravity.CENTER else Gravity.CENTER_VERTICAL or Gravity.START
+        },
+        w,
+        h,
+        weight,
+    )
 
     fun icon(res: Int, color: Int = INK, size: Int = 22, box: Int = size): ImageView =
-        put(ImageView(context).apply {
-            setImageResource(res)
-            setColorFilter(color)
-            val pad = context.dp((box - size) / 2)
-            setPadding(pad, pad, pad, pad)
-            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        }, box, box)
+        put(
+            ImageView(context).apply {
+                setImageResource(res)
+                setColorFilter(color)
+                val pad = context.dp((box - size) / 2)
+                setPadding(pad, pad, pad, pad)
+                importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+            },
+            box,
+            box,
+        )
 
     fun iconButton(
-        res: Int, name: String, color: Int = INK, bg: Int = 0, size: Int = 22,
-        box: Int = 46, onClick: () -> Unit
+        res: Int,
+        name: String,
+        color: Int = INK,
+        bg: Int = 0,
+        size: Int = 22,
+        box: Int = 46,
+        onClick: () -> Unit,
     ) = icon(res, color, size, box).apply {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
         if (bg != 0) round(bg, box / 2)
@@ -130,8 +183,14 @@ class Stack @JvmOverloads constructor(context: Context, horizontal: Boolean = fa
     }
 
     fun button(
-        name: String, symbol: Int = 0, fill: Int = ACCENT, ink: Int = BG, height: Int = 56,
-        w: Int = defaultWidth, weight: Float = 0f, onClick: () -> Unit
+        name: String,
+        symbol: Int = 0,
+        fill: Int = ACCENT,
+        ink: Int = BG,
+        height: Int = 56,
+        w: Int = defaultWidth,
+        weight: Float = 0f,
+        onClick: () -> Unit,
     ) = row(w, height, weight) {
         gravity = Gravity.CENTER
         round(fill, 19)
@@ -154,22 +213,31 @@ class Stack @JvmOverloads constructor(context: Context, horizontal: Boolean = fa
 
     fun toggle(checked: Boolean, name: String, change: (Boolean) -> Unit): Switch {
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+
         fun colors(on: Int, off: Int) = ColorStateList(states, intArrayOf(on, off))
-        return put(Switch(context).apply {
-            showText = false
-            isChecked = checked
-            contentDescription = name
-            switchMinWidth = context.dp(52)
-            splitTrack = false
-            trackDrawable = context.shape(INK, 19).apply { setSize(context.dp(52), context.dp(30)) }
-            trackTintList = colors(ACCENT, 0xff47475f.toInt())
-            thumbDrawable = InsetDrawable(context.shape(INK, 15).apply {
-                setSize(context.dp(24), context.dp(24))
-            }, context.dp(3))
-            thumbTintList = colors(BG, Color.WHITE)
-            background = null
-            setOnCheckedChangeListener { _, on -> change(on) }
-        }, 54, 48)
+
+        return put(
+            Switch(context).apply {
+                showText = false
+                isChecked = checked
+                contentDescription = name
+                switchMinWidth = context.dp(52)
+                splitTrack = false
+                trackDrawable = context.shape(INK, 19).apply { setSize(context.dp(52), context.dp(30)) }
+                trackTintList = colors(ACCENT, 0xff47475f.toInt())
+                thumbDrawable = InsetDrawable(
+                    context.shape(INK, 15).apply {
+                        setSize(context.dp(24), context.dp(24))
+                    },
+                    context.dp(3),
+                )
+                thumbTintList = colors(BG, Color.WHITE)
+                background = null
+                setOnCheckedChangeListener { _, on -> change(on) }
+            },
+            54,
+            48,
+        )
     }
 
     fun title(value: String) {
@@ -185,8 +253,12 @@ class Stack @JvmOverloads constructor(context: Context, horizontal: Boolean = fa
     }
 
     fun option(
-        symbol: Int, title: String, summary: String = "", color: Int = SECONDARY,
-        toggle: Boolean? = null, action: () -> Unit
+        symbol: Int,
+        title: String,
+        summary: String = "",
+        color: Int = SECONDARY,
+        toggle: Boolean? = null,
+        action: () -> Unit,
     ): OptionViews {
         var info: TextView? = null
         var control: Switch? = null
@@ -217,8 +289,11 @@ class Stack @JvmOverloads constructor(context: Context, horizontal: Boolean = fa
 // A fixed-height wheel with live snapping and a standard time dialog as a
 // keyboard and accessibility alternative. Each wheel controls just one field.
 class TimeWheel(
-    context: Context, private val count: Int, initial: Int,
-    private val onValue: (Int) -> Unit, private val onCenter: () -> Unit
+    context: Context,
+    private val count: Int,
+    initial: Int,
+    private val onValue: (Int) -> Unit,
+    private val onCenter: () -> Unit,
 ) : View(context) {
     constructor(context: Context) : this(context, 24, 0, {}, {})
 
@@ -254,7 +329,12 @@ class TimeWheel(
             val progress = (abs(dy) / step).coerceIn(0f, 1f)
             if (abs(dy) > height * 0.6f) continue
             paint.textSize = min(width * 0.64f, maxSize) * (1f - 0.46f * progress)
-            paint.color = Color.argb((255 - progress * 130).roundToInt(), Color.red(INK), Color.green(INK), Color.blue(INK))
+            paint.color = Color.argb(
+                (255 - progress * 130).roundToInt(),
+                Color.red(INK),
+                Color.green(INK),
+                Color.blue(INK),
+            )
             val n = (value + i + count) % count
             val baseline = height / 2f + dy - (paint.ascent() + paint.descent()) / 2f
             canvas.drawText(twoDigits(n), width / 2f, baseline, paint)

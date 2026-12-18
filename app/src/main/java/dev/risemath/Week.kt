@@ -28,8 +28,11 @@ private class Agenda(private val host: MainActivity) : BaseAdapter() {
         }
 
     override fun getCount() = entries.size
+
     override fun getItem(position: Int) = entries[position]
+
     override fun getItemId(position: Int) = position.toLong()
+
     override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
         val row = convert?.tag as? EventRow ?: EventRow(host)
         row.display(getItem(position))
@@ -69,9 +72,11 @@ private class EventRow(private val host: MainActivity) {
                 val book = host.loadBook()
                 if (book.current != null) host.render()
                 else when (item.type) {
-                    EventType.CHECK -> host.toast(if (item.alarm.mathCheck)
-                        "После уведомления есть минута, чтобы решить пример"
-                        else "После уведомления есть минута, чтобы подтвердить подъём")
+                    EventType.CHECK -> host.toast(
+                        if (item.alarm.mathCheck)
+                            "После уведомления есть минута, чтобы решить пример"
+                            else "После уведомления есть минута, чтобы подтвердить подъём",
+                    )
                     EventType.SNOOZED -> host.toast("Отложенный звонок сработает в указанное время")
                     else -> {
                         if (item.alarm !in book.alarms) host.render()
@@ -97,23 +102,29 @@ private class EventRow(private val host: MainActivity) {
             else time.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
         title.setTextColor(if (skipped) SOFT else INK)
         detail.setTextColor(if (skipped || changed) SECONDARY else SOFT)
-        title.label(when (event.type) {
-            EventType.SNOOZED -> "Отложено"
-            EventType.CHECK -> if (a.mathCheck) "Проверка с примером" else "Проверка пробуждения"
-            else -> a.caption
-        })
-        detail.label(when (event.type) {
-            EventType.SNOOZED, EventType.CHECK -> a.caption
-            EventType.SKIPPED -> "Нажми, чтобы вернуть"
-            else -> if (changed) "Перенос  ·  обычно " + clockText(a.minute)
-                else "${taskText(a.count)}  ·  ${a.soundName}"
-        })
-        icon.setImageResource(when (event.type) {
-            EventType.SNOOZED -> R.drawable.ic_snooze
-            EventType.CHECK -> R.drawable.ic_sun
-            EventType.SKIPPED -> R.drawable.ic_repeat
-            else -> R.drawable.ic_next
-        })
+        title.label(
+            when (event.type) {
+                EventType.SNOOZED -> "Отложено"
+                EventType.CHECK -> if (a.mathCheck) "Проверка с примером" else "Проверка пробуждения"
+                else -> a.caption
+            },
+        )
+        detail.label(
+            when (event.type) {
+                EventType.SNOOZED, EventType.CHECK -> a.caption
+                EventType.SKIPPED -> "Нажми, чтобы вернуть"
+                else -> if (changed) "Перенос  ·  обычно " + clockText(a.minute)
+                    else "${taskText(a.count)}  ·  ${a.soundName}"
+            },
+        )
+        icon.setImageResource(
+            when (event.type) {
+                EventType.SNOOZED -> R.drawable.ic_snooze
+                EventType.CHECK -> R.drawable.ic_sun
+                EventType.SKIPPED -> R.drawable.ic_repeat
+                else -> R.drawable.ic_next
+            },
+        )
     }
 }
 
@@ -138,17 +149,21 @@ fun MainActivity.showWeek(book: Book) {
         entries.entries = day.events + day.skipped
     }
 
-    screen(items = entries, header = bar("План на неделю"), footer = {
-        button("Добавить на этот день", R.drawable.ic_plus, w = FILL) {
-            val current = loadBook()
-            val alarm = current.newOn(selectedDay, ZonedDateTime.now())
-            when {
-                current.current != null -> render()
-                alarm == null -> toast("Этот день уже заканчивается. Выбери следующий")
-                else -> edit(alarm)
+    screen(
+        items = entries,
+        header = bar("План на неделю"),
+        footer = {
+            button("Добавить на этот день", R.drawable.ic_plus, w = FILL) {
+                val current = loadBook()
+                val alarm = current.newOn(selectedDay, ZonedDateTime.now())
+                when {
+                    current.current != null -> render()
+                    alarm == null -> toast("Этот день уже заканчивается. Выбери следующий")
+                    else -> edit(alarm)
+                }
             }
-        }
-    }) {
+        },
+    ) {
         gap(8)
         row {
             days.forEachIndexed { index, day ->
@@ -156,7 +171,14 @@ fun MainActivity.showWeek(book: Book) {
                 val date = day.day
                 column(0, 87, 1f) {
                     gravity = Gravity.CENTER
-                    val caption = text(shortDays[date.dayOfWeek.value - 1], 13, SOFT, true, h = 20, center = true)
+                    val caption = text(
+                        shortDays[date.dayOfWeek.value - 1],
+                        13,
+                        SOFT,
+                        true,
+                        h = 20,
+                        center = true,
+                    )
                     caption.fit(10, 13)
                     val number = text(date.dayOfMonth.toString(), 20, INK, true, h = 33, center = true)
                     number.fit(13, 20)

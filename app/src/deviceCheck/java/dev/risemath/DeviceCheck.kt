@@ -4,8 +4,17 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
 import android.net.Uri
-import android.os.*
-import android.view.*
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.Choreographer
+import android.view.FrameMetrics
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.Window
 import android.widget.ListView
 import android.widget.TextView
 import java.io.File
@@ -130,9 +139,11 @@ class DeviceCheck : Instrumentation() {
 
     private fun button(label: String): View {
         var found = root.find { it.isClickable && it.contentDescription?.toString() == label }
-            ?: checkNotNull(root.find {
-            it.contentDescription?.toString() == label || (it is TextView && it.text.toString() == label)
-        }) { "Missing control $label" }
+            ?: checkNotNull(
+                root.find {
+                    it.contentDescription?.toString() == label || (it is TextView && it.text.toString() == label)
+                },
+            ) { "Missing control $label" }
         while (!found.isClickable) found = found.parent as View
         return found
     }
@@ -163,7 +174,12 @@ class DeviceCheck : Instrumentation() {
             check(activity.journalEnabled)
             val now = System.currentTimeMillis()
             val s = Session(Alarm(1))
-            activity.record { it.start(s, now, 1000).sound(s, OutputState.BACKUP, 60).finish(s, false, now + 3000, 4000) }
+            activity.record { it.start(s, now, 1000).sound(s, OutputState.BACKUP, 60).finish(
+                s,
+                false,
+                now + 3000,
+                4000,
+            ) }
             activity.render()
         }
         frame()
@@ -263,7 +279,10 @@ class DeviceCheck : Instrumentation() {
         ui {
             check(activity.draft.sound == "pulse" && icon.isAttachedToWindow)
             activity.music.stop()
-            activity.music.picked(41, Intent().setData(Uri.parse("content://dev.risemath.devicecheck.audio/piano")))
+            activity.music.picked(
+                41,
+                Intent().setData(Uri.parse("content://dev.risemath.devicecheck.audio/piano")),
+            )
         }
         await { activity.music.job == null }
         val selected = ui {
@@ -309,8 +328,14 @@ class DeviceCheck : Instrumentation() {
                 val response = CountDownLatch(1)
                 var actual: String? = null
                 ui {
-                    player.start(song.copy(sound = key), onStarted = { actual = it; response.countDown() },
-                        onFailure = { response.countDown() })
+                    player.start(
+                        song.copy(sound = key),
+                        onStarted = {
+                            actual = it
+                            response.countDown()
+                        },
+                        onFailure = { response.countDown() },
+                    )
                 }
                 check(response.await(12, TimeUnit.SECONDS)) { "MediaPlayer timeout" }
                 check(actual == if (key == backup) "chime" else key)
@@ -321,7 +346,10 @@ class DeviceCheck : Instrumentation() {
         }
         tap("Готово")
         val source = song.copy(id = 1, title = "В поезд", volume = 70, at = 0)
-        ui { activity.storeBook(Book().save(source)); activity.go(Page.HOME) }
+        ui {
+            activity.storeBook(Book().save(source))
+            activity.go(Page.HOME)
+        }
         return source
     }
 
@@ -441,7 +469,14 @@ class DeviceCheck : Instrumentation() {
 
     private fun mixedSeries() {
         ui {
-            val all = Alarm(501, missions = ALL_MISSIONS, count = Kind.values().size, level = 2, volume = 0, vibrate = false)
+            val all = Alarm(
+                501,
+                missions = ALL_MISSIONS,
+                count = Kind.values().size,
+                level = 2,
+                volume = 0,
+                vibrate = false,
+            )
             activity.storeBook(Book().test(all))
             activity.render()
         }
@@ -466,9 +501,14 @@ class DeviceCheck : Instrumentation() {
                 Kind.WORDS, Kind.ORDER, Kind.SUM -> for (value in task.answer.split(' ')) tap(value)
                 Kind.COMPARE -> {
                     fun label(i: Int, s: Char): String {
-                        val name = when (s) { '<' -> "меньше"; '=' -> "равно"; else -> "больше" }
+                        val name = when (s) {
+                            '<' -> "меньше"
+                            '=' -> "равно"
+                            else -> "больше"
+                        }
                         return "Строка ${i + 1}, $name"
                     }
+
                     tap("Проверить знаки")
                     for ((row, sign) in task.answer.withIndex()) tap(label(row, sign))
                     tap(label(0, if (task.answer.first() == '>') '<' else '>'))
@@ -514,10 +554,14 @@ class DeviceCheck : Instrumentation() {
         val requested = mutableSetOf<Int>()
         var selected = -1
         val dialog = ui {
-            activity.choiceSheet("Шаблоны", 4096, {
-                requested.add(it)
-                "Будильник $it"
-            }) { selected = it }
+            activity.choiceSheet(
+                "Шаблоны",
+                4096,
+                {
+                    requested.add(it)
+                    "Будильник $it"
+                },
+            ) { selected = it }
         }
         await { dialog.window?.decorView?.hasWindowFocus() == true }
         val rows = ui {

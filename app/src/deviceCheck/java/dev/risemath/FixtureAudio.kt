@@ -12,12 +12,22 @@ import java.io.File
 // Exercise the real Android ContentResolver with a harmless bundled song.
 class FixtureAudio : ContentProvider() {
     override fun onCreate() = true
+
     override fun getType(uri: Uri) = if (uri.lastPathSegment == "backup") "application/zip" else "audio/ogg"
+
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+
     override fun update(uri: Uri, values: ContentValues?, selection: String?, args: Array<out String>?) = 0
+
     override fun delete(uri: Uri, selection: String?, args: Array<out String>?) = 0
-    override fun query(uri: Uri, projection: Array<out String>?, selection: String?,
-                       args: Array<out String>?, order: String?) =
+
+    override fun query(
+        uri: Uri,
+        projection: Array<out String>?,
+        selection: String?,
+        args: Array<out String>?,
+        order: String?,
+    ) =
         MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME)).apply { addRow(arrayOf("Morning.ogg")) }
 
     override fun openAssetFile(uri: Uri, mode: String): AssetFileDescriptor {

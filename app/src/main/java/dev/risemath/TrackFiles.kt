@@ -9,7 +9,9 @@ import java.util.zip.CRC32
 
 private const val TRACK_PREFIX = "local:"
 private val hashName = Regex("[0-9a-f]{64}")
+
 fun String.isTrack() = startsWith(TRACK_PREFIX) && hashName.matches(substring(TRACK_PREFIX.length))
+
 fun String.isPickedSound() = isTrack() || startsWith("content:")
 
 internal fun MessageDigest.trackKey() = buildString {
@@ -41,15 +43,18 @@ fun Book.localizeSounds(keys: Map<String, String>): Book {
         if (!a.sound.startsWith("content:") || !key.isTrack()) return a
         return a.copy(sound = key)
     }
-    return copy(alarms = alarms.map(::convert),
+
+    return copy(
+        alarms = alarms.map(::convert),
         sessions = sessions.map { it.copy(alarm = convert(it.alarm)) },
         checks = checks.map { it.copy(alarm = convert(it.alarm)) },
-        deferred = deferred.map { it.copy(alarm = convert(it.alarm)) })
+        deferred = deferred.map { it.copy(alarm = convert(it.alarm)) },
+    )
 }
 
 class TrackFiles(
     private val folder: File,
-    private val storageBudget: (File) -> Long = { Long.MAX_VALUE }
+    private val storageBudget: (File) -> Long = { Long.MAX_VALUE },
 ) {
     fun file(key: String): File {
         require(key.isTrack())
@@ -82,13 +87,15 @@ class TrackFiles(
     fun store(
         input: InputStream,
         cancelled: () -> Boolean = { false },
-        validate: (File) -> Unit
+        validate: (File) -> Unit,
     ): String {
         if (!folder.isDirectory && !folder.mkdirs() && !folder.isDirectory) throw IOException("Storage unavailable")
         val tmp = File.createTempFile("import-", ".part", folder)
+
         fun checkActive() {
             if (cancelled()) throw InterruptedIOException("Cancelled")
         }
+
         try {
             val digest = MessageDigest.getInstance("SHA-256")
             tmp.outputStream().use { output ->

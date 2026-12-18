@@ -23,8 +23,13 @@ fun Context.updateWidgets(book: Book) {
     val ids = manager.getAppWidgetIds(ComponentName(this, AlarmWidget::class.java))
     if (ids.isEmpty()) return
     val line = book.widgetInfo()
-    val add = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java)
-        .setAction(ADD_ALARM), PendingIntent.FLAG_IMMUTABLE)
+    val add = PendingIntent.getActivity(
+        this,
+        2,
+        Intent(this, MainActivity::class.java)
+            .setAction(ADD_ALARM),
+        PendingIntent.FLAG_IMMUTABLE,
+    )
     val views = RemoteViews(packageName, R.layout.next_alarm).apply {
         setImageViewResource(R.id.widget_art, chosenSkin().art(line.active))
         setTextViewText(R.id.widget_label, line.label)

@@ -12,8 +12,10 @@ private val longStamp = DateTimeFormatter.ofPattern("d MMMM yyyy", ru)
 private val weekStamp = DateTimeFormatter.ofPattern("EEEE, d MMMM", ru)
 
 fun LocalDate.shortDate() = format(shortStamp).removeSuffix(".")
+
 fun LocalDate.fullDate(today: LocalDate = LocalDate.now()) =
     format(if (year == today.year) fullStamp else longStamp)
+
 fun LocalDate.weekTitle() = format(weekStamp).replaceFirstChar { it.titlecase(ru) }
 
 // Resolve the local time on the requested calendar date. A fall-back day may
@@ -64,8 +66,12 @@ fun Alarm.changeDay(day: LocalDate, slot: Int?, now: ZonedDateTime = ZonedDateTi
     val current = activeExceptions(today)
     val changed = if (new == minute) current - day else current + (day to new)
     val first = when {
-        before == at && new == SKIP_DATE -> nextAlarm(minute,
-            day.plusDays(1).atStartOfDay(now.zone).minusNanos(1), days, changed)
+        before == at && new == SKIP_DATE -> nextAlarm(
+            minute,
+            day.plusDays(1).atStartOfDay(now.zone).minusNanos(1),
+            days,
+            changed,
+        )
         before == at -> after
         after > 0L -> minOf(at, after)
         else -> at
@@ -83,15 +89,32 @@ fun Alarm.skipNext(now: ZonedDateTime = ZonedDateTime.now()): Alarm {
     return pauseUntil(localTime(at, now.zone).toLocalDate().plusDays(1), now)
 }
 
-fun Alarm.withDays(mask: Int) = copy(days = mask,
-    date = if (mask == 0) date else null, resumeOn = if (mask == 0) null else resumeOn,
-    exceptions = if (mask == 0) emptyMap() else exceptions)
+fun Alarm.withDays(mask: Int) = copy(
+    days = mask,
+    date = if (mask == 0) date else null,
+    resumeOn = if (mask == 0) null else resumeOn,
+    exceptions = if (mask == 0) emptyMap() else exceptions,
+)
 
-fun Alarm.forDate(day: LocalDate?) = copy(days = 0, date = day, resumeOn = null, quickMinutes = 0, exceptions = emptyMap())
+fun Alarm.forDate(day: LocalDate?) = copy(
+    days = 0,
+    date = day,
+    resumeOn = null,
+    quickMinutes = 0,
+    exceptions = emptyMap(),
+)
 
 fun Book.newAlarm(): Alarm {
     val source = alarms.firstOrNull { it.id == templateId && it.quickMinutes == 0 } ?: return Alarm(nextId)
-    return source.copy(id = nextId, at = 0, title = "", days = 0, date = null, resumeOn = null, exceptions = emptyMap())
+    return source.copy(
+        id = nextId,
+        at = 0,
+        title = "",
+        days = 0,
+        date = null,
+        resumeOn = null,
+        exceptions = emptyMap(),
+    )
 }
 
 fun Book.newOn(day: LocalDate, now: ZonedDateTime): Alarm? {
@@ -105,8 +128,14 @@ fun Book.newOn(day: LocalDate, now: ZonedDateTime): Alarm? {
 }
 
 enum class EventType { NORMAL, QUICK, SNOOZED, CHECK, SKIPPED }
+
 data class Occurrence(val at: Long, val alarm: Alarm, val type: EventType)
-data class PlannedDay(val day: LocalDate, val events: List<Occurrence>, val skipped: List<Occurrence> = emptyList())
+
+data class PlannedDay(
+    val day: LocalDate,
+    val events: List<Occurrence>,
+    val skipped: List<Occurrence> = emptyList(),
+)
 
 private val chronological = Comparator<Occurrence> { a, b -> a.at.compareTo(b.at) }
 
@@ -132,6 +161,7 @@ fun Book.week(now: ZonedDateTime): List<PlannedDay> {
         for (i in days.indices) if (at < start[i + 1]) return i
         return days.size
     }
+
     for (alarm in alarms) {
         if (!alarm.enabled) continue
         for ((day, slot) in alarm.exceptions) {
@@ -143,8 +173,13 @@ fun Book.week(now: ZonedDateTime): List<PlannedDay> {
         if (alarm.at >= end) continue
         val first = dayOf(alarm.at)
         if (alarm.at >= from) {
-            events[first].add(Occurrence(alarm.at, alarm,
-                if (alarm.quickMinutes > 0) EventType.QUICK else EventType.NORMAL))
+            events[first].add(
+                Occurrence(
+                    alarm.at,
+                    alarm,
+                    if (alarm.quickMinutes > 0) EventType.QUICK else EventType.NORMAL,
+                ),
+            )
         }
         if (alarm.days == 0) continue
         for (i in first + 1 until days.size) {

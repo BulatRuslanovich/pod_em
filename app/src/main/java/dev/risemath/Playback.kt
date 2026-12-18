@@ -19,14 +19,19 @@ data class AlarmOutput(val alarm: Alarm, val test: Boolean, val state: OutputSta
 interface PlayingTrack {
     // All callbacks enter the same event loop as the controller.
     fun play(ready: () -> Unit, error: () -> Unit)
+
     fun volume(percent: Int)
+
     fun attenuate(enabled: Boolean)
+
     fun close()
 }
 
 interface PlaybackPlatform {
     fun track(key: String, volume: Int, fade: Int, startSecond: Int): PlayingTrack
+
     fun focus(hold: Boolean)
+
     fun after(ms: Long, callback: () -> Unit): () -> Unit
 }
 
@@ -48,11 +53,17 @@ class Playback(private val platform: PlaybackPlatform) {
         }
     }
 
-    fun start(alarm: Alarm, preview: Boolean = false, onStarted: (String) -> Unit = {}, onFailure: () -> Unit = {}) {
+    fun start(
+        alarm: Alarm,
+        preview: Boolean = false,
+        onStarted: (String) -> Unit = {},
+        onFailure: () -> Unit = {},
+    ) {
         stop()
         platform.focus(true)
         volume = alarm.volume
         val sources = playbackSources(alarm.sound, preview)
+
         fun attempt(index: Int) {
             val key = sources[index]
             val start = if (index == 0 && key.isTrack()) alarm.startSecond.coerceAtLeast(0) else 0
@@ -71,15 +82,20 @@ class Playback(private val platform: PlaybackPlatform) {
                     attempt(index + 1)
                 }
             }
+
             cancelTimeout = platform.after(5000, ::fail)
-            track.play(ready = {
-                if (active === track && cancelTimeout != null) {
-                    cancelTimeout?.invoke()
-                    cancelTimeout = null
-                    onStarted(key)
-                }
-            }, error = ::fail)
+            track.play(
+                ready = {
+                    if (active === track && cancelTimeout != null) {
+                        cancelTimeout?.invoke()
+                        cancelTimeout = null
+                        onStarted(key)
+                    }
+                },
+                error = ::fail,
+            )
         }
+
         attempt(0)
     }
 

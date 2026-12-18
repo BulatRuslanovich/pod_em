@@ -67,13 +67,19 @@ class WaveRequest(app: Context, val key: String, durationMs: Int) {
 
 // MediaExtractor reads the private copy, never a remote document provider.
 // Decode without an audio sink. Only small RMS bins are kept between buffers.
-internal fun decodeWaveform(file: File, durationMs: Int, cancelled: () -> Boolean,
-                            progress: (Int) -> Unit): Waveform {
+internal fun decodeWaveform(
+    file: File,
+    durationMs: Int,
+    cancelled: () -> Boolean,
+    progress: (Int) -> Unit,
+): Waveform {
     val end = SystemClock.elapsedRealtime() + 60_000
+
     fun checkActive() {
         if (cancelled()) throw InterruptedIOException()
         if (SystemClock.elapsedRealtime() > end) throw IOException("Audio analysis timed out")
     }
+
     checkActive()
     val extractor = MediaExtractor()
     try {
@@ -86,6 +92,7 @@ internal fun decodeWaveform(file: File, durationMs: Int, cancelled: () -> Boolea
         val mime = requireNotNull(format.getString(MediaFormat.KEY_MIME))
         var scan: PcmEnvelope? = null
         var encoding = AudioFormat.ENCODING_PCM_16BIT
+
         fun configure(pcm: MediaFormat) {
             val rate = pcm.getInteger(MediaFormat.KEY_SAMPLE_RATE)
             val channels = pcm.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
@@ -95,6 +102,7 @@ internal fun decodeWaveform(file: File, durationMs: Int, cancelled: () -> Boolea
             encoding = if (pcm.containsKey(MediaFormat.KEY_PCM_ENCODING)) pcm.getInteger(MediaFormat.KEY_PCM_ENCODING)
                 else AudioFormat.ENCODING_PCM_16BIT
         }
+
         fun consume(buffer: ByteBuffer) {
             val envelope = checkNotNull(scan)
             when (encoding) {

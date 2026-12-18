@@ -2,7 +2,8 @@ package dev.risemath
 
 import android.graphics.Outline
 import android.media.AudioManager
-import android.view.*
+import android.view.View
+import android.view.ViewOutlineProvider
 import java.time.ZonedDateTime
 
 fun dayName(at: Long, now: Long): String {
@@ -31,21 +32,40 @@ fun Alarm.symbol() = when (missions) {
 }
 
 private fun MainActivity.quickAlarm(book: Book) {
-    options("Звонок через…", listOf(1, 5, 10, 15, 20, 30, 45, 60, 90).map { mins ->
-        val whenAt = ZonedDateTime.now().plusMinutes(mins.toLong())
-        val minute = whenAt.hour * 60 + whenAt.minute
-        val label = "${durationText(mins * MINUTE)}    ·    ${clockText(minute)}"
-        label to {
-            val current = loadBook()
-            if (current == book) {
-                val source = current.alarms.firstOrNull { it.id == current.templateId }
-                    ?: current.alarms.firstOrNull() ?: current.newAlarm()
-                activate(source.copy(id = current.nextId, minute = minute, days = 0, at = 0,
-                    title = "Быстрый звонок", date = null, resumeOn = null, exceptions = emptyMap(),
-                    quickMinutes = mins, level = 0, count = 1, missions = 1, checkMinutes = 0, mathCheck = false, snooze = 0))
-            } else render()
-        }
-    })
+    options(
+        "Звонок через…",
+        listOf(1, 5, 10, 15, 20, 30, 45, 60, 90).map { mins ->
+            val whenAt = ZonedDateTime.now().plusMinutes(mins.toLong())
+            val minute = whenAt.hour * 60 + whenAt.minute
+            val label = "${durationText(mins * MINUTE)}    ·    ${clockText(minute)}"
+            label to {
+                val current = loadBook()
+                if (current == book) {
+                    val source = current.alarms.firstOrNull { it.id == current.templateId }
+                        ?: current.alarms.firstOrNull() ?: current.newAlarm()
+                    activate(
+                        source.copy(
+                            id = current.nextId,
+                            minute = minute,
+                            days = 0,
+                            at = 0,
+                            title = "Быстрый звонок",
+                            date = null,
+                            resumeOn = null,
+                            exceptions = emptyMap(),
+                            quickMinutes = mins,
+                            level = 0,
+                            count = 1,
+                            missions = 1,
+                            checkMinutes = 0,
+                            mathCheck = false,
+                            snooze = 0,
+                        ),
+                    )
+                } else render()
+            }
+        },
+    )
 }
 
 fun MainActivity.showHome(initial: Book) {
@@ -65,19 +85,23 @@ fun MainActivity.showHome(initial: Book) {
     lateinit var warning: Stack
     lateinit var warningText: android.widget.TextView
     var active: Boolean? = null
+
     fun updateClock(now: Long) {
         val rapid = next?.takeIf { it.quickMinutes > 0 && it.at == target }
         if (lastMinute == now / MINUTE && rapid == null) return
         lastMinute = now / MINUTE
         val t = localTime(target ?: now)
         time.label(clockText(t.hour * 60 + t.minute))
-        detail.label(if (rapid != null) "Через " + countdown(rapid.at - now)
+        detail.label(
+            if (rapid != null) "Через " + countdown(rapid.at - now)
             else target?.let { distanceText(it, now) } ?: when {
-            book.checks.isNotEmpty() -> "Ожидается проверка"
-            book.alarms.isEmpty() -> "Нет будильников"
-            else -> "Будильники выключены"
-        })
+                book.checks.isNotEmpty() -> "Ожидается проверка"
+                book.alarms.isEmpty() -> "Нет будильников"
+                else -> "Будильники выключены"
+            },
+        )
     }
+
     fun display() {
         val on = target != null
         if (active != on) {
@@ -102,21 +126,26 @@ fun MainActivity.showHome(initial: Book) {
         lastMinute = -1L
         updateClock(System.currentTimeMillis())
     }
-    screen(items = rows, header = {
-        icon(R.drawable.sun, ACCENT, 32)
-        gap(9)
-        text("Подъём", 25, INK, true, 0, 48, 1f).fit(18, 25)
-        iconButton(R.drawable.ic_calendar, "План на неделю", bg = CARD) {
-            selectedDay = java.time.LocalDate.now()
-            go(Page.WEEK)
-        }
-        gap(7)
-        iconButton(R.drawable.ic_timer, "Быстрый будильник", bg = CARD) { quickAlarm(book) }
-        gap(9)
-        iconButton(R.drawable.ic_sliders, "Настройки", bg = CARD) { go(Page.SETTINGS) }
-    }, footer = {
-        button("Добавить будильник", R.drawable.ic_plus, w = FILL) { edit(book.newAlarm()) }
-    }) {
+
+    screen(
+        items = rows,
+        header = {
+            icon(R.drawable.sun, ACCENT, 32)
+            gap(9)
+            text("Подъём", 25, INK, true, 0, 48, 1f).fit(18, 25)
+            iconButton(R.drawable.ic_calendar, "План на неделю", bg = CARD) {
+                selectedDay = java.time.LocalDate.now()
+                go(Page.WEEK)
+            }
+            gap(7)
+            iconButton(R.drawable.ic_timer, "Быстрый будильник", bg = CARD) { quickAlarm(book) }
+            gap(9)
+            iconButton(R.drawable.ic_sliders, "Настройки", bg = CARD) { go(Page.SETTINGS) }
+        },
+        footer = {
+            button("Добавить будильник", R.drawable.ic_plus, w = FILL) { edit(book.newAlarm()) }
+        },
+    ) {
         gap(6)
         hero = column {
             clipToOutline = true
@@ -156,8 +185,15 @@ fun MainActivity.showHome(initial: Book) {
                 pads(15, 15)
                 icon(if (check.task != null) R.drawable.ic_math else R.drawable.ic_sun, ACCENT)
                 gap(12)
-                text(if (check.task != null) "Пример для проверки" else "Проверка пробуждения",
-                    15, INK, true, 0, WRAP, 1f)
+                text(
+                    if (check.task != null) "Пример для проверки" else "Проверка пробуждения",
+                    15,
+                    INK,
+                    true,
+                    0,
+                    WRAP,
+                    1f,
+                )
                 gap(8)
                 val timer = text("", 16, SECONDARY, true)
                 updates += { now -> timer.label(countdown(check.starts - now)) }
@@ -182,8 +218,15 @@ fun MainActivity.showHome(initial: Book) {
                 pads(14, 14)
                 icon(R.drawable.ic_note, ACCENT, 20)
                 gap(10)
-                text("Не удалось открыть «${issue.soundName}». Выбери мелодию заново", 14, ACCENT,
-                    false, 0, WRAP, 1f)
+                text(
+                    "Не удалось открыть «${issue.soundName}». Выбери мелодию заново",
+                    14,
+                    ACCENT,
+                    false,
+                    0,
+                    WRAP,
+                    1f,
+                )
                 icon(R.drawable.ic_next, ACCENT, 16)
                 tap { edit(issue) }
             }
@@ -247,9 +290,11 @@ fun MainActivity.lockScreenTrial(source: Alarm) {
         }
         return
     }
-    confirm("Проверить при блокировке?",
+    confirm(
+        "Проверить при блокировке?",
         "Через минуту прозвучит «${source.soundName}». Заблокируй экран после запуска. Для отключения реши задания. Основное расписание сохранится.",
-        "Запустить") {
+        "Запустить",
+    ) {
         val current = loadBook()
         val trial = current.lockTrialFor(source)
         if (trial != null && (page == Page.EDIT && draft == source || source in current.alarms)) activate(trial)
@@ -315,8 +360,11 @@ fun MainActivity.showSettings() {
         }
         gap(14)
         card {
-            option(R.drawable.ic_memory, "Виджет на рабочем столе",
-                "Время звонка и быстрый доступ к новому будильнику") { pinWidget() }
+            option(
+                R.drawable.ic_memory,
+                "Виджет на рабочем столе",
+                "Время звонка и быстрый доступ к новому будильнику",
+            ) { pinWidget() }
         }
         title("Новые будильники")
         val book = loadBook()
@@ -327,14 +375,23 @@ fun MainActivity.showSettings() {
             option(R.drawable.ic_alarm, "Шаблон", templateLabel) { selectTemplate() }
         }
         gap(8)
-        text("Новые будильники получат время, звук, задания, отсрочку и проверку пробуждения из шаблона. Название и дни выбираются отдельно.", 14, SOFT)
+        text(
+            "Новые будильники получат время, звук, задания, отсрочку и проверку пробуждения из шаблона. Название и дни выбираются отдельно.",
+            14,
+            SOFT,
+        )
         systemVolume(this)
         title("Во время звонка")
         card {
             var soften = prefs.getBoolean("soften", false)
             lateinit var quiet: OptionViews
-            quiet = option(R.drawable.ic_volume, "Тише при решении",
-                "Через 8 секунд без касаний громкость вернётся", ACCENT, soften) {
+            quiet = option(
+                R.drawable.ic_volume,
+                "Тише при решении",
+                "Через 8 секунд без касаний громкость вернётся",
+                ACCENT,
+                soften,
+            ) {
                 soften = !soften
                 prefs.edit().putBoolean("soften", soften).apply()
                 quiet.check(soften)
@@ -342,11 +399,18 @@ fun MainActivity.showSettings() {
         }
         title("Данные")
         card {
-            option(R.drawable.ic_history, "Журнал звонков",
-                if (journalEnabled) "Последние звонки и проверка звука" else "Запись выключена") { go(Page.HISTORY) }
+            option(
+                R.drawable.ic_history,
+                "Журнал звонков",
+                if (journalEnabled) "Последние звонки и проверка звука" else "Запись выключена",
+            ) { go(Page.HISTORY) }
             line(48)
-            option(R.drawable.ic_folder, "Перенос будильников",
-                "Сохранить в ZIP или восстановить из файла", ACCENT) { go(Page.TRANSFER) }
+            option(
+                R.drawable.ic_folder,
+                "Перенос будильников",
+                "Сохранить в ZIP или восстановить из файла",
+                ACCENT,
+            ) { go(Page.TRANSFER) }
         }
         permissionsCard(this, includeWakeCheck = true)
         gap(30)

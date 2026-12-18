@@ -44,23 +44,32 @@ fun MainActivity.showCheckScreen(check: WakeCheck) {
     }
 
     val compact = resources.configuration.screenHeightDp < 705
-    screen(centered = true, header = {
-        icon(R.drawable.ic_sun, ACCENT, 28)
-        gap(10)
-        text("Проверка пробуждения", 18, INK, true, 0, 46, 1f).fit(12, 18)
-        gap(10)
-        val time = text("", 22, SECONDARY, true)
-        tick = { now ->
-            val left = check.end - now
-            time.label(countdown(left))
-            val color = if (left <= 10_000) ERROR else SECONDARY
-            if (time.currentTextColor != color) time.setTextColor(color)
-        }
-    }) {
+    screen(
+        centered = true,
+        header = {
+            icon(R.drawable.ic_sun, ACCENT, 28)
+            gap(10)
+            text("Проверка пробуждения", 18, INK, true, 0, 46, 1f).fit(12, 18)
+            gap(10)
+            val time = text("", 22, SECONDARY, true)
+            tick = { now ->
+                val left = check.end - now
+                time.label(countdown(left))
+                val color = if (left <= 10_000) ERROR else SECONDARY
+                if (time.currentTextColor != color) time.setTextColor(color)
+            }
+        },
+    ) {
         text("Реши пример до конца отсчёта, иначе будильник зазвонит снова.", 15, SOFT, center = true)
         text(task.prompt, 44, INK, true, h = if (compact) 68 else 98, center = true).fit(16, 44)
-        val field = text(checkDigits.ifEmpty { "?" }, 34, ACCENT, true,
-            h = if (compact) 50 else 64, center = true).apply {
+        val field = text(
+            checkDigits.ifEmpty { "?" },
+            34,
+            ACCENT,
+            true,
+            h = if (compact) 50 else 64,
+            center = true,
+        ).apply {
             round(CARD, 20)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }

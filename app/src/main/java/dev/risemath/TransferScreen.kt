@@ -18,8 +18,10 @@ private fun MainActivity.archivePicker(request: Int) {
         .addCategory(Intent.CATEGORY_OPENABLE)
     if (read) {
         intent.type = "*/*"
-        intent.putExtra(Intent.EXTRA_MIME_TYPES,
-            arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
+        intent.putExtra(
+            Intent.EXTRA_MIME_TYPES,
+            arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"),
+        )
     } else {
         intent.type = "application/zip"
         intent.putExtra(Intent.EXTRA_TITLE, "RiseMath-${LocalDate.now()}.zip")
@@ -38,8 +40,11 @@ fun MainActivity.pickedArchive(request: Int, uri: Uri?) {
 
 fun MainActivity.cancelTransfer() {
     val operation = transfer.state
-    confirm("Прервать операцию?", "При сохранении в выбранной папке может остаться неполная копия.",
-        "Прервать") { if (operation === transfer.state) transfer.clear() }
+    confirm(
+        "Прервать операцию?",
+        "При сохранении в выбранной папке может остаться неполная копия.",
+        "Прервать",
+    ) { if (operation === transfer.state) transfer.clear() }
 }
 
 private fun Stack.status(icon: Int, heading: String, description: String, error: Boolean = false) {
@@ -89,16 +94,27 @@ fun MainActivity.showTransfer(book: Book) {
                 } else {
                     card {
                         if (tracks > 0) {
-                            option(R.drawable.ic_note, "Вместе с песнями",
-                                "Будильников — ${rows.size}  ·  файлов музыки — $tracks", ACCENT) { archivePicker(SAVE_MUSIC) }
+                            option(
+                                R.drawable.ic_note,
+                                "Вместе с песнями",
+                                "Будильников — ${rows.size}  ·  файлов музыки — $tracks",
+                                ACCENT,
+                            ) { archivePicker(SAVE_MUSIC) }
                             line(48)
                         }
-                        option(R.drawable.ic_alarm, "Только настройки",
+                        option(
+                            R.drawable.ic_alarm,
+                            "Только настройки",
                             if (rows.any { it.sound.isPickedSound() }) "В копии свои песни заменятся системной мелодией"
-                            else "Время, повторы, задания и параметры звонка") { archivePicker(SAVE_ALARMS) }
+                            else "Время, повторы, задания и параметры звонка",
+                        ) { archivePicker(SAVE_ALARMS) }
                     }
                     gap(12)
-                    text("ZIP сохраняется без пароля. В нём будут названия будильников и выбранные данные. Журнал и таймеры останутся на этом телефоне.", 14, SOFT)
+                    text(
+                        "ZIP сохраняется без пароля. В нём будут названия будильников и выбранные данные. Журнал и таймеры останутся на этом телефоне.",
+                        14,
+                        SOFT,
+                    )
                 }
                 title("Восстановить из копии")
                 card {
@@ -107,7 +123,11 @@ fun MainActivity.showTransfer(book: Book) {
                     }
                 }
                 gap(12)
-                text("Текущие будильники сохранятся. Новые появятся выключенными. Одинаковые настройки повторно не добавляются.", 14, SOFT)
+                text(
+                    "Текущие будильники сохранятся. Новые появятся выключенными. Одинаковые настройки повторно не добавляются.",
+                    14,
+                    SOFT,
+                )
             }
             is TransferStatus.Busy -> {
                 row {
@@ -129,7 +149,14 @@ fun MainActivity.showTransfer(book: Book) {
                         row(h = 56) {
                             text(clockText(a.minute), 21, SECONDARY, true, 76, 44).fit(14, 21)
                             gap(8)
-                            text(a.title.ifBlank { a.date?.fullDate() ?: dayText(a.days) }, 15, INK, w = 0, h = 44, weight = 1f)
+                            text(
+                                a.title.ifBlank { a.date?.fullDate() ?: dayText(a.days) },
+                                15,
+                                INK,
+                                w = 0,
+                                h = 44,
+                                weight = 1f,
+                            )
                                 .fit(11, 15)
                         }
                     }
@@ -139,7 +166,11 @@ fun MainActivity.showTransfer(book: Book) {
                 if (state.adding == 0) {
                     text("Все будильники из копии уже есть на телефоне.", 15, SOFT)
                 } else {
-                    text("Новых будильников — ${state.adding}. Они будут выключены, пока ты сам их не включишь.", 15, SOFT)
+                    text(
+                        "Новых будильников — ${state.adding}. Они будут выключены, пока ты сам их не включишь.",
+                        15,
+                        SOFT,
+                    )
                     gap(20)
                     button("Добавить будильники", R.drawable.ic_check) { transfer.applyCopy() }
                 }
@@ -147,13 +178,20 @@ fun MainActivity.showTransfer(book: Book) {
                 button(if (state.adding == 0) "Готово" else "Отмена", fill = CARD, ink = SOFT) { transfer.clear() }
             }
             is TransferStatus.Saved -> {
-                status(R.drawable.ic_check, "Копия сохранена", "На другом телефоне выбери «Открыть файл ZIP» в разделе переноса.")
+                status(
+                    R.drawable.ic_check,
+                    "Копия сохранена",
+                    "На другом телефоне выбери «Открыть файл ZIP» в разделе переноса.",
+                )
                 totals(state.alarms, state.songs, state.replaced)
                 button("Готово") { back() }
             }
             is TransferStatus.Restored -> {
-                status(R.drawable.ic_check, "Добавлено будильников — ${state.added}",
-                    "Проверь время и включи нужные будильники в списке.")
+                status(
+                    R.drawable.ic_check,
+                    "Добавлено будильников — ${state.added}",
+                    "Проверь время и включи нужные будильники в списке.",
+                )
                 if (!state.scheduled) {
                     text("Проверь разрешение на точные будильники.", 15, ERROR)
                     gap(12)

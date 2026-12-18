@@ -13,10 +13,15 @@ import java.util.concurrent.Executors
 
 sealed class TransferStatus {
     object Idle : TransferStatus()
+
     data class Busy(val label: String) : TransferStatus()
+
     data class Ready(val backup: PortableAlarms, val directory: File, val adding: Int) : TransferStatus()
+
     data class Saved(val alarms: Int, val songs: Int, val replaced: Int) : TransferStatus()
+
     data class Restored(val added: Int, val scheduled: Boolean) : TransferStatus()
+
     data class Failed(val message: String) : TransferStatus()
 }
 
@@ -60,11 +65,13 @@ class Transfer(private val app: Context) {
         }
     }
 
-    private fun failure(t: Throwable, description: String) = TransferStatus.Failed(when (t) {
-        is NoTrackSpace -> "Для проверки всех мелодий не хватает места на телефоне."
-        is SecurityException -> "Нет доступа к файлу. Выбери документ или папку заново."
-        else -> description
-    })
+    private fun failure(t: Throwable, description: String) = TransferStatus.Failed(
+        when (t) {
+            is NoTrackSpace -> "Для проверки всех мелодий не хватает места на телефоне."
+            is SecurityException -> "Нет доступа к файлу. Выбери документ или папку заново."
+            else -> description
+        },
+    )
 
     fun export(uri: Uri, includeAudio: Boolean) {
         if (busy) return
@@ -78,7 +85,10 @@ class Transfer(private val app: Context) {
                 val output = app.contentResolver.openOutputStream(uri, "wt") ?: throw IOException()
                 output.use { data.write(it, app.trackFiles()) { token != generation } }
                 TransferStatus.Saved(data.data.alarms.size, data.tracks.size, data.substituted)
-            }.getOrElse { failure(it, "Не удалось записать копию. Проверь свободное место или сохрани настройки без песен.") }
+            }.getOrElse { failure(
+                it,
+                "Не удалось записать копию. Проверь свободное место или сохрани настройки без песен.",
+            ) }
             post(token, result)
         }
     }
@@ -99,7 +109,13 @@ class Transfer(private val app: Context) {
                     val stage = TrackFiles(dir) { (StatFs(it.path).availableBytes - 2L * 1024 * 1024).coerceAtLeast(0L) }
                     if (token != generation) throw InterruptedIOException()
                     val input = app.contentResolver.openInputStream(uri) ?: throw IOException()
-                    val data = input.use { PortableAlarms.read(it, stage, builtin, { token != generation }, ::verifyTrack) }
+                    val data = input.use { PortableAlarms.read(
+                        it,
+                        stage,
+                        builtin,
+                        { token != generation },
+                        ::verifyTrack,
+                    ) }
                     val existing = app.loadBook()
                     val add = data.merge(existing).alarms.size - existing.alarms.size
                     TransferStatus.Ready(data, dir, add)
@@ -107,7 +123,10 @@ class Transfer(private val app: Context) {
                     dir.deleteRecursively()
                     throw t
                 }
-            }.getOrElse { failure(it, "Не удалось проверить файл. Выбери целую ZIP-копию «Подъёма» с поддерживаемыми мелодиями.") }
+            }.getOrElse { failure(
+                it,
+                "Не удалось проверить файл. Выбери целую ZIP-копию «Подъёма» с поддерживаемыми мелодиями.",
+            ) }
             post(token, result)
         }
     }
@@ -129,7 +148,10 @@ class Transfer(private val app: Context) {
                 if (token != generation || installed.isFailure) {
                     app.cleanSounds()
                     if (token == generation) {
-                        state = failure(checkNotNull(installed.exceptionOrNull()), "Не удалось сохранить мелодии. Расписание не изменено.")
+                        state = failure(
+                            checkNotNull(installed.exceptionOrNull()),
+                            "Не удалось сохранить мелодии. Расписание не изменено.",
+                        )
                         listener?.invoke()
                     }
                     return@post

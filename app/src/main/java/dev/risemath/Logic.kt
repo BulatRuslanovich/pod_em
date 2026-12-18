@@ -16,8 +16,12 @@ const val TRIAL_IDLE = 2 * MINUTE
 private const val LOCK_TRIAL_TITLE = "Проверка звонка"
 val shortDays = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
 
-fun nextAlarm(minute: Int, now: ZonedDateTime = ZonedDateTime.now(), days: Int = 0,
-              exceptions: Map<LocalDate, Int> = emptyMap()): Long {
+fun nextAlarm(
+    minute: Int,
+    now: ZonedDateTime = ZonedDateTime.now(),
+    days: Int = 0,
+    exceptions: Map<LocalDate, Int> = emptyMap(),
+): Long {
     require(minute in 0..1439 && days in 0..EVERY_DAY)
     for (offset in 0L..(14L + exceptions.size * 7L)) {
         val date = now.toLocalDate().plusDays(offset)
@@ -36,7 +40,9 @@ fun localTime(at: Long, zone: ZoneId = ZoneId.systemDefault()): ZonedDateTime =
 
 // Alarm rows, time wheels and timers share the same fixed-width digits.
 private val digits = Array(60) { it.toString().padStart(2, '0') }
+
 fun twoDigits(n: Int) = digits.getOrNull(n) ?: n.toString().padStart(2, '0')
+
 fun clockText(minute: Int) = twoDigits(minute / 60) + ":" + twoDigits(minute % 60)
 
 fun countdown(ms: Long): String {
@@ -60,7 +66,7 @@ fun durationText(millis: Long): String {
     return listOfNotNull(
         if (days > 0) "$days д" else null,
         if (hours > 0) "$hours ч" else null,
-        if (minutes > 0 && days == 0L) "$minutes мин" else null
+        if (minutes > 0 && days == 0L) "$minutes мин" else null,
     ).joinToString(" ")
 }
 
@@ -78,8 +84,13 @@ fun taskText(n: Int) = when (n) {
 }
 
 enum class Kind(val bit: Int, val title: String) {
-    MATH(1, "Математика"), MEMORY(2, "Память"), WORDS(4, "Слова"), ORDER(8, "Порядок"),
-    SERIES(16, "Числовой ряд"), SUM(32, "Сумма"), COMPARE(64, "Сравнение")
+    MATH(1, "Математика"),
+    MEMORY(2, "Память"),
+    WORDS(4, "Слова"),
+    ORDER(8, "Порядок"),
+    SERIES(16, "Числовой ряд"),
+    SUM(32, "Сумма"),
+    COMPARE(64, "Сравнение")
 }
 
 val ALL_MISSIONS = Kind.values().fold(0) { mask, kind -> mask or kind.bit }
@@ -94,20 +105,43 @@ data class Task(val kind: Kind, val prompt: String, val answer: String) {
 }
 
 private val phrases = listOf(
-    listOf("Доброе утро мир", "Солнце уже встало", "Кофе почти готов", "Начинается новый день",
-        "Время открыть глаза", "Город просыпается медленно", "Тёплый ветер дует"),
-    listOf("Свет проникает сквозь шторы", "Каждое утро приносит радость", "Пора начинать новый день",
-        "Завтрак ждёт на кухне", "Сегодня всё получится легко", "Свежий воздух бодрит лучше"),
-    listOf("Первые лучи освещают сонный город", "Я начну утро со стакана воды",
-        "Даже маленький шаг меняет многое", "За окном уже светит солнце", "Сегодня отличный день для прогулки"),
-    listOf("Первый луч солнца коснулся края крыши", "Каждое большое путешествие начинается с маленького шага",
-        "Тёплый свет уже заполнил всю комнату", "Сегодня я найду время для любимых дел",
-        "По утрам особенно приятно слушать пение птиц")
+    listOf(
+        "Доброе утро мир",
+        "Солнце уже встало",
+        "Кофе почти готов",
+        "Начинается новый день",
+        "Время открыть глаза",
+        "Город просыпается медленно",
+        "Тёплый ветер дует",
+    ),
+    listOf(
+        "Свет проникает сквозь шторы",
+        "Каждое утро приносит радость",
+        "Пора начинать новый день",
+        "Завтрак ждёт на кухне",
+        "Сегодня всё получится легко",
+        "Свежий воздух бодрит лучше",
+    ),
+    listOf(
+        "Первые лучи освещают сонный город",
+        "Я начну утро со стакана воды",
+        "Даже маленький шаг меняет многое",
+        "За окном уже светит солнце",
+        "Сегодня отличный день для прогулки",
+    ),
+    listOf(
+        "Первый луч солнца коснулся края крыши",
+        "Каждое большое путешествие начинается с маленького шага",
+        "Тёплый свет уже заполнил всю комнату",
+        "Сегодня я найду время для любимых дел",
+        "По утрам особенно приятно слушать пение птиц",
+    ),
 )
 
 fun arithmetic(level: Int, random: Random = Random.Default): Task {
     fun n(low: Int, high: Int) = random.nextInt(low, high + 1)
     fun math(question: String, answer: Int) = Task(Kind.MATH, question, answer.toString())
+
     val a = n(2, 9)
     val b = n(2, 9)
     val c = n(2, 9)
@@ -115,7 +149,7 @@ fun arithmetic(level: Int, random: Random = Random.Default): Task {
     val y = n(11, 40)
     return when (level) {
         0 -> if (random.nextBoolean()) math("$a + $b", a + b)
-             else math("${maxOf(a,b)} − ${minOf(a,b)}", kotlin.math.abs(a - b))
+             else math("${maxOf(a, b)} − ${minOf(a, b)}", kotlin.math.abs(a - b))
         1 -> when (n(0, 3)) {
             0 -> math("$x + $y", x + y)
             1 -> math("${x + y} − $y", x)
@@ -186,9 +220,11 @@ private fun sumPuzzle(level: Int, random: Random): Task {
     // Store one bit per chosen cell. Mark a total as ambiguous if another
     // combination reaches it. The two extremes are always unique.
     val combinations = IntArray(3 * range.last + 1)
+
     fun offer(total: Int, bits: Int) {
         combinations[total] = if (combinations[total] == 0) bits else -1
     }
+
     for (i in cells.indices) for (j in i + 1 until cells.size) {
         val total = cells[i] + cells[j]
         val pair = (1 shl i) or (1 shl j)
@@ -206,10 +242,12 @@ private fun sumPuzzle(level: Int, random: Random): Task {
 // unreliable. Build both sides from integers. Every division is exact.
 private fun comparison(level: Int, random: Random): Task {
     fun n(low: Int, high: Int) = random.nextInt(low, high + 1)
+
     fun sum(value: Int): String {
         val offset = n(2, minOf(value - 1, 25))
         return if (random.nextBoolean()) "${value - offset} + $offset" else "${value + offset} − $offset"
     }
+
     val count = if (level == 0) 2 else 3
     val pairs = mutableListOf<String>()
     val signs = StringBuilder()
@@ -279,7 +317,7 @@ data class Alarm(
     val date: LocalDate? = null,
     val resumeOn: LocalDate? = null,
     val exceptions: Map<LocalDate, Int> = emptyMap(),
-    val mathCheck: Boolean = false
+    val mathCheck: Boolean = false,
 ) {
     val enabled get() = at > 0
     val kinds get() = Kind.values().filter { missions and it.bit != 0 }
@@ -292,19 +330,39 @@ data class Alarm(
         val resume = resumeOn?.takeIf { days != 0 && it > now.toLocalDate() }
         val from = resume?.atStartOfDay(now.zone)?.minusNanos(1) ?: now
         val changes = activeExceptions(now.toLocalDate())
-        return copy(at = nextAlarm(minute, from, days, changes), resumeOn = resume, date = null, exceptions = changes)
+        return copy(
+            at = nextAlarm(minute, from, days, changes),
+            resumeOn = resume,
+            date = null,
+            exceptions = changes,
+        )
     }
 
     fun trialInOneMinute(newId: Int) = copy(
-        id = newId, days = 0, at = 0, title = LOCK_TRIAL_TITLE, quickMinutes = 1,
-        checkMinutes = 0, mathCheck = false, snooze = 0, date = null, resumeOn = null, exceptions = emptyMap()
+        id = newId,
+        days = 0,
+        at = 0,
+        title = LOCK_TRIAL_TITLE,
+        quickMinutes = 1,
+        checkMinutes = 0,
+        mathCheck = false,
+        snooze = 0,
+        date = null,
+        resumeOn = null,
+        exceptions = emptyMap(),
     )
 
     fun edited(original: Alarm?, now: ZonedDateTime = ZonedDateTime.now()): Alarm {
         if (quickMinutes > 0) {
             val t = now.plusMinutes(quickMinutes.toLong())
-            return copy(at = t.toInstant().toEpochMilli(), minute = t.hour * 60 + t.minute, days = 0,
-                date = null, resumeOn = null, exceptions = emptyMap())
+            return copy(
+                at = t.toInstant().toEpochMilli(),
+                minute = t.hour * 60 + t.minute,
+                days = 0,
+                date = null,
+                resumeOn = null,
+                exceptions = emptyMap(),
+            )
         }
         if (original != null && original.quickMinutes == 0 && id == original.id && original.minute == minute && original.days == days &&
             original.date == date && original.resumeOn == resumeOn && original.exceptions == exceptions &&
@@ -327,8 +385,11 @@ data class Alarm(
         val selected = kinds
         return when (selected[index % selected.size]) {
             Kind.MATH -> arithmetic(level, random)
-            Kind.MEMORY -> Task(Kind.MEMORY, "Запомни клетки",
-                (0..8).shuffled(random).take(3 + level).sorted().joinToString(""))
+            Kind.MEMORY -> Task(
+                Kind.MEMORY,
+                "Запомни клетки",
+                (0..8).shuffled(random).take(3 + level).sorted().joinToString(""),
+            )
             Kind.WORDS -> Task(Kind.WORDS, "Собери фразу", phrases[level].random(random))
             Kind.ORDER -> numberOrder(level, random)
             Kind.SERIES -> series(level, random)
@@ -343,7 +404,7 @@ data class Session(
     val test: Boolean = false,
     val deferred: Boolean = false,
     val done: Int = 0,
-    val task: Task = alarm.task(done)
+    val task: Task = alarm.task(done),
 ) {
     fun advance(): Session? {
         if (done + 1 >= alarm.count) return null
@@ -356,13 +417,15 @@ data class Session(
 data class WakeCheck(
     val alarm: Alarm,
     val starts: Long,
-    val task: Task? = if (alarm.mathCheck) arithmetic(alarm.level) else null
+    val task: Task? = if (alarm.mathCheck) arithmetic(alarm.level) else null,
 ) {
     init {
         require((task != null) == alarm.mathCheck && (task == null || task.kind == Kind.MATH))
     }
     val end get() = starts + CHECK_WINDOW
+
     fun open(now: Long) = now in starts until end
+
     fun accepts(answer: String?) = if (task == null) answer == null else answer != null && task.accepts(answer)
 }
 
@@ -374,7 +437,7 @@ data class Book(
     val checks: List<WakeCheck> = emptyList(),
     val deferred: List<Deferred> = emptyList(),
     val nextId: Int = 1,
-    val templateId: Int? = null
+    val templateId: Int? = null,
 ) {
     val current get() = sessions.firstOrNull()
     val scheduledTrial get() = alarms.firstOrNull { it.enabled && it.lockTrial }
@@ -418,7 +481,7 @@ data class Book(
         alarms = alarms.filterNot { it.id == id },
         checks = checks.filterNot { it.alarm.id == id },
         deferred = deferred.filterNot { it.alarm.id == id },
-        templateId = templateId?.takeUnless { it == id }
+        templateId = templateId?.takeUnless { it == id },
     )
 
     fun test(alarm: Alarm) =
@@ -448,9 +511,11 @@ data class Book(
     }
 
     fun confirm(id: Int, starts: Long, now: Long, answer: String? = null) =
-        copy(checks = checks.filterNot {
-            it.alarm.id == id && it.starts == starts && it.open(now) && it.accepts(answer)
-        })
+        copy(
+            checks = checks.filterNot {
+                it.alarm.id == id && it.starts == starts && it.open(now) && it.accepts(answer)
+            },
+        )
 
     fun openCheck(now: Long): WakeCheck? {
         var first: WakeCheck? = null
@@ -475,9 +540,10 @@ data class Book(
         val queue = if (ready.isEmpty()) sessions else
             (sessions.filterNot { it.test } + ready).distinctBy { it.alarm.id }
         return copy(
-            alarms = rows, sessions = queue,
+            alarms = rows,
+            sessions = queue,
             checks = checks.filter { it.end > now && ready.none { s -> s.alarm.id == it.alarm.id } },
-            deferred = deferred.filter { it.at > now && ready.none { s -> s.alarm.id == it.alarm.id } }
+            deferred = deferred.filter { it.at > now && ready.none { s -> s.alarm.id == it.alarm.id } },
         )
     }
 
@@ -491,7 +557,7 @@ data class Book(
                     alarm.copy(minute = local.hour * 60 + local.minute)
                 }
             }
-        }
+        },
     )
 }
 
@@ -502,8 +568,12 @@ fun Book.widgetInfo(zone: ZoneId = ZoneId.systemDefault()): WidgetInfo {
     if (ringing != null) {
         val slot = localTime(ringing.alarm.at, zone)
         val minute = if (ringing.alarm.at > 0) slot.hour * 60 + slot.minute else ringing.alarm.minute
-        return WidgetInfo(if (ringing.deferred) "Повторный звонок" else "Идёт звонок", clockText(minute),
-            "Открыть задания", true)
+        return WidgetInfo(
+            if (ringing.deferred) "Повторный звонок" else "Идёт звонок",
+            clockText(minute),
+            "Открыть задания",
+            true,
+        )
     }
     val alarm = nearestAlarm
     val snooze = deferred.minByOrNull { it.at }
@@ -517,5 +587,10 @@ fun Book.widgetInfo(zone: ZoneId = ZoneId.systemDefault()): WidgetInfo {
         check?.starts -> "Проверка"
         else -> "Ближайший звонок"
     }
-    return WidgetInfo(label, clockText(date.hour * 60 + date.minute), "$day, ${date.toLocalDate().shortDate()}", true)
+    return WidgetInfo(
+        label,
+        clockText(date.hour * 60 + date.minute),
+        "$day, ${date.toLocalDate().shortDate()}",
+        true,
+    )
 }
