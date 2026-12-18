@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1310" height="958" viewBox="0 0 1310 958" font-family="Noto Sans, Roboto, sans-serif">
-<title>Подъём 2.6</title>
+<title>Подъём 2.7</title>
 <desc>Макеты проверки без звука, сравнения и переноса будильников.</desc>
 <defs><linearGradient id="back" x2="95%" y2="100%"><stop stop-color="#343148"/><stop offset="1" stop-color="#232035"/></linearGradient></defs>
 <rect width="100%" height="100%" rx="30" fill="url(#back)"/>
@@ -9,7 +9,7 @@
 </g>
 <text x="110" y="56.85" fill="#faf9ff" font-weight="700" font-size="31" text-anchor="start">Подъём</text>
 <text x="265" y="54.95" fill="#d7d1ed" font-weight="500" font-size="17" text-anchor="start">Звук, задания и перенос</text>
-<text x="1267" y="52.6" fill="#d7d1ed" font-weight="500" font-size="16" text-anchor="end">Android   /   2.6      ·      Макеты экранов</text>
+<text x="1267" y="52.6" fill="#d7d1ed" font-weight="500" font-size="16" text-anchor="end">Android   /   2.7      ·      Макеты экранов</text>
 <g transform="translate(40 96)">
 <rect x="0" y="0" width="390" height="824" rx="34" fill="#11111e" stroke="#696380"/>
 <rect x="18" y="12" width="46" height="46" rx="23" fill="#202032" stroke="none"/>
